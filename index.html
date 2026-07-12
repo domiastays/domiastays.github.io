@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+<title>Domia Stays — Property Onboarding Form</title>
+<style>
+  :root { --navy:#0B1628; --gold:#C9A55C; --bone:#F4EFE3; --cream:#FAF8F3; --mid:#E8E2D4; --text:#1C2B40; --muted:#6B7A8D; --line:#D4CCBA; }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif; background:#DDD8CC; color:var(--text); font-size:14px; line-height:1.5; }
+
+  .howto-banner { background:#EEF2F7; border-bottom:2px solid var(--navy); padding:12px 20px; font-size:12px; color:var(--text); display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+  .howto-banner .hb-icon { font-size:22px; flex-shrink:0; margin-top:1px; }
+  .howto-banner strong { font-size:13px; color:var(--navy); display:block; margin-bottom:3px; }
+  .howto-banner .hb-sub { color:var(--muted); }
+  #status-banner { display:none; background:#D4EDDA; border-bottom:2px solid #28A745; padding:14px 20px; font-size:14px; font-weight:600; color:#155724; text-align:center; }
+
+  .top-bar { background:var(--navy); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(0,0,0,.3); gap:8px; flex-wrap:wrap; }
+  .top-bar-left { display:flex; align-items:center; gap:12px; }
+  .top-bar-label { color:rgba(255,255,255,.55); font-size:12px; }
+  #saved-indicator { opacity:0; transition:opacity 0.5s; color:#4CAF50; font-size:11px; font-weight:600; white-space:nowrap; }
+  .btn-muted { background:transparent; color:rgba(255,255,255,.5); border:1px solid rgba(255,255,255,.2); padding:6px 12px; font-family:inherit; font-size:11px; font-weight:500; border-radius:4px; cursor:pointer; }
+  .btn-outline { background:transparent; color:var(--gold); border:1.5px solid var(--gold); padding:7px 14px; font-family:inherit; font-size:12px; font-weight:600; border-radius:4px; cursor:pointer; }
+  .btn-gold { background:var(--gold); color:var(--navy); border:none; padding:8px 18px; font-family:inherit; font-size:13px; font-weight:700; border-radius:4px; cursor:pointer; letter-spacing:.03em; }
+  .btn-gold:active { opacity:.85; }
+
+  .doc-wrapper { max-width:860px; margin:0 auto; padding:12px; }
+  .card { background:white; border-radius:8px; margin-bottom:16px; box-shadow:0 2px 20px rgba(0,0,0,.12); overflow:hidden; }
+
+  .doc-header { background:var(--navy); padding:20px 20px 16px; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:flex-start; gap:12px; }
+  .logo-mark { width:52px; height:52px; object-fit:contain; margin-top:-20px; flex-shrink:0; }
+  .brand-text .company { font-size:22px; color:var(--gold); letter-spacing:.04em; line-height:1; font-weight:700; }
+  .brand-text .tagline { font-size:10px; color:rgba(244,239,227,.55); letter-spacing:.12em; text-transform:uppercase; margin-top:4px; }
+  .doc-title-block { text-align:right; }
+  .doc-title-block .doc-name { font-size:15px; color:white; line-height:1.3; font-weight:600; }
+  .doc-title-block .doc-sub { font-size:10px; color:var(--gold); letter-spacing:.1em; text-transform:uppercase; margin-top:3px; }
+  .doc-title-block .doc-code { font-family:monospace; font-size:9px; color:rgba(244,239,227,.3); margin-top:4px; }
+  .gold-strip { height:3px; background:linear-gradient(90deg,var(--gold),#E8C97A,var(--gold)); }
+
+  .card-body { padding:16px; }
+  .page-cont-header { border-bottom:2px solid var(--navy); padding:12px 16px 10px; background:var(--cream); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; }
+  .page-cont-header .pch-title { font-size:13px; color:var(--navy); font-weight:600; }
+  .card-footer { background:var(--navy); padding:8px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; }
+  .card-footer .cf-left { font-size:10px; color:rgba(244,239,227,.5); }
+  .card-footer .cf-gold { color:var(--gold); }
+  .card-footer .cf-right { font-size:10px; color:rgba(244,239,227,.4); font-family:monospace; }
+
+  .info-box { background:#EEF2F7; border-left:3px solid var(--navy); border-radius:0 4px 4px 0; padding:8px 12px; margin-bottom:12px; font-size:12px; }
+  .info-box .ib-en { font-weight:600; display:block; margin-bottom:2px; }
+  .info-box .ib-es { color:var(--muted); font-style:italic; display:block; }
+
+  .section { margin-bottom:14px; }
+  .section-header { display:flex; align-items:stretch; margin-bottom:8px; }
+  .section-num { background:var(--navy); color:var(--gold); font-size:13px; font-weight:700; width:28px; display:flex; align-items:center; justify-content:center; flex-shrink:0; border-radius:4px 0 0 4px; }
+  .section-titles { background:var(--navy); flex:1; padding:6px 12px; border-radius:0 4px 4px 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:2px; }
+  .section-titles .en { font-size:12px; color:white; font-weight:600; }
+  .section-titles .es { font-size:11px; color:var(--gold); font-style:italic; }
+
+  .field-grid { display:grid; gap:8px 12px; margin-bottom:8px; }
+  .fg-1 { grid-template-columns:1fr; }
+  .fg-2 { grid-template-columns:1fr 1fr; }
+  .fg-3 { grid-template-columns:1fr 1fr 1fr; }
+  .fg-4 { grid-template-columns:1fr 1fr 1fr 1fr; }
+  .fg-2-1-1 { grid-template-columns:2fr 1fr 1fr; }
+  .field-item { display:flex; flex-direction:column; gap:2px; }
+  .field-item label { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:600; line-height:1.3; }
+  .field-item label .es-lbl { color:var(--gold); font-style:italic; font-weight:400; text-transform:none; letter-spacing:0; font-size:9px; }
+
+  .field-line, .iline { border:none; border-bottom:1.5px solid var(--line); background:transparent; font-family:inherit; font-size:13px; color:var(--text); outline:none; -webkit-appearance:none; border-radius:0; }
+  .field-line { padding:3px 0; width:100%; display:block; }
+  .iline { padding:2px 0; min-width:0; }
+  .field-line:focus, .iline:focus { border-bottom-color:var(--gold); }
+  textarea.field-line { resize:none; overflow:hidden; min-height:28px; line-height:1.5; }
+  textarea.iline { resize:none; overflow:hidden; min-height:26px; line-height:1.4; width:100%; display:block; }
+  input.field-line { height:28px; }
+  input.iline { height:26px; flex:1; }
+
+  .inline-field { display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; }
+  .inline-field .ilbl { font-size:11px; color:var(--text); white-space:nowrap; min-width:130px; flex-shrink:0; padding-top:4px; }
+  .inline-field .ilbl .es { color:var(--gold); font-style:italic; font-size:10px; }
+
+  .sub-lbl { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:600; margin:6px 0; display:block; }
+  .sub-lbl .es { color:var(--gold); font-style:italic; font-weight:400; text-transform:none; letter-spacing:0; font-size:9px; }
+  .type-select { display:flex; flex-wrap:wrap; gap:6px; }
+  .type-badge { border:1.5px solid var(--navy); border-radius:4px; padding:5px 10px; font-size:12px; font-weight:500; color:var(--navy); display:flex; align-items:center; gap:6px; cursor:pointer; user-select:none; min-height:36px; }
+  .type-badge:has(input:checked) { background:var(--navy); color:white; }
+  .type-badge input[type="checkbox"] { width:13px; height:13px; accent-color:var(--gold); flex-shrink:0; cursor:pointer; }
+
+  .cap-row { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:8px; }
+  .cap-block { border:1.5px solid var(--line); border-radius:6px; padding:8px 4px 6px; background:var(--cream); text-align:center; }
+  .cap-block .cb-icon { font-size:18px; line-height:1; }
+  .cap-block .cb-label { font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; font-weight:600; margin-top:2px; display:block; }
+  .cap-block .cb-label-es { font-size:8px; color:var(--gold); font-style:italic; display:block; }
+  .cap-block input[type="text"] { border:none; border-bottom:1.5px solid var(--navy); background:transparent; font-family:inherit; font-size:13px; text-align:center; width:80%; margin-top:4px; outline:none; color:var(--text); }
+
+  .check-group { display:grid; gap:4px; grid-template-columns:repeat(3,1fr); }
+  .check-group.cg-2 { grid-template-columns:1fr 1fr; }
+  .check-group.cg-4 { grid-template-columns:repeat(4,1fr); }
+  .check-item { display:flex; align-items:flex-start; gap:7px; padding:6px 8px; border-radius:4px; background:var(--cream); border:1px solid var(--line); cursor:pointer; user-select:none; min-height:44px; }
+  .check-item:has(input:checked) { background:#DDE8F5; border-color:var(--navy); }
+  .check-item.safety:has(input:checked) { background:#FAE0DB; border-color:#C04A2B; }
+  .check-item input[type="checkbox"] { width:16px; height:16px; flex-shrink:0; margin-top:2px; accent-color:var(--navy); cursor:pointer; }
+  .check-item .ci-en { font-size:11px; font-weight:500; color:var(--text); display:block; line-height:1.3; }
+  .check-item .ci-es { font-size:10px; color:var(--muted); font-style:italic; display:block; line-height:1.2; }
+  .check-item.required { border-color:var(--navy); background:#EEF2F7; }
+  .check-item.safety { border-color:#C04A2B; background:#FDF2F0; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  hr.div { border:none; border-top:1px solid var(--line); margin:12px 0; }
+
+  .notes-area { width:100%; min-height:72px; border:1.5px solid var(--line); border-radius:4px; padding:8px 10px; font-family:inherit; font-size:13px; color:var(--text); background:var(--cream); resize:vertical; outline:none; -webkit-appearance:none; }
+  .notes-area:focus { border-color:var(--gold); }
+
+  .signoff { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .sig-block { border-top:2px solid var(--navy); padding-top:8px; }
+  .sig-block .sig-label { font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:600; }
+  .sig-block .sig-label-es { font-size:9px; font-style:italic; color:var(--gold); }
+  .sig-block .sig-line { height:44px; border-bottom:1px dotted var(--line); margin:6px 0; }
+  .sig-meta { display:flex; align-items:center; gap:8px; margin-top:4px; }
+  .sig-meta span { font-size:10px; color:var(--muted); white-space:nowrap; }
+  .sig-meta input { flex:1; border:none; border-bottom:1px solid var(--line); font-size:12px; background:transparent; outline:none; min-width:0; font-family:inherit; height:24px; color:var(--text); }
+
+  .submit-strip { background:white; border-top:3px solid var(--gold); padding:24px 20px; text-align:center; }
+  .submit-strip .ss-note { font-size:12px; color:var(--muted); margin-top:10px; line-height:1.6; }
+  .submit-strip .ss-note strong { color:var(--text); }
+
+  .tv-box { background:var(--cream); border:1px solid var(--line); border-radius:6px; padding:10px; margin-bottom:10px; }
+  .hvac-box, .hw-box { border-top:1px solid var(--line); padding-top:10px; margin-top:10px; }
+  .comm-box { border-top:1px solid var(--line); padding-top:10px; margin-top:10px; }
+
+  @media (max-width:640px) {
+    .doc-wrapper { padding:0; }
+    .card { border-radius:0; margin-bottom:8px; }
+    .doc-header { padding:14px; flex-direction:column; gap:10px; }
+    .doc-title-block { text-align:left; }
+    .card-body { padding:12px; }
+    .field-grid.fg-4 { grid-template-columns:1fr 1fr; }
+    .field-grid.fg-3 { grid-template-columns:1fr 1fr; }
+    .field-grid.fg-2-1-1 { grid-template-columns:1fr 1fr; }
+    .check-group, .check-group.cg-4 { grid-template-columns:1fr 1fr; }
+    .cap-row { grid-template-columns:repeat(3,1fr); }
+    .two-col { grid-template-columns:1fr; }
+    .signoff { grid-template-columns:1fr; }
+    .top-bar-label { display:none; }
+    .inline-field { flex-direction:column; gap:2px; }
+    .inline-field .ilbl { min-width:unset; white-space:normal; padding-top:0; font-weight:600; }
+    .field-line, .iline, input.field-line, textarea.field-line, textarea.iline { font-size:16px; }
+    input[type="date"], input[type="time"], input[type="tel"], input[type="email"] { font-size:16px; }
+    .cap-block input[type="text"] { font-size:16px; }
+    .notes-area { font-size:16px; }
+    .type-badge { min-height:44px; font-size:13px; }
+    .btn-muted, .btn-outline { padding:10px 12px; font-size:12px; }
+    .btn-gold { padding:10px 16px; }
+    .submit-strip { padding:20px 16px; }
+  }
+
+  @media print {
+    .howto-banner, .top-bar, .submit-strip, #status-banner { display:none !important; }
+    body { background:white; font-size:9pt; }
+    * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    .doc-wrapper { padding:0; max-width:100%; }
+    .card { border-radius:0; box-shadow:none; margin-bottom:0; page-break-after:always; page-break-inside:avoid; }
+    .card:last-child { page-break-after:auto; }
+    .card-body { padding:10mm 12mm 8mm; }
+    .doc-header { padding:8mm 12mm 6mm; }
+    textarea.field-line, textarea.iline { overflow:visible !important; height:auto !important; }
+    .field-grid.fg-4 { grid-template-columns:repeat(4,1fr) !important; }
+    .field-grid.fg-3 { grid-template-columns:repeat(3,1fr) !important; }
+    .check-group, .check-group.cg-4 { grid-template-columns:repeat(4,1fr) !important; }
+    .cap-row { grid-template-columns:repeat(5,1fr) !important; }
+    .two-col { grid-template-columns:1fr 1fr !important; }
+    .signoff { grid-template-columns:1fr 1fr !important; }
+    @page { size:A4; margin:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="howto-banner">
+  <div class="hb-icon">📋</div>
+  <div>
+    <strong>How to use / Cómo usar</strong>
+    <span class="hb-sub"><strong style="color:#0B1628;">How it works:</strong> the office shares <strong>one link</strong> to this form on WhatsApp — tap it and it opens right here in your browser. Fill in the sections (it auto-saves on this phone), then tap <strong>"📧 Send by Gmail"</strong> at the end and press Send in Gmail. Need a colleague to finish it? Tap <strong>"📤 Send to colleague"</strong> — it hands them a file that opens the form with everything you typed already inside. / La oficina comparte un enlace por WhatsApp: ábralo, rellene y pulse "Enviar por Gmail". Para pasarlo a un compañero, pulse "📤 Enviar a compañero" — recibe un archivo que abre el formulario con todo lo escrito.</span>
+  </div>
+</div>
+<div id="status-banner"></div>
+
+<div class="top-bar">
+  <div class="top-bar-left">
+    <img id="ds-logo" src="data:image/png;base64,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" alt="Domia Stays" style="height:32px;width:auto;object-fit:contain;">
+    <span class="top-bar-label">Property Onboarding Form v2</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span id="saved-indicator">✓ Saved</span>
+    <button type="button" class="btn-muted" onclick="window.print()">🖨 Print</button>
+    <button type="button" class="btn-muted" onclick="clearForm()">↺ New</button>
+    <button type="button" class="btn-muted" onclick="handoffToColleague()">📤 Send to colleague</button>
+    <button type="button" class="btn-outline" onclick="scrollToSend()">📧 Send →</button>
+  </div>
+</div>
+
+<div class="doc-wrapper">
+  <form id="onboarding-form" onsubmit="submitForm(event)">
+
+    <!-- HEADER CARD -->
+    <div class="card">
+      <div class="doc-header">
+        <div class="brand">
+          <img src="data:image/png;base64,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" alt="Domia Stays" class="logo-mark">
+          <div class="brand-text">
+            <div class="company">Domia Stays</div>
+            <div class="tagline">Benidorm · Luxury Holiday Rentals</div>
+          </div>
+        </div>
+        <div class="doc-title-block">
+          <div class="doc-name">Property Onboarding<br>Inspection Form</div>
+          <div class="doc-sub">DS · PROP · ONBOARDING</div>
+          <div class="doc-code">DS-FORM-PROP-001 · v2.0</div>
+        </div>
+      </div>
+      <div class="gold-strip"></div>
+    </div>
+
+    <!-- CARD 1: Sections 1–3 -->
+    <div class="card">
+      <div class="page-cont-header">
+        <span class="pch-title">Owner &amp; Property — Sections 1–3</span>
+        <span style="font-size:10px;color:var(--muted);font-family:monospace;">Page 1 of 3</span>
+      </div>
+      <div class="card-body">
+
+        <!-- SECTION 1: Property Identification -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">1</div>
+            <div class="section-titles"><span class="en">Property Identification</span><span class="es">Identificación de la Propiedad</span></div>
+          </div>
+          <div class="field-grid fg-2-1-1">
+            <div class="field-item"><label>Full Address <span class="es-lbl">/ Dirección completa</span></label><textarea id="f_address" class="field-line" rows="1" placeholder="Street name and number..."></textarea></div>
+            <div class="field-item"><label>Floor / Apt No. <span class="es-lbl">/ Piso / Nº</span></label><textarea id="f_floor" class="field-line" rows="1" placeholder="e.g. 3B"></textarea></div>
+            <div class="field-item"><label>Postal Code <span class="es-lbl">/ Código postal</span></label><textarea id="f_postal" class="field-line" rows="1" inputmode="numeric" placeholder="03500"></textarea></div>
+          </div>
+          <div class="field-grid fg-4">
+            <div class="field-item"><label>Complex / Building <span class="es-lbl">/ Edificio</span></label><textarea id="f_complex" class="field-line" rows="1" placeholder="Building or complex name..."></textarea></div>
+            <div class="field-item"><label>Owner Full Name <span class="es-lbl">/ Nombre propietario</span></label><textarea id="f_owner_name" class="field-line" rows="1" placeholder="Full name..."></textarea></div>
+            <div class="field-item"><label>Owner Phone <span class="es-lbl">/ Teléfono</span></label><input id="f_owner_phone" class="field-line" type="tel" inputmode="tel" placeholder="+34..."></div>
+            <div class="field-item"><label>Owner Email <span class="es-lbl">/ Email</span></label><input id="f_owner_email" class="field-line" type="email" inputmode="email" placeholder="owner@email.com"></div>
+          </div>
+          <div class="field-grid fg-4">
+            <div class="field-item"><label>DNI / NIE <span class="es-lbl">/ Documento identidad</span></label><textarea id="f_owner_dni" class="field-line" rows="1" placeholder="12345678A"></textarea></div>
+            <div class="field-item"><label>Profession <span class="es-lbl">/ Profesión</span></label><textarea id="f_owner_profession" class="field-line" rows="1" placeholder="e.g. Retired, Engineer..."></textarea></div>
+            <div class="field-item"><label>Residence City / Country <span class="es-lbl">/ Lugar de residencia</span></label><textarea id="f_owner_residence" class="field-line" rows="1" placeholder="City, Country..."></textarea></div>
+            <div class="field-item"><label>Billing Address <span class="es-lbl">/ Domicilio facturación</span></label><textarea id="f_owner_billing" class="field-line" rows="1" placeholder="If different from residence..."></textarea></div>
+          </div>
+          <div class="two-col" style="margin-bottom:8px;margin-top:4px;">
+            <div>
+              <span class="sub-lbl">Preferred Language <span class="es">/ Idioma de comunicación</span></span>
+              <div class="type-select">
+                <label class="type-badge"><input type="checkbox" id="lang_es"> Español</label>
+                <label class="type-badge"><input type="checkbox" id="lang_en"> English</label>
+                <label class="type-badge"><input type="checkbox" id="lang_de"> Deutsch</label>
+                <label class="type-badge"><input type="checkbox" id="lang_fr"> Français</label>
+                <label class="type-badge"><input type="checkbox" id="lang_other"> Other</label>
+              </div>
+            </div>
+            <div>
+              <span class="sub-lbl">Contact Method <span class="es">/ Método de contacto preferido</span></span>
+              <div class="type-select">
+                <label class="type-badge"><input type="checkbox" id="contact_call"> Phone call</label>
+                <label class="type-badge"><input type="checkbox" id="contact_wa"> WhatsApp only</label>
+                <label class="type-badge"><input type="checkbox" id="contact_email"> Email</label>
+                <label class="type-badge"><input type="checkbox" id="contact_any"> Any</label>
+              </div>
+            </div>
+          </div>
+          <div style="margin-bottom:8px;">
+            <span class="sub-lbl">Ownership <span class="es">/ Titularidad</span></span>
+            <div class="type-select" style="margin-bottom:6px;">
+              <label class="type-badge"><input type="checkbox" id="own_sole"> Sole owner / Propietario único</label>
+              <label class="type-badge"><input type="checkbox" id="own_joint"> Co-owner / Copropietario (spouse / partner)</label>
+            </div>
+            <div class="field-grid fg-4">
+              <div class="field-item"><label>Co-owner Full Name <span class="es-lbl">/ Nombre copropietario</span></label><textarea id="f_coowner_name" class="field-line" rows="1" placeholder="Full name of spouse / partner..."></textarea></div>
+              <div class="field-item"><label>Co-owner DNI / NIE <span class="es-lbl">/ Documento coprop.</span></label><textarea id="f_coowner_dni" class="field-line" rows="1" placeholder="Document number..."></textarea></div>
+              <div class="field-item"></div>
+              <div class="field-item"></div>
+            </div>
+          </div>
+          <div class="field-grid fg-4">
+            <div class="field-item"><label>① VUT Licence No. <span class="es-lbl">/ Nº VUT (regional)</span></label><textarea id="f_vut" class="field-line" rows="1" placeholder="VT-..."></textarea></div>
+            <div class="field-item"><label>② NRA/NRUA No. <span class="es-lbl">/ Nº Registro Nacional</span></label><textarea id="f_nra" class="field-line" rows="1" placeholder="NRA-..."></textarea></div>
+            <div class="field-item"><label>HOA Approval? <span class="es-lbl">/ ¿Aprobación Comunidad?</span></label><textarea id="f_hoa" class="field-line" rows="1" placeholder="Yes / Pending / N/A"></textarea></div>
+            <div class="field-item"><label>Cadastral Ref. <span class="es-lbl">/ Referencia catastral</span></label><textarea id="f_cadastral" class="field-line" rows="1"></textarea></div>
+          </div>
+          <div class="field-grid fg-4">
+            <div class="field-item"><label>VUT Status <span class="es-lbl">/ Estado VUT</span></label><textarea id="f_vut_status" class="field-line" rows="1" placeholder="Active / Pending..."></textarea></div>
+            <div class="field-item"><label>Cédula Habitabilidad <span class="es-lbl">/ Nº cédula</span></label><textarea id="f_cedula" class="field-line" rows="1"></textarea></div>
+            <div class="field-item"><label>Inspection Date <span class="es-lbl">/ Fecha inspección</span></label><input id="f_date" class="field-line" type="date"></div>
+            <div class="field-item"><label>Staff Name <span class="es-lbl">/ Nombre inspector</span></label><textarea id="f_staff" class="field-line" rows="1" placeholder="Your name..."></textarea></div>
+          </div>
+          <div style="margin-top:8px;">
+            <span class="sub-lbl">Property Type <span class="es">/ Tipo de propiedad</span></span>
+            <div class="type-select">
+              <label class="type-badge"><input type="checkbox" id="pt_studio"> Studio</label>
+              <label class="type-badge"><input type="checkbox" id="pt_1bed"> 1-Bed Apt</label>
+              <label class="type-badge"><input type="checkbox" id="pt_2bed"> 2-Bed Apt</label>
+              <label class="type-badge"><input type="checkbox" id="pt_3bed"> 3-Bed Apt</label>
+              <label class="type-badge"><input type="checkbox" id="pt_villa_np"> Villa (no pool)</label>
+              <label class="type-badge"><input type="checkbox" id="pt_villa_p"> Villa with Pool</label>
+              <label class="type-badge"><input type="checkbox" id="pt_penthouse"> Penthouse</label>
+            </div>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <!-- SECTION 2: Property Specifications -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">2</div>
+            <div class="section-titles"><span class="en">Property Specifications</span><span class="es">Características de la Propiedad</span></div>
+          </div>
+          <div class="cap-row">
+            <div class="cap-block"><div class="cb-icon">📐</div><span class="cb-label">Size (m²)</span><span class="cb-label-es">Superficie</span><input id="f_size" type="text" inputmode="numeric" placeholder="—"></div>
+            <div class="cap-block"><div class="cb-icon">🛏</div><span class="cb-label">Bedrooms</span><span class="cb-label-es">Dormitorios</span><input id="f_bedrooms" type="text" inputmode="numeric" placeholder="—"></div>
+            <div class="cap-block"><div class="cb-icon">🚿</div><span class="cb-label">Bathrooms</span><span class="cb-label-es">Baños</span><input id="f_bathrooms" type="text" inputmode="numeric" placeholder="—"></div>
+            <div class="cap-block"><div class="cb-icon">👥</div><span class="cb-label">Max Guests</span><span class="cb-label-es">Máx.</span><input id="f_maxguests" type="text" inputmode="numeric" placeholder="—"></div>
+            <div class="cap-block"><div class="cb-icon">🏢</div><span class="cb-label">Floor No.</span><span class="cb-label-es">Planta</span><input id="f_floorno" type="text" inputmode="numeric" placeholder="—"></div>
+          </div>
+          <div class="field-grid fg-4">
+            <div class="field-item"><label>Single Beds <span class="es-lbl">/ Individuales</span></label><input id="f_single_beds" class="field-line" type="text" inputmode="numeric" placeholder="0"></div>
+            <div class="field-item"><label>Double Beds <span class="es-lbl">/ Dobles</span></label><input id="f_double_beds" class="field-line" type="text" inputmode="numeric" placeholder="0"></div>
+            <div class="field-item"><label>Sofa Beds <span class="es-lbl">/ Sofás cama</span></label><input id="f_sofa_beds" class="field-line" type="text" inputmode="numeric" placeholder="0"></div>
+            <div class="field-item"><label>Extra Beds / Cots <span class="es-lbl">/ Extra</span></label><input id="f_extra_beds" class="field-line" type="text" inputmode="numeric" placeholder="0"></div>
+          </div>
+          <div class="field-grid fg-4">
+            <div class="field-item"><label>Balcony / Terrace <span class="es-lbl">/ Balcón / terraza</span></label><textarea id="f_balcony" class="field-line" rows="1" placeholder="Yes / size / type..."></textarea></div>
+            <div class="field-item"><label>View Type <span class="es-lbl">/ Tipo de vistas</span></label><textarea id="f_view" class="field-line" rows="1" placeholder="Sea / mountain / street..."></textarea></div>
+            <div class="field-item"><label>Community Pool <span class="es-lbl">/ Piscina comunitaria</span></label><textarea id="f_comm_pool" class="field-line" rows="1" placeholder="Yes / No / Heated..."></textarea></div>
+            <div class="field-item"><label>Lift / Elevator <span class="es-lbl">/ Ascensor</span></label><textarea id="f_lift" class="field-line" rows="1" placeholder="Yes / No / Floor..."></textarea></div>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <!-- SECTION 3: Access & Keys -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">3</div>
+            <div class="section-titles"><span class="en">Access &amp; Keys</span><span class="es">Acceso y Llaves</span></div>
+          </div>
+          <div class="two-col">
+            <div>
+              <div class="field-grid fg-1" style="margin-bottom:6px;">
+                <div class="field-item"><label>Key Collection Method <span class="es-lbl">/ Método de entrega de llaves</span></label><textarea id="f_key_method" class="field-line" rows="1" placeholder="Describe how the guest collects keys..."></textarea></div>
+              </div>
+              <div class="type-select" style="margin-bottom:8px;">
+                <label class="type-badge"><input type="checkbox" id="key_physical"> Physical key</label>
+                <label class="type-badge"><input type="checkbox" id="key_safe"> Key safe</label>
+                <label class="type-badge"><input type="checkbox" id="key_smart"> Smart lock</label>
+                <label class="type-badge"><input type="checkbox" id="key_pad"> Keypad</label>
+              </div>
+              <div class="inline-field"><span class="ilbl">Key safe code <span class="es">/ Código caja</span></span><textarea id="f_key_safe_code" class="iline" rows="1" placeholder="e.g. 1234"></textarea></div>
+              <div class="inline-field"><span class="ilbl">Smart lock code <span class="es">/ Smart lock</span></span><textarea id="f_smart_code" class="iline" rows="1"></textarea></div>
+              <div class="inline-field"><span class="ilbl">Building entry code <span class="es">/ Código portal</span></span><textarea id="f_building_code" class="iline" rows="1"></textarea></div>
+            </div>
+            <div>
+              <div class="inline-field"><span class="ilbl">No. of key sets <span class="es">/ Nº juegos de llaves</span></span><textarea id="f_key_sets" class="iline" rows="1" inputmode="numeric" placeholder="e.g. 2"></textarea></div>
+              <div class="inline-field"><span class="ilbl">Parking pass / fob <span class="es">/ Tarjeta parking</span></span><textarea id="f_parking_fob" class="iline" rows="1"></textarea></div>
+              <div class="inline-field"><span class="ilbl">Pool access card <span class="es">/ Tarjeta piscina</span></span><textarea id="f_pool_card" class="iline" rows="1"></textarea></div>
+              <div class="inline-field"><span class="ilbl">Mailbox key <span class="es">/ Llave buzón</span></span><textarea id="f_mailbox" class="iline" rows="1"></textarea></div>
+              <div class="inline-field"><span class="ilbl">Key safe location <span class="es">/ Ubicación caja</span></span><textarea id="f_key_safe_loc" class="iline" rows="1" placeholder="e.g. Front door, left side"></textarea></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="card-footer">
+        <span class="cf-left">Domia Stays Benidorm S.L. · <span class="cf-gold"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="076e6961684763686a6e667473667e742964686a">[email&#160;protected]</a></span> · domiastays.com</span>
+        <span class="cf-right">DS-FORM-PROP-001 · Page 1 of 3</span>
+      </div>
+    </div>
+
+    <!-- CARD 2: Sections 4–9 -->
+    <div class="card">
+      <div class="page-cont-header">
+        <span class="pch-title">Inventory &amp; Compliance — Sections 4–9</span>
+        <span style="font-size:10px;color:var(--muted);font-family:monospace;">Page 2 of 3</span>
+      </div>
+      <div class="card-body">
+
+        <!-- SECTION 4 -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">4</div>
+            <div class="section-titles"><span class="en">Kitchen &amp; Appliances</span><span class="es">Cocina y Electrodomésticos</span></div>
+          </div>
+          <div class="check-group cg-4">
+            <label class="check-item required"><input type="checkbox" id="k_kitchen"><span><span class="ci-en">Full kitchen</span><span class="ci-es">Cocina completa</span></span></label>
+            <label class="check-item"><input type="checkbox" id="k_fridge"><span><span class="ci-en">Fridge / freezer</span><span class="ci-es">Nevera / congelador</span></span></label>
+            <label class="check-item"><input type="checkbox" id="k_oven"><span><span class="ci-en">Oven</span><span class="ci-es">Horno</span></span></label>
+            <label class="check-item"><input type="checkbox" id="k_microwave"><span><span class="ci-en">Microwave</span><span class="ci-es">Microondas</span></span></label>
+            <label class="check-item"><input type="checkbox" id="k_dishwasher"><span><span class="ci-en">Dishwasher</span><span class="ci-es">Lavavajillas</span></span></label>
+            <label class="check-item"><input type="checkbox" id="k_coffee"><span><span class="ci-en">Coffee maker</span><span class="ci-es">Cafetera</span></span></label>
+            <label class="check-item"><input type="checkbox" id="k_toaster"><span><span class="ci-en">Toaster</span><span class="ci-es">Tostadora</span></span></label>
+            <label class="check-item"><input type="checkbox" id="k_kettle"><span><span class="ci-en">Kettle</span><span class="ci-es">Hervidor</span></span></label>
+            <label class="check-item"><input type="checkbox" id="k_hob"><span><span class="ci-en">Hob / Stove</span><span class="ci-es">Cocina / placa</span></span></label>
+            <label class="check-item"><input type="checkbox" id="k_extractor"><span><span class="ci-en">Extractor fan</span><span class="ci-es">Campana extractora</span></span></label>
+            <label class="check-item"><input type="checkbox" id="k_pots"><span><span class="ci-en">Pots &amp; pans</span><span class="ci-es">Ollas y sartenes</span></span></label>
+            <label class="check-item"><input type="checkbox" id="k_cutlery"><span><span class="ci-en">Cutlery &amp; crockery</span><span class="ci-es">Cubiertos y vajilla</span></span></label>
+          </div>
+          <div style="margin-top:10px;">
+            <span class="sub-lbl">Stove / Hob Type <span class="es">/ Tipo de cocina</span></span>
+            <div class="type-select">
+              <label class="type-badge"><input type="checkbox" id="stove_electric"> Electric / Eléctrica</label>
+              <label class="type-badge"><input type="checkbox" id="stove_gas"> Gas</label>
+              <label class="type-badge"><input type="checkbox" id="stove_induction"> Induction / Inducción</label>
+              <label class="type-badge"><input type="checkbox" id="stove_vitro"> Vitroceramic / Vitrocerámica</label>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <span class="sub-lbl">Cleaning &amp; Equipment <span class="es">/ Limpieza y Equipamiento</span></span>
+            <div class="check-group cg-4">
+              <label class="check-item"><input type="checkbox" id="k_extcord"><span><span class="ci-en">Extension cord(s)</span><span class="ci-es">Regleta / seif prelungitor</span></span></label>
+              <label class="check-item"><input type="checkbox" id="k_vacuum"><span><span class="ci-en">Vacuum cleaner</span><span class="ci-es">Aspirador</span></span></label>
+              <label class="check-item"><input type="checkbox" id="k_mopbucket"><span><span class="ci-en">Mop + bucket</span><span class="ci-es">Fregona + cubo</span></span></label>
+              <label class="check-item"><input type="checkbox" id="k_dustpan"><span><span class="ci-en">Dustpan &amp; broom</span><span class="ci-es">Recogedor y escoba</span></span></label>
+              <label class="check-item"><input type="checkbox" id="k_wringer"><span><span class="ci-en">Mop wringer</span><span class="ci-es">Cubo escurridor</span></span></label>
+              <label class="check-item"><input type="checkbox" id="k_hairdryer"><span><span class="ci-en">Hair dryer</span><span class="ci-es">Secador de pelo</span></span></label>
+              <label class="check-item"><input type="checkbox" id="k_babycrib"><span><span class="ci-en">Baby crib / cot</span><span class="ci-es">Cuna bebé</span></span></label>
+              <label class="check-item"><input type="checkbox" id="k_highchair"><span><span class="ci-en">Baby / high chair</span><span class="ci-es">Trona bebé</span></span></label>
+            </div>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <!-- SECTION 5 -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">5</div>
+            <div class="section-titles"><span class="en">Laundry, Climate &amp; Connectivity</span><span class="es">Lavandería, Climatización y Conectividad</span></div>
+          </div>
+          <div class="check-group cg-4">
+            <label class="check-item required"><input type="checkbox" id="l_washer"><span><span class="ci-en">Washing machine</span><span class="ci-es">Lavadora</span></span></label>
+            <label class="check-item"><input type="checkbox" id="l_dryer"><span><span class="ci-en">Dryer</span><span class="ci-es">Secadora</span></span></label>
+            <label class="check-item"><input type="checkbox" id="l_iron"><span><span class="ci-en">Iron &amp; ironing board</span><span class="ci-es">Tabla y plancha</span></span></label>
+            <label class="check-item"><input type="checkbox" id="l_airer"><span><span class="ci-en">Clothes airer</span><span class="ci-es">Tendedero</span></span></label>
+            <label class="check-item required"><input type="checkbox" id="l_ac"><span><span class="ci-en">Air conditioning</span><span class="ci-es">Aire acondicionado</span></span></label>
+            <label class="check-item"><input type="checkbox" id="l_heating"><span><span class="ci-en">Heating</span><span class="ci-es">Calefacción</span></span></label>
+            <label class="check-item"><input type="checkbox" id="l_fan"><span><span class="ci-en">Ceiling fan</span><span class="ci-es">Ventilador de techo</span></span></label>
+            <label class="check-item required"><input type="checkbox" id="l_wifi"><span><span class="ci-en">WiFi (router present)</span><span class="ci-es">WiFi presente</span></span></label>
+          </div>
+          <div class="field-grid fg-4" style="margin-top:8px;">
+            <div class="field-item"><label>WiFi Network (SSID) <span class="es-lbl">/ Nombre red WiFi</span></label><textarea id="f_wifi_name" class="field-line" rows="1" placeholder="Network name..."></textarea></div>
+            <div class="field-item"><label>WiFi Password <span class="es-lbl">/ Contraseña WiFi</span></label><textarea id="f_wifi_pass" class="field-line" rows="1" placeholder="Password..."></textarea></div>
+            <div class="field-item"><label>No. of AC Units <span class="es-lbl">/ Nº unidades A/C</span></label><input id="f_ac_units" class="field-line" type="text" inputmode="numeric" placeholder="e.g. 2"></div>
+            <div class="field-item"><label>AC Brand / Model <span class="es-lbl">/ Marca / modelo A/C</span></label><textarea id="f_ac_brand" class="field-line" rows="1" placeholder="e.g. Daikin Split 9000 BTU"></textarea></div>
+          </div>
+          <div class="hvac-box">
+            <span class="sub-lbl">Heating / A·C System Type <span class="es">/ Tipo de climatización</span></span>
+            <div class="check-group cg-4">
+              <label class="check-item"><input type="checkbox" id="hvac_ducted"><span><span class="ci-en">Ducted system</span><span class="ci-es">Por conductos</span></span></label>
+              <label class="check-item"><input type="checkbox" id="hvac_split"><span><span class="ci-en">Split unit(s)</span><span class="ci-es">Splits</span></span></label>
+              <label class="check-item"><input type="checkbox" id="hvac_floorfan"><span><span class="ci-en">Floor fan(s)</span><span class="ci-es">Ventilador de pie</span></span></label>
+              <label class="check-item"><input type="checkbox" id="hvac_elec_heat"><span><span class="ci-en">Electric air heating</span><span class="ci-es">Calefacción eléctrica</span></span></label>
+              <label class="check-item"><input type="checkbox" id="hvac_gas_rad"><span><span class="ci-en">Gas radiators</span><span class="ci-es">Radiadores de gas</span></span></label>
+            </div>
+            <div class="field-grid fg-4" style="margin-top:6px;">
+              <div class="field-item"><label>No. of Splits <span class="es-lbl">/ Nº splits</span></label><input id="f_splits" class="field-line" type="text" inputmode="numeric" placeholder="e.g. 3"></div>
+              <div class="field-item"><label>No. of Floor Fans <span class="es-lbl">/ Nº ventiladores pie</span></label><input id="f_floor_fans" class="field-line" type="text" inputmode="numeric" placeholder="e.g. 2"></div>
+              <div class="field-item"><label>No. of Ceiling Fans <span class="es-lbl">/ Nº ventiladores techo</span></label><input id="f_ceil_fans" class="field-line" type="text" inputmode="numeric" placeholder="e.g. 1"></div>
+              <div class="field-item"><label>No. of Radiators <span class="es-lbl">/ Nº radiadores</span></label><input id="f_radiators" class="field-line" type="text" inputmode="numeric" placeholder="e.g. 4"></div>
+            </div>
+          </div>
+          <div class="hw-box">
+            <span class="sub-lbl">Hot Water System <span class="es">/ Sistema de Agua Caliente (ACS)</span></span>
+            <div class="type-select">
+              <label class="type-badge"><input type="checkbox" id="hw_gas"> Gas water heater / Calentador gas</label>
+              <label class="type-badge"><input type="checkbox" id="hw_electric"> Electric boiler / Termo eléctrico</label>
+              <label class="type-badge"><input type="checkbox" id="hw_aerothermal"> Aerothermal / Aerotermia</label>
+              <label class="type-badge"><input type="checkbox" id="hw_central"> Central / Centralizado</label>
+              <label class="type-badge"><input type="checkbox" id="hw_solar"> Solar / Solar térmica</label>
+            </div>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <!-- SECTION 6 -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">6</div>
+            <div class="section-titles"><span class="en">Entertainment, Outdoor &amp; Extras</span><span class="es">Entretenimiento, Exterior y Extras</span></div>
+          </div>
+          <div class="tv-box">
+            <span class="sub-lbl" style="margin-top:0;">Television <span class="es">/ Televisión</span></span>
+            <div class="two-col" style="gap:8px;margin-bottom:6px;">
+              <div>
+                <span class="sub-lbl" style="font-size:9px;margin-bottom:4px;">TV Type / Tipo</span>
+                <div class="type-select">
+                  <label class="type-badge"><input type="checkbox" id="tv_smart"> Smart TV</label>
+                  <label class="type-badge"><input type="checkbox" id="tv_normal"> Normal TV</label>
+                </div>
+              </div>
+              <div class="field-grid fg-2">
+                <div class="field-item"><label>No. of TVs <span class="es-lbl">/ Nº televisores</span></label><input id="f_tv_count" class="field-line" type="text" inputmode="numeric" placeholder="e.g. 2"></div>
+                <div class="field-item"><label>Main TV size (in.) <span class="es-lbl">/ Pulgadas TV</span></label><input id="f_tv_size" class="field-line" type="text" inputmode="numeric" placeholder="e.g. 55"></div>
+              </div>
+            </div>
+            <div class="check-group cg-4">
+              <label class="check-item"><input type="checkbox" id="e_netflix"><span><span class="ci-en">Netflix / streaming</span><span class="ci-es">Netflix / streaming</span></span></label>
+            </div>
+          </div>
+          <div class="check-group cg-4">
+            <label class="check-item"><input type="checkbox" id="e_games"><span><span class="ci-en">Board games / books</span><span class="ci-es">Juegos / libros</span></span></label>
+            <label class="check-item"><input type="checkbox" id="e_privpool"><span><span class="ci-en">Private pool</span><span class="ci-es">Piscina privada</span></span></label>
+            <label class="check-item"><input type="checkbox" id="e_bbq"><span><span class="ci-en">BBQ / grill</span><span class="ci-es">Barbacoa / parrilla</span></span></label>
+            <label class="check-item"><input type="checkbox" id="e_outdoor"><span><span class="ci-en">Outdoor furniture</span><span class="ci-es">Mobiliario exterior</span></span></label>
+            <label class="check-item"><input type="checkbox" id="e_loungers"><span><span class="ci-en">Sun loungers</span><span class="ci-es">Tumbonas</span></span></label>
+            <label class="check-item"><input type="checkbox" id="e_parking"><span><span class="ci-en">Parking space</span><span class="ci-es">Plaza de parking</span></span></label>
+            <label class="check-item"><input type="checkbox" id="e_garage"><span><span class="ci-en">Garage</span><span class="ci-es">Garaje</span></span></label>
+            <label class="check-item"><input type="checkbox" id="e_storage"><span><span class="ci-en">Storage room</span><span class="ci-es">Trastero</span></span></label>
+            <label class="check-item"><input type="checkbox" id="e_seaview"><span><span class="ci-en">Sea view</span><span class="ci-es">Vistas al mar</span></span></label>
+          </div>
+          <div class="field-grid fg-2" style="margin-top:8px;">
+            <div class="field-item"><label>Pool dimensions / type <span class="es-lbl">/ Dimensiones y tipo de piscina</span></label><textarea id="f_pool_dim" class="field-line" rows="1" placeholder="e.g. 8×4m, saltwater..."></textarea></div>
+            <div class="field-item"><label>Parking space no. / location <span class="es-lbl">/ Nº plaza / ubicación</span></label><textarea id="f_parking_no" class="field-line" rows="1" placeholder="e.g. Space 12, underground..."></textarea></div>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <!-- SECTION 7 -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">7</div>
+            <div class="section-titles"><span class="en">Safety &amp; Compliance</span><span class="es">Seguridad y Cumplimiento Legal</span></div>
+          </div>
+          <div class="check-group cg-4">
+            <label class="check-item safety"><input type="checkbox" id="s_smoke"><span><span class="ci-en">Smoke detector ×__</span><span class="ci-es">Detector de humo</span></span></label>
+            <label class="check-item safety"><input type="checkbox" id="s_co"><span><span class="ci-en">CO detector</span><span class="ci-es">Detector CO</span></span></label>
+            <label class="check-item safety"><input type="checkbox" id="s_extinguisher"><span><span class="ci-en">Fire extinguisher</span><span class="ci-es">Extintor</span></span></label>
+            <label class="check-item safety"><input type="checkbox" id="s_firstaid"><span><span class="ci-en">First aid kit</span><span class="ci-es">Botiquín</span></span></label>
+            <label class="check-item safety"><input type="checkbox" id="s_exit"><span><span class="ci-en">Emergency exit plan</span><span class="ci-es">Plan de evacuación</span></span></label>
+            <label class="check-item safety"><input type="checkbox" id="s_poolfence"><span><span class="ci-en">Pool safety fence</span><span class="ci-es">Valla piscina</span></span></label>
+            <label class="check-item required"><input type="checkbox" id="s_vut_display"><span><span class="ci-en">VUT licence displayed</span><span class="ci-es">Placa VUT en exterior</span></span></label>
+            <label class="check-item required"><input type="checkbox" id="s_nra_ok"><span><span class="ci-en">NRA number obtained</span><span class="ci-es">Nº NRA nacional OK</span></span></label>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <!-- SECTION 8 -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">8</div>
+            <div class="section-titles"><span class="en">Extra Notes</span><span class="es">Notas Adicionales</span></div>
+          </div>
+          <textarea id="f_extra_notes" class="notes-area" placeholder="Additional observations, special features, owner requests... / Observaciones adicionales, características especiales, solicitudes del propietario..."></textarea>
+        </div>
+
+        <hr class="div">
+
+        <!-- SECTION 9 -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">9</div>
+            <div class="section-titles"><span class="en">House Rules</span><span class="es">Normas de la Casa</span></div>
+          </div>
+          <div class="two-col">
+            <div>
+              <span class="sub-lbl">Allowed / Permitido <span class="es">— tick to allow</span></span>
+              <div class="check-group cg-2">
+                <label class="check-item"><input type="checkbox" id="r_pets"><span><span class="ci-en">Pets allowed</span><span class="ci-es">Mascotas</span></span></label>
+                <label class="check-item"><input type="checkbox" id="r_smoking"><span><span class="ci-en">Smoking inside</span><span class="ci-es">Fumar dentro</span></span></label>
+                <label class="check-item"><input type="checkbox" id="r_events"><span><span class="ci-en">Events / parties</span><span class="ci-es">Fiestas / eventos</span></span></label>
+                <label class="check-item"><input type="checkbox" id="r_children"><span><span class="ci-en">Children welcome</span><span class="ci-es">Se aceptan niños</span></span></label>
+              </div>
+              <div class="inline-field" style="margin-top:8px;"><span class="ilbl">Quiet hours <span class="es">/ Silencio</span></span><textarea id="f_quiet_hours" class="iline" rows="1" placeholder="e.g. 22:00 – 08:00"></textarea></div>
+              <div class="inline-field"><span class="ilbl">Max guests <span class="es">/ Máx. huéspedes</span></span><textarea id="f_max_guests_rules" class="iline" rows="1" inputmode="numeric"></textarea></div>
+            </div>
+            <div>
+              <span class="sub-lbl">Check-in / Check-out <span class="es">/ Horarios</span></span>
+              <div class="field-grid fg-2">
+                <div class="field-item"><label>Check-in from <span class="es-lbl">/ Entrada desde</span></label><input id="f_checkin" class="field-line" type="time"></div>
+                <div class="field-item"><label>Check-out by <span class="es-lbl">/ Salida antes de</span></label><input id="f_checkout" class="field-line" type="time"></div>
+              </div>
+              <div class="inline-field" style="margin-top:6px;"><span class="ilbl">Late check-in? <span class="es">/ ¿Entrada tardía?</span></span><textarea id="f_late_checkin" class="iline" rows="1" placeholder="Yes / No / Arrange with owner"></textarea></div>
+              <div class="inline-field"><span class="ilbl">Early check-in? <span class="es">/ ¿Anticipada?</span></span><textarea id="f_early_checkin" class="iline" rows="1" placeholder="Yes / No / Subject to fee"></textarea></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="card-footer">
+        <span class="cf-left">Domia Stays Benidorm S.L. · <span class="cf-gold"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e68f888089a682898b8f879592879f95c885898b">[email&#160;protected]</a></span> · domiastays.com</span>
+        <span class="cf-right">DS-FORM-PROP-001 · Page 2 of 3</span>
+      </div>
+    </div>
+
+    <!-- CARD 3: Sections 10–14 -->
+    <div class="card">
+      <div class="page-cont-header">
+        <span class="pch-title">Utilities, Listing &amp; Sign-Off — Sections 10–14</span>
+        <span style="font-size:10px;color:var(--muted);font-family:monospace;">Page 3 of 3</span>
+      </div>
+      <div class="card-body">
+
+        <!-- SECTION 10 -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">10</div>
+            <div class="section-titles"><span class="en">Utilities &amp; Building Information</span><span class="es">Suministros e Información del Edificio</span></div>
+          </div>
+          <div class="two-col">
+            <div>
+              <div class="inline-field"><span class="ilbl">Electricity provider <span class="es">/ Eléctrica</span></span><textarea id="f_elec" class="iline" rows="1" placeholder="e.g. Endesa, Iberdrola"></textarea></div>
+              <div class="inline-field"><span class="ilbl">Water meter location <span class="es">/ Contador agua</span></span><textarea id="f_water" class="iline" rows="1" placeholder="Location in property..."></textarea></div>
+              <div class="inline-field"><span class="ilbl">Electricity meter <span class="es">/ Contador luz</span></span><textarea id="f_elec_meter" class="iline" rows="1" placeholder="Location in property..."></textarea></div>
+              <div class="inline-field"><span class="ilbl">Fuse box location <span class="es">/ Cuadro eléctrico</span></span><textarea id="f_fusebox" class="iline" rows="1" placeholder="Location in property..."></textarea></div>
+              <div class="inline-field"><span class="ilbl">Internet provider <span class="es">/ Proveedor internet</span></span><textarea id="f_internet" class="iline" rows="1" placeholder="e.g. Movistar, Orange"></textarea></div>
+            </div>
+            <div>
+              <div class="inline-field"><span class="ilbl">Community fees paid? <span class="es">/ ¿Cuotas al día?</span></span><textarea id="f_comm_fees" class="iline" rows="1" placeholder="Yes / No / Amount"></textarea></div>
+              <div class="inline-field"><span class="ilbl">Community manager <span class="es">/ Administrador</span></span><textarea id="f_comm_mgr" class="iline" rows="1" placeholder="Name and phone number..."></textarea></div>
+              <div class="inline-field"><span class="ilbl">Bin location <span class="es">/ Contenedores basura</span></span><textarea id="f_bins" class="iline" rows="1" placeholder="Street / underground..."></textarea></div>
+              <div class="inline-field"><span class="ilbl">Pool hours <span class="es">/ Horario piscina</span></span><textarea id="f_pool_hours" class="iline" rows="1" placeholder="e.g. 09:00 – 21:00"></textarea></div>
+            </div>
+          </div>
+          <div class="comm-box">
+            <span class="sub-lbl">Community Amenities <span class="es">/ Instalaciones Comunitarias</span></span>
+            <div class="check-group cg-4">
+              <label class="check-item"><input type="checkbox" id="comm_pool_children"><span><span class="ci-en">Children's pool</span><span class="ci-es">Piscina infantil</span></span></label>
+              <label class="check-item"><input type="checkbox" id="comm_playground"><span><span class="ci-en">Playground</span><span class="ci-es">Parque infantil</span></span></label>
+              <label class="check-item"><input type="checkbox" id="comm_tennis"><span><span class="ci-en">Tennis court</span><span class="ci-es">Pista de tenis</span></span></label>
+              <label class="check-item"><input type="checkbox" id="comm_padel"><span><span class="ci-en">Padel court</span><span class="ci-es">Pista de pádel</span></span></label>
+              <label class="check-item"><input type="checkbox" id="comm_rec"><span><span class="ci-en">Recreation / leisure area</span><span class="ci-es">Zona recreativa</span></span></label>
+              <label class="check-item"><input type="checkbox" id="comm_work"><span><span class="ci-en">Work / coworking area</span><span class="ci-es">Zona de trabajo</span></span></label>
+              <label class="check-item"><input type="checkbox" id="comm_jacuzzi"><span><span class="ci-en">Jacuzzi / hot tub</span><span class="ci-es">Jacuzzi</span></span></label>
+              <label class="check-item"><input type="checkbox" id="comm_heated_pool"><span><span class="ci-en">Heated pool</span><span class="ci-es">Piscina climatizada</span></span></label>
+              <label class="check-item"><input type="checkbox" id="comm_sauna"><span><span class="ci-en">Sauna</span><span class="ci-es">Sauna</span></span></label>
+              <label class="check-item"><input type="checkbox" id="comm_gym"><span><span class="ci-en">Gym / fitness</span><span class="ci-es">Gimnasio</span></span></label>
+            </div>
+            <div class="field-grid fg-1" style="margin-top:8px;">
+              <div class="field-item"><label>Community Rules <span class="es-lbl">/ Normas de la comunidad</span></label><textarea id="f_comm_rules" class="field-line" rows="2" placeholder="Key community rules, noise restrictions, pool rules... / Normas clave, silencio, piscina..."></textarea></div>
+              <div class="field-item"><label>Community Facility Access Details <span class="es-lbl">/ Cómo acceder a las instalaciones</span></label><textarea id="f_comm_access" class="field-line" rows="2" placeholder="How to access pool, gym, facilities — fob, card, code... / Cómo acceder — llave, tarjeta, código..."></textarea></div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <!-- SECTION 11 -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">11</div>
+            <div class="section-titles"><span class="en">Listing Highlights &amp; Nearby Attractions</span><span class="es">Puntos Destacados y Atracciones Cercanas</span></div>
+          </div>
+          <div class="two-col">
+            <div>
+              <div class="field-item" style="margin-bottom:6px;">
+                <label>3 Best Features <span class="es-lbl">/ Las 3 mejores características</span></label>
+                <textarea id="f_feat1" class="field-line" rows="1" style="margin-bottom:6px;" placeholder="Feature 1 — e.g. Stunning sea views"></textarea>
+                <textarea id="f_feat2" class="field-line" rows="1" style="margin-bottom:6px;" placeholder="Feature 2..."></textarea>
+                <textarea id="f_feat3" class="field-line" rows="1" placeholder="Feature 3..."></textarea>
+              </div>
+              <div class="field-item" style="margin-top:6px;"><label>Nearest Beach &amp; distance <span class="es-lbl">/ Playa más cercana</span></label><textarea id="f_beach" class="field-line" rows="1" placeholder="e.g. Playa Levante, 5 min walk"></textarea></div>
+              <div class="field-item" style="margin-top:6px;"><label>Nearest Supermarket <span class="es-lbl">/ Supermercado cercano</span></label><textarea id="f_supermarket" class="field-line" rows="1" placeholder="Name and distance..."></textarea></div>
+            </div>
+            <div>
+              <div class="field-item">
+                <label>Restaurants / Bars nearby <span class="es-lbl">/ Restaurantes / bares</span></label>
+                <textarea id="f_restaurants1" class="field-line" rows="1" style="margin-bottom:6px;" placeholder="Name and distance..."></textarea>
+                <textarea id="f_restaurants2" class="field-line" rows="1" placeholder="Name and distance..."></textarea>
+              </div>
+              <div class="field-item" style="margin-top:6px;"><label>Distance to Benidorm centre <span class="es-lbl">/ Distancia al centro</span></label><textarea id="f_centre_dist" class="field-line" rows="1" placeholder="e.g. 2 km, 10 min drive"></textarea></div>
+              <div class="field-item" style="margin-top:6px;"><label>Nearest public transport <span class="es-lbl">/ Transporte público</span></label><textarea id="f_transport" class="field-line" rows="1" placeholder="Bus stop / TRAM / taxi rank..."></textarea></div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <!-- SECTION 12 -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">12</div>
+            <div class="section-titles"><span class="en">OTA Listing Ready?</span><span class="es">¿Listo para Publicar en Plataformas?</span></div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <span class="sub-lbl">Rental Type <span class="es">/ Tipo de arrendamiento</span></span>
+            <div class="type-select">
+              <label class="type-badge"><input type="checkbox" id="rental_seasonal"> Seasonal rental / Arrendamiento temporal</label>
+              <label class="type-badge"><input type="checkbox" id="rental_vut"> VUT – Vivienda de Uso Turístico</label>
+            </div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px;font-style:italic;">Both types require NRUA registration / Ambos tipos requieren Nº NRUA</div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-style:italic;">Both VUT + NRA numbers must appear on every listing / Ambos números deben aparecer en cada anuncio</div>
+          <div class="check-group cg-4">
+            <label class="check-item safety"><input type="checkbox" id="ota_vut"><span><span class="ci-en">① VUT obtained</span><span class="ci-es">Nº VUT (GVA)</span></span></label>
+            <label class="check-item safety"><input type="checkbox" id="ota_nra"><span><span class="ci-en">② NRA/NRUA obtained</span><span class="ci-es">Nº NRA nacional</span></span></label>
+            <label class="check-item safety"><input type="checkbox" id="ota_hoa"><span><span class="ci-en">HOA 60% approved</span><span class="ci-es">Comunidad aprobada</span></span></label>
+            <label class="check-item safety"><input type="checkbox" id="ota_ses"><span><span class="ci-en">SES.Hospedajes reg.</span><span class="ci-es">Alta SES.Hospedajes</span></span></label>
+            <label class="check-item required"><input type="checkbox" id="ota_cedula"><span><span class="ci-en">Cédula habitabilidad</span><span class="ci-es">Cédula válida</span></span></label>
+            <label class="check-item required"><input type="checkbox" id="ota_cadastral"><span><span class="ci-en">Cadastral ref. OK</span><span class="ci-es">Ref. catastral OK</span></span></label>
+            <label class="check-item required"><input type="checkbox" id="ota_imcu"><span><span class="ci-en">Municipal IMCU OK</span><span class="ci-es">Informe IMCU OK</span></span></label>
+            <label class="check-item required"><input type="checkbox" id="ota_rules"><span><span class="ci-en">House rules given</span><span class="ci-es">Normas entregadas</span></span></label>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <!-- SECTION 13 -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">13</div>
+            <div class="section-titles"><span class="en">General Observations &amp; Issues to Flag</span><span class="es">Observaciones e Incidencias</span></div>
+          </div>
+          <textarea id="f_observations" class="notes-area" style="min-height:90px;" placeholder="Note any damage, missing items, maintenance issues... / Anote daños, artículos faltantes, problemas de mantenimiento..."></textarea>
+        </div>
+
+        <hr class="div">
+
+        <!-- SECTION 14 -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num">14</div>
+            <div class="section-titles"><span class="en">Sign-Off &amp; Confirmation</span><span class="es">Firma y Confirmación</span></div>
+          </div>
+          <div class="info-box" style="margin-bottom:10px;">
+            <span class="ib-en">By signing, the inspector confirms all information is accurate, and the owner confirms they have reviewed and approved the details for use in OTA listings.</span>
+            <span class="ib-es">Con la firma, el inspector confirma que la información es precisa y el propietario aprueba los datos para su uso en plataformas OTA.</span>
+          </div>
+          <div class="signoff">
+            <div class="sig-block">
+              <span class="sig-label">Inspector Signature</span>
+              <span class="sig-label-es">Firma del inspector</span>
+              <div class="sig-line"></div>
+              <div class="sig-meta"><span>Name / Nombre:</span><input id="sig_inspector_name" type="text" placeholder="Print full name..."></div>
+              <div class="sig-meta" style="margin-top:4px;"><span>Date / Fecha:</span><input id="sig_inspector_date" type="date"></div>
+            </div>
+            <div class="sig-block">
+              <span class="sig-label">Owner Signature</span>
+              <span class="sig-label-es">Firma del propietario</span>
+              <div class="sig-line"></div>
+              <div class="sig-meta"><span>Name / Nombre:</span><input id="sig_owner_name" type="text" placeholder="Print full name..."></div>
+              <div class="sig-meta" style="margin-top:4px;"><span>Date / Fecha:</span><input id="sig_owner_date" type="date"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="card-footer">
+        <span class="cf-left">Domia Stays Benidorm S.L. · <span class="cf-gold"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="70191e161f30141f1d191103041109035e131f1d">[email&#160;protected]</a></span> · +34 666 64 72 45 · domiastays.com</span>
+        <span class="cf-right">DS-FORM-PROP-001 · Page 3 of 3</span>
+      </div>
+    </div>
+
+    <!-- SUBMIT STRIP -->
+    <div class="submit-strip">
+      <button type="submit" id="submit-btn" class="btn-gold" style="padding:16px 44px;font-size:16px;border-radius:6px;box-shadow:0 4px 20px rgba(201,165,92,.4);letter-spacing:.02em;">📧 Send by Gmail to Domia Stays</button>
+      <p class="ss-note">
+        Opens <strong>Gmail on this phone</strong> with the full report already written and addressed to <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5d34333b321d393230343c2e293c242e733e3230">[email&#160;protected]</a></strong> — check it and <strong>tap Send inside Gmail</strong>. The email arrives from your own Gmail account, so the office sees who sent it and can reply to you.<br>
+        <span style="color:#6B7A8D;">/ Se abre Gmail con el informe completo dirigido a <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e980878f86a98d868480889a9d88909ac78a8684">[email&#160;protected]</a> — revíselo y pulse Enviar en Gmail. El correo sale desde su propia cuenta de Gmail.</span>
+      </p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+        <button type="button" class="btn-outline" style="color:#0B1628;border-color:#0B1628;" onclick="handoffToColleague()">📤 Send to colleague / Enviar a compañero</button>
+        <button type="button" class="btn-outline" style="color:#0B1628;border-color:#0B1628;" onclick="saveProgressFile()">💾 Save form file / Guardar</button>
+        <button type="button" class="btn-outline" style="color:#0B1628;border-color:#0B1628;" onclick="downloadWord()">📝 Save as Word / Word</button>
+        <button type="button" class="btn-outline" style="color:#0B1628;border-color:#0B1628;" onclick="window.print()">📄 Save as PDF</button>
+        <button type="button" class="btn-outline" style="color:#0B1628;border-color:#0B1628;" onclick="otherEmailApp()">✉️ No Gmail? Other email app</button>
+      </div>
+      <p class="ss-note" style="font-size:11px;">
+        <strong>📤 Send to colleague:</strong> packs everything typed so far into a form file and opens the WhatsApp / email / AirDrop share sheet — just pick your colleague. They tap the file and the form opens <em>already filled in</em>, ready to continue and send. Nothing gets dropped. / Enví­a a un compañero un archivo con todo lo escrito: elija WhatsApp o email y su compañero abre el archivo para continuar.<br>
+        <strong>💾 Save form file:</strong> backup for computers — saves the form with its data as a file named after the property address. / Copia de seguridad para ordenador, con el nombre de la dirección.<br>
+        <strong>📄 Save as PDF:</strong> in the print screen, choose "Save as PDF" — a 3-page branded copy to keep. / En la pantalla de impresión, elija "Guardar como PDF".<br>
+        <strong>📝 Save as Word:</strong> saves a branded Word document (.doc) with every field — open and edit it in Microsoft Word. / Guarda un documento Word (.doc) con la marca y todos los campos, editable en Word.</p>
+    </div>
+
+  </form>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="application/json" id="ds-embedded-data">null</script>
+<script>
+// Pristine copy of this page, captured before any user interaction —
+// used by saveProgressFile() to write a shareable copy of the form.
+var DS_TEMPLATE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+// ── Auto-resize textareas ──────────────────────────────
+function resizeTA(ta) {
+  ta.style.height = 'auto';
+  ta.style.height = ta.scrollHeight + 'px';
+}
+// ── Mirror live values into HTML attributes ────────────
+// Typed text and ticked boxes normally live only as JS properties, so a plain
+// browser "Save Page As" (or Print/PDF) loses them. Copying each value into its
+// value/checked ATTRIBUTE as staff type makes EVERY save method keep the data.
+// Setting defaultValue/defaultChecked updates the attribute without touching the
+// live value or the cursor.
+function mirror(el) {
+  if (!el) return;
+  var tag = el.tagName;
+  if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') return;
+  if (el.type === 'checkbox' || el.type === 'radio') { el.defaultChecked = el.checked; }
+  else { el.defaultValue = el.value; }
+}
+function mirrorAll() { document.querySelectorAll('input, textarea, select').forEach(mirror); }
+
+document.addEventListener('input', function(e) {
+  if (e.target.tagName === 'TEXTAREA') resizeTA(e.target);
+  mirror(e.target);
+  scheduleSave();
+});
+document.addEventListener('change', function(e) { mirror(e.target); scheduleSave(); });
+
+// ── Collect form data ──────────────────────────────────
+function collectData(skipEmpty) {
+  var data = {};
+  document.querySelectorAll('[id]').forEach(function(el) {
+    var tag = el.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      if (el.type === 'checkbox') {
+        if (!skipEmpty || el.checked) data[el.id] = el.checked;
+      } else {
+        if (!skipEmpty || (el.value && el.value.trim() !== '')) data[el.id] = el.value;
+      }
+    }
+  });
+  return data;
+}
+
+// ── Pack / unpack data for share links (#d=...) ────────
+function encodeData(obj) {
+  var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+  return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function decodeData(s) {
+  s = s.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  return JSON.parse(decodeURIComponent(escape(atob(s))));
+}
+
+// ── Auto-save to localStorage ──────────────────────────
+var saveTimer;
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(doSave, 900);
+}
+function doSave() {
+  var data = collectData(false);
+  try {
+    localStorage.setItem('ds_prop_form_v2', JSON.stringify(data));
+    var ind = document.getElementById('saved-indicator');
+    if (ind) {
+      ind.style.opacity = '1';
+      clearTimeout(ind._t);
+      ind._t = setTimeout(function() { ind.style.opacity = '0'; }, 2500);
+    }
+  } catch(e) {}
+}
+
+// ── Load saved data ────────────────────────────────────
+// Priority 1: data inside a WhatsApp share link (#d=...).
+// Priority 2: data embedded in a saved "form file" copy.
+// Priority 3: this phone's own auto-save (localStorage).
+(function loadForm() {
+  var raw = null;
+  var mh = (location.hash || '').match(/[#&]d=([A-Za-z0-9\-_]+)/);
+  if (mh) {
+    try { raw = JSON.stringify(decodeData(mh[1])); } catch(e) {}
+  }
+  if (!raw) {
+    try {
+      var en = document.getElementById('ds-embedded-data');
+      var embedded = en ? JSON.parse(en.textContent) : null;
+      if (embedded && typeof embedded === 'object') raw = JSON.stringify(embedded);
+    } catch(e) {}
+  }
+  if (!raw) {
+    try { raw = localStorage.getItem('ds_prop_form_v2'); } catch(e) {}
+  }
+  if (!raw) return;
+  try {
+    var data = JSON.parse(raw);
+    Object.keys(data).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox') {
+        el.checked = !!data[id];
+      } else {
+        el.value = data[id];
+        if (el.tagName === 'TEXTAREA' && data[id]) resizeTA(el);
+      }
+      mirror(el);
+    });
+  } catch(e) {}
+})();
+
+// ── Helpers ────────────────────────────────────────────
+function clearForm() {
+  if (!confirm('Start a new property form? All current data will be cleared.')) return;
+  try { localStorage.removeItem('ds_prop_form_v2'); } catch(e) {}
+  try { document.getElementById('ds-embedded-data').textContent = 'null'; } catch(e) {}
+  try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
+  // Clear the mirrored attributes first, otherwise reset() would restore the
+  // typed text (we saved it as the default value).
+  document.querySelectorAll('input, textarea, select').forEach(function(el) {
+    if (el.type === 'checkbox' || el.type === 'radio') el.defaultChecked = false;
+    else el.defaultValue = '';
+  });
+  document.getElementById('onboarding-form').reset();
+  document.querySelectorAll('textarea').forEach(function(ta) { resizeTA(ta); });
+}
+function scrollToSend() {
+  var el = document.getElementById('submit-btn');
+  if (!el) return;
+  var y = el.getBoundingClientRect().top + window.pageYOffset - 80;
+  window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
+// ── Build email body ───────────────────────────────────
+function get(id) {
+  var el = document.getElementById(id);
+  if (!el) return '—';
+  if (el.type === 'checkbox') return el.checked ? 'YES' : 'no';
+  return el.value.trim() || '—';
+}
+function chk(id, lbl) {
+  var el = document.getElementById(id);
+  return (el && el.checked ? '[X]' : '[ ]') + ' ' + lbl;
+}
+function sel(ids, lbls) {
+  var out = ids.map(function(id, i) {
+    var el = document.getElementById(id);
+    return (el && el.checked) ? lbls[i] : null;
+  }).filter(Boolean).join(', ');
+  return out || '—';
+}
+function buildEmailBody() {
+  var L = [];
+  function sec(t) { L.push(''); L.push('*' + t + '*'); }
+  function f(lbl, id) { L.push(lbl + ': ' + get(id)); }
+
+  L.push('DOMIA STAYS — PROPERTY ONBOARDING FORM v2');
+  L.push('Submitted by: ' + get('f_staff') + '  |  Date: ' + get('f_date'));
+  L.push('Property: ' + get('f_address'));
+
+  sec('1. PROPERTY IDENTIFICATION');
+  f('Address', 'f_address'); f('Floor / Apt', 'f_floor'); f('Postal Code', 'f_postal');
+  f('Complex / Building', 'f_complex');
+  f('Owner Name', 'f_owner_name'); f('Owner Phone', 'f_owner_phone'); f('Owner Email', 'f_owner_email');
+  f('DNI / NIE', 'f_owner_dni'); f('Profession', 'f_owner_profession');
+  f('Residence', 'f_owner_residence'); f('Billing Address', 'f_owner_billing');
+  L.push('Language: ' + sel(['lang_es','lang_en','lang_de','lang_fr','lang_other'],['Español','English','Deutsch','Français','Other']));
+  L.push('Contact: ' + sel(['contact_call','contact_wa','contact_email','contact_any'],['Phone call','WhatsApp only','Email','Any']));
+  L.push('Ownership: ' + sel(['own_sole','own_joint'],['Sole owner','Co-owner']));
+  f('Co-owner Name', 'f_coowner_name'); f('Co-owner DNI', 'f_coowner_dni');
+  f('VUT No.', 'f_vut'); f('NRA/NRUA No.', 'f_nra');
+  f('HOA Approval', 'f_hoa'); f('Cadastral Ref.', 'f_cadastral');
+  f('VUT Status', 'f_vut_status'); f('Cédula Habitabilidad', 'f_cedula');
+  f('Inspection Date', 'f_date'); f('Staff Name', 'f_staff');
+  L.push('Property Type: ' + sel(['pt_studio','pt_1bed','pt_2bed','pt_3bed','pt_villa_np','pt_villa_p','pt_penthouse'],['Studio','1-Bed Apt','2-Bed Apt','3-Bed Apt','Villa (no pool)','Villa with Pool','Penthouse']));
+
+  sec('2. PROPERTY SPECIFICATIONS');
+  f('Size (m2)', 'f_size'); f('Bedrooms', 'f_bedrooms'); f('Bathrooms', 'f_bathrooms');
+  f('Max Guests', 'f_maxguests'); f('Floor No.', 'f_floorno');
+  f('Single Beds', 'f_single_beds'); f('Double Beds', 'f_double_beds');
+  f('Sofa Beds', 'f_sofa_beds'); f('Extra Beds/Cots', 'f_extra_beds');
+  f('Balcony/Terrace', 'f_balcony'); f('View Type', 'f_view');
+  f('Community Pool', 'f_comm_pool'); f('Lift/Elevator', 'f_lift');
+
+  sec('3. ACCESS & KEYS');
+  f('Key Method', 'f_key_method');
+  L.push('Key Types: ' + sel(['key_physical','key_safe','key_smart','key_pad'],['Physical key','Key safe','Smart lock','Keypad']));
+  f('Key Safe Code', 'f_key_safe_code'); f('Smart Lock Code', 'f_smart_code');
+  f('Building Entry Code', 'f_building_code'); f('No. Key Sets', 'f_key_sets');
+  f('Parking Pass', 'f_parking_fob'); f('Pool Card', 'f_pool_card');
+  f('Mailbox Key', 'f_mailbox'); f('Key Safe Location', 'f_key_safe_loc');
+
+  sec('4. KITCHEN & APPLIANCES');
+  [['k_kitchen','Full kitchen'],['k_fridge','Fridge/Freezer'],['k_oven','Oven'],['k_microwave','Microwave'],['k_dishwasher','Dishwasher'],['k_coffee','Coffee maker'],['k_toaster','Toaster'],['k_kettle','Kettle'],['k_hob','Hob/Stove'],['k_extractor','Extractor fan'],['k_pots','Pots & pans'],['k_cutlery','Cutlery & crockery']].forEach(function(x){L.push(chk(x[0],x[1]));});
+  L.push('Stove type: ' + sel(['stove_electric','stove_gas','stove_induction','stove_vitro'],['Electric','Gas','Induction','Vitroceramic']));
+  [['k_extcord','Extension cord(s)'],['k_vacuum','Vacuum cleaner'],['k_mopbucket','Mop + bucket'],['k_dustpan','Dustpan & broom'],['k_wringer','Mop wringer'],['k_hairdryer','Hair dryer'],['k_babycrib','Baby crib'],['k_highchair','High chair']].forEach(function(x){L.push(chk(x[0],x[1]));});
+
+  sec('5. LAUNDRY, CLIMATE & CONNECTIVITY');
+  [['l_washer','Washing machine'],['l_dryer','Dryer'],['l_iron','Iron & board'],['l_airer','Clothes airer'],['l_ac','Air conditioning'],['l_heating','Heating'],['l_fan','Ceiling fan'],['l_wifi','WiFi router']].forEach(function(x){L.push(chk(x[0],x[1]));});
+  f('WiFi SSID', 'f_wifi_name'); f('WiFi Password', 'f_wifi_pass');
+  f('No. AC Units', 'f_ac_units'); f('AC Brand/Model', 'f_ac_brand');
+  L.push('HVAC: ' + sel(['hvac_ducted','hvac_split','hvac_floorfan','hvac_elec_heat','hvac_gas_rad'],['Ducted','Split','Floor fans','Electric heating','Gas radiators']));
+  f('Splits', 'f_splits'); f('Floor Fans', 'f_floor_fans'); f('Ceiling Fans', 'f_ceil_fans'); f('Radiators', 'f_radiators');
+  L.push('Hot Water: ' + sel(['hw_gas','hw_electric','hw_aerothermal','hw_central','hw_solar'],['Gas','Electric boiler','Aerothermal','Central','Solar']));
+
+  sec('6. ENTERTAINMENT, OUTDOOR & EXTRAS');
+  L.push('TV: ' + sel(['tv_smart','tv_normal'],['Smart TV','Normal TV']));
+  f('No. TVs', 'f_tv_count'); f('TV Size', 'f_tv_size');
+  [['e_netflix','Netflix'],['e_games','Board games/books'],['e_privpool','Private pool'],['e_bbq','BBQ'],['e_outdoor','Outdoor furniture'],['e_loungers','Sun loungers'],['e_parking','Parking'],['e_garage','Garage'],['e_storage','Storage'],['e_seaview','Sea view']].forEach(function(x){L.push(chk(x[0],x[1]));});
+  f('Pool Dimensions', 'f_pool_dim'); f('Parking Space', 'f_parking_no');
+
+  sec('7. SAFETY & COMPLIANCE');
+  [['s_smoke','Smoke detector'],['s_co','CO detector'],['s_extinguisher','Fire extinguisher'],['s_firstaid','First aid kit'],['s_exit','Emergency exit'],['s_poolfence','Pool fence'],['s_vut_display','VUT displayed'],['s_nra_ok','NRA obtained']].forEach(function(x){L.push(chk(x[0],x[1]));});
+
+  sec('8. EXTRA NOTES');
+  f('Notes', 'f_extra_notes');
+
+  sec('9. HOUSE RULES');
+  [['r_pets','Pets'],['r_smoking','Smoking inside'],['r_events','Events/parties'],['r_children','Children welcome']].forEach(function(x){L.push(chk(x[0],x[1]));});
+  f('Quiet Hours', 'f_quiet_hours'); f('Max Guests', 'f_max_guests_rules');
+  f('Check-in From', 'f_checkin'); f('Check-out By', 'f_checkout');
+  f('Late Check-in', 'f_late_checkin'); f('Early Check-in', 'f_early_checkin');
+
+  sec('10. UTILITIES & BUILDING');
+  f('Electricity Provider', 'f_elec'); f('Water Meter', 'f_water');
+  f('Electricity Meter', 'f_elec_meter'); f('Fuse Box', 'f_fusebox');
+  f('Internet Provider', 'f_internet'); f('Community Fees', 'f_comm_fees');
+  f('Community Manager', 'f_comm_mgr'); f('Bin Location', 'f_bins'); f('Pool Hours', 'f_pool_hours');
+  L.push('Community Amenities: ' + sel(['comm_pool_children','comm_playground','comm_tennis','comm_padel','comm_rec','comm_work','comm_jacuzzi','comm_heated_pool','comm_sauna','comm_gym'],["Children pool","Playground","Tennis","Padel","Recreation","Coworking","Jacuzzi","Heated pool","Sauna","Gym"]));
+  f('Community Rules', 'f_comm_rules'); f('Facility Access', 'f_comm_access');
+
+  sec('11. LISTING HIGHLIGHTS');
+  f('Best Feature 1', 'f_feat1'); f('Best Feature 2', 'f_feat2'); f('Best Feature 3', 'f_feat3');
+  f('Nearest Beach', 'f_beach'); f('Nearest Supermarket', 'f_supermarket');
+  f('Restaurants 1', 'f_restaurants1'); f('Restaurants 2', 'f_restaurants2');
+  f('Distance to Centre', 'f_centre_dist'); f('Public Transport', 'f_transport');
+
+  sec('12. OTA LISTING READINESS');
+  L.push('Rental Type: ' + sel(['rental_seasonal','rental_vut'],['Seasonal','VUT']));
+  [['ota_vut','VUT number obtained'],['ota_nra','NRA/NRUA obtained'],['ota_hoa','HOA 60% approved'],['ota_ses','SES.Hospedajes registered'],['ota_cedula','Cédula habitabilidad'],['ota_cadastral','Cadastral ref.'],['ota_imcu','IMCU report OK'],['ota_rules','House rules given']].forEach(function(x){L.push(chk(x[0],x[1]));});
+
+  sec('13. OBSERVATIONS');
+  f('Observations / Issues', 'f_observations');
+
+  L.push(''); L.push('----------');
+  L.push('Inspector: ' + get('sig_inspector_name') + '  |  Date: ' + get('sig_inspector_date'));
+  L.push('Owner: ' + get('sig_owner_name') + '  |  Date: ' + get('sig_owner_date'));
+  L.push('Sent via Domia Stays Property Onboarding Form v2 · domiastays.com');
+  return L.join('\n');
+}
+
+// ── Compact report: only filled fields / checked items ──
+function buildReport(compact) {
+  var text = buildEmailBody();
+  if (!compact) return text;
+  return text.split('\n').filter(function(line) {
+    if (/: \u2014$/.test(line)) return false;      // empty fields
+    if (line.indexOf('[ ] ') === 0) return false; // unchecked items
+    return true;
+  }).join('\n');
+}
+function showBanner(msg, ok) {
+  var b = document.getElementById('status-banner');
+  if (!b) return;
+  b.textContent = msg;
+  b.style.display = 'block';
+  b.style.background = ok ? '#D4EDDA' : '#FFF3CD';
+  b.style.borderBottomColor = ok ? '#28A745' : '#C9A55C';
+  b.style.color = ok ? '#155724' : '#7A5C00';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Form submit ────────────────────────────────────────
+function getMeta() {
+  var address = ((document.getElementById('f_address') || {}).value || 'Unknown property').trim();
+  var date = (document.getElementById('f_date') || {}).value || new Date().toISOString().split('T')[0];
+  var staff = ((document.getElementById('f_staff') || {}).value || '').trim();
+  return { address: address, date: date, staff: staff, subject: 'Property Onboarding — ' + address + ' — ' + date };
+}
+function submitForm(e) {
+  e.preventDefault();
+  sendEmail();
+}
+
+// ── Email delivery: staff member's own Gmail account ──
+var EMAIL_TO = 'info@domiastays.com';
+// Very long reports can get cut off when handed to Gmail through a link,
+// so above this size a .txt copy is also saved for the staff member to attach.
+var GMAIL_BODY_LIMIT = 6000;
+
+function sendEmail() {
+  doSave();
+  var m = getMeta();
+  var report = buildReport(true);
+  var body = report;
+
+  if (report.length > GMAIL_BODY_LIMIT) {
+    downloadCopy(); // full report saved to the phone, named after the property
+    body = 'Property Onboarding completed\n'
+      + 'Property: ' + m.address + '\n'
+      + 'Inspector: ' + m.staff + '  |  Date: ' + m.date + '\n\n'
+      + '*** The full report was just saved to this phone (Downloads folder). ***\n'
+      + 'PLEASE ATTACH IT to this email before tapping Send.\n'
+      + '/ IMPORTANTE: el informe completo se ha guardado en Descargas. ADJ\u00daNTELO antes de enviar.\n\n'
+      + '--- Report preview (may be shortened) ---\n\n'
+      + report.slice(0, GMAIL_BODY_LIMIT);
+    showBanner('\ud83d\udcce Long report: a file was saved to this phone — ATTACH IT in Gmail before tapping Send / Adjunte el archivo guardado antes de enviar', false);
+  } else {
+    showBanner('\ud83d\udce7 Gmail is opening with the report addressed to ' + EMAIL_TO + ' — check it and tap SEND inside Gmail / Revise y pulse ENVIAR en Gmail', false);
+  }
+
+  // Opens the Gmail app (or Gmail in the browser) with everything pre-filled.
+  // The email is sent from the staff member's own Gmail account, so the office
+  // sees who sent it and can reply directly.
+  var url = 'https://mail.google.com/mail/?view=cm&fs=1'
+    + '&to=' + encodeURIComponent(EMAIL_TO)
+    + '&su=' + encodeURIComponent(m.subject)
+    + '&body=' + encodeURIComponent(body);
+  var w = window.open(url, '_blank');
+  if (!w) window.location.href = url;
+}
+
+// ── Fallback: any other email app via mailto ──────────
+function otherEmailApp() {
+  doSave();
+  var m = getMeta();
+  downloadCopy();
+  var body = 'Property Onboarding completed\n'
+    + 'Property: ' + m.address + '\n'
+    + 'Inspector: ' + m.staff + '  |  Date: ' + m.date + '\n\n'
+    + '*** IMPORTANT: the full report was just saved to this phone as a .txt file (Downloads folder). ***\n'
+    + 'PLEASE ATTACH IT to this email before tapping Send.\n'
+    + '/ IMPORTANTE: el informe completo se ha guardado como archivo .txt en Descargas. ADJ\u00daNTELO antes de enviar.';
+  showBanner('\ud83d\udcce Report file saved to this phone — ATTACH IT to the email that just opened, then send', false);
+  window.location.href = 'mailto:' + EMAIL_TO + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(body);
+}
+
+// ── Backup 1: download a text copy ─────────────────────
+function downloadCopy() {
+  doSave();
+  var m = getMeta();
+  var text = buildEmailBody();
+  var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = ('Onboarding - ' + m.address + ' - ' + m.date).replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+
+// ── Share progress by WhatsApp (link with data inside) ─
+// Builds a link to this form with everything typed so far packed into it,
+// and opens WhatsApp so the staff member can send it to a colleague.
+// The colleague taps the link and the form opens already filled in.
+function buildProgressFile(m) {
+  var data = collectData(false);
+  var json = JSON.stringify(data).replace(/<\//g, '<\\/'); // keep the saved HTML valid
+  var html = DS_TEMPLATE.replace(
+    /(<script type="application\/json" id="ds-embedded-data">)[\s\S]*?(<\/script)/,
+    function(_, open, close) { return open + json + close; }
+  );
+  var name = ('Domia Onboarding - ' + m.address).replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.html';
+  return { html: html, name: name };
+}
+
+// ── Send to colleague (hands over the actual file) ─────
+// Packs everything typed so far into a self-contained form file and opens the
+// phone's native share sheet (WhatsApp / email / AirDrop / etc.) so the staff
+// member just picks the colleague. The colleague taps the file and the form
+// opens ALREADY FILLED IN, ready to continue and send. No URL length limits,
+// so nothing gets dropped. Falls back to a download on desktop.
+async function handoffToColleague() {
+  doSave();
+  var m = getMeta();
+  var built = buildProgressFile(m);
+
+  try {
+    if (navigator.canShare) {
+      var file = new File([built.html], built.name, { type: 'text/html' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: 'Domia Stays \u2014 Property Onboarding',
+          text: 'Property: ' + m.address + (m.staff ? ' \u2014 started by ' + m.staff : '')
+            + '. Open this file to continue the form with everything filled in so far.'
+        });
+        showBanner('\ud83d\udce4 Sent \u2014 your colleague opens the file to continue exactly where you left off / Enviado: su compa\u00f1ero abre el archivo y contin\u00faa', true);
+        return;
+      }
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return; // staff cancelled the share sheet
+  }
+
+  // Fallback (desktop / no share sheet): download the file to attach manually.
+  var blob = new Blob([built.html], { type: 'text/html;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = built.name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  showBanner('\ud83d\udcbe Saved as "' + built.name + '" \u2014 attach it to a WhatsApp or email so a colleague can open it and continue / Guardado: adj\u00fantelo por WhatsApp o email', true);
+}
+
+// ── Warn if this copy was opened as a file, not the link ─
+(function() {
+  if (location.protocol === 'http:' || location.protocol === 'https:') return;
+  var host = document.querySelector('.howto-banner div');
+  if (!host) return;
+  var p = document.createElement('div');
+  p.style.cssText = 'margin-top:6px;color:#7A5C00;font-weight:600;font-size:12px;';
+  p.textContent = '\u2139\ufe0f This copy was opened as a file. You can fill it in, Send by Gmail, and use "Send to colleague" (it saves a file to share). / Esta copia se abri\u00f3 como archivo: puede rellenarla, enviar por Gmail y usar "Enviar a compa\u00f1ero".';
+  host.appendChild(p);
+})();
+
+// ── Save the whole form (with data) as a shareable file ─
+// Downloads a copy of this page, named after the property address, with
+// everything typed so far embedded inside. Any staff member can open that
+// file on any phone or computer, see the data, continue, and send.
+function saveProgressFile() {
+  doSave();
+  var m = getMeta();
+  var data = collectData(false);
+  var json = JSON.stringify(data).replace(/<\//g, '<\\/'); // keep the saved HTML valid
+  var html = DS_TEMPLATE.replace(
+    /(<script type="application\/json" id="ds-embedded-data">)[\s\S]*?(<\/script)/,
+    function(_, open, close) { return open + json + close; }
+  );
+  var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = ('Domia Onboarding - ' + m.address).replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.html';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  showBanner('\ud83d\udcbe Saved to Downloads as "Domia Onboarding - ' + m.address + '.html" — share it by WhatsApp so a colleague can open it and continue / Comp\u00e1rtalo por WhatsApp para que un compa\u00f1ero contin\u00fae', true);
+}
+
+
+// ── Save as Word (.doc) — branded, full record of every field ──────────
+// Builds a Word-compatible HTML document (opens in Microsoft Word / Google Docs
+// / Pages) that reproduces the branded form with every field and every checkbox,
+// showing what was filled and what was left blank.
+function wEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function wText(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+
+function buildWordDoc() {
+  var m = getMeta();
+  var logo = (document.querySelector('.brand img') || {}).src || '';
+  var out = [];
+
+  out.push('<table class="mast" width="100%" cellspacing="0" cellpadding="0"><tr>');
+  out.push('<td class="mastcell" bgcolor="#0B1628">'
+    + (logo ? '<img src="' + logo + '" width="44" height="44" style="vertical-align:middle;margin-right:10px">' : '')
+    + '<span class="mastco">Domia Stays</span> <span class="masttag">Benidorm &middot; Luxury Holiday Rentals</span></td>');
+  out.push('<td class="mastcell" bgcolor="#0B1628" align="right"><span class="mastdoc">Property Onboarding Inspection Form</span><br><span class="mastcode">DS-FORM-PROP-001 &middot; v2.0</span></td>');
+  out.push('</tr></table>');
+  out.push('<p class="meta"><b>Property:</b> ' + wEsc(m.address) + ' &nbsp;|&nbsp; <b>Inspector:</b> ' + wEsc(m.staff || '\u2014') + ' &nbsp;|&nbsp; <b>Date:</b> ' + wEsc(m.date) + '</p>');
+
+  function fieldRow(label, val) {
+    return '<table class="fr" width="100%" cellspacing="0" cellpadding="0"><tr>'
+      + '<td class="frl">' + wEsc(label) + '</td>'
+      + '<td class="frv">' + (wEsc(val) || '&nbsp;') + '</td></tr></table>';
+  }
+
+  document.querySelectorAll('.card .section').forEach(function(sec) {
+    var num = wText(sec.querySelector('.section-num'));
+    var en = wText(sec.querySelector('.section-titles .en'));
+    var es = wText(sec.querySelector('.section-titles .es'));
+    out.push('<table class="sec" width="100%" cellspacing="0" cellpadding="0"><tr>'
+      + '<td class="secnum" bgcolor="#0B1628">' + wEsc(num) + '</td>'
+      + '<td class="sectitle" bgcolor="#0B1628"><b>' + wEsc(en) + '</b> &nbsp; <span class="seces">' + wEsc(es) + '</span></td></tr></table>');
+
+    var nodes = sec.querySelectorAll('.sub-lbl, .field-item, .inline-field, .cap-block, .type-badge, .check-item, textarea.notes-area, .sig-block');
+    var chips = [];
+    function flushChips() {
+      if (!chips.length) return;
+      var rows = '';
+      for (var i = 0; i < chips.length; i += 2) {
+        var a = '<td class="chip">' + (chips[i].on ? '&#9746;' : '&#9744;') + ' ' + wEsc(chips[i].label) + '</td>';
+        var b = chips[i + 1] ? '<td class="chip">' + (chips[i + 1].on ? '&#9746;' : '&#9744;') + ' ' + wEsc(chips[i + 1].label) + '</td>' : '<td></td>';
+        rows += '<tr>' + a + b + '</tr>';
+      }
+      out.push('<table class="chips" width="100%" cellspacing="0" cellpadding="0">' + rows + '</table>');
+      chips = [];
+    }
+
+    nodes.forEach(function(n) {
+      if (n.classList.contains('type-badge') || n.classList.contains('check-item')) {
+        var cb = n.querySelector('input');
+        var lbl = n.classList.contains('check-item') ? wText(n.querySelector('.ci-en')) : wText(n);
+        chips.push({ on: !!(cb && cb.checked), label: lbl });
+        return;
+      }
+      flushChips();
+      if (n.classList.contains('sub-lbl')) {
+        out.push('<p class="sublbl">' + wEsc(wText(n)) + '</p>');
+      } else if (n.classList.contains('field-item')) {
+        var controls = n.querySelectorAll('input, textarea');
+        if (!controls.length) return;
+        var label = n.querySelector('label');
+        var vals = [].map.call(controls, function(c) { return c.value.trim(); }).filter(Boolean).join('  \u00b7  ');
+        out.push(fieldRow(label ? wText(label) : '', vals));
+      } else if (n.classList.contains('inline-field')) {
+        var c2 = n.querySelector('input, textarea');
+        out.push(fieldRow(wText(n.querySelector('.ilbl')), c2 ? c2.value.trim() : ''));
+      } else if (n.classList.contains('cap-block')) {
+        var c3 = n.querySelector('input');
+        out.push(fieldRow((wText(n.querySelector('.cb-label')) + ' ' + wText(n.querySelector('.cb-label-es'))).trim(), c3 ? c3.value.trim() : ''));
+      } else if (n.tagName === 'TEXTAREA' && n.classList.contains('notes-area')) {
+        out.push('<div class="notesval">' + (wEsc(n.value.trim()) || '&nbsp;') + '</div>');
+      } else if (n.classList.contains('sig-block')) {
+        var inps = n.querySelectorAll('input');
+        out.push('<table class="sig" width="100%" cellspacing="0" cellpadding="0">'
+          + '<tr><td class="sigl"><b>' + wEsc(wText(n.querySelector('.sig-label'))) + '</b></td></tr>'
+          + '<tr><td class="sigline">&nbsp;</td></tr>'
+          + '<tr><td class="sigmeta">Name / Nombre: ' + (wEsc(inps[0] ? inps[0].value.trim() : '') || '__________________')
+          + ' &nbsp;&nbsp; Date / Fecha: ' + (wEsc(inps[1] ? inps[1].value.trim() : '') || '____________') + '</td></tr></table>');
+      }
+    });
+    flushChips();
+  });
+
+  var styles = '@page{size:A4;margin:1.4cm}'
+    + 'body{font-family:Arial,Helvetica,sans-serif;font-size:10pt;color:#1C2B40;}'
+    + '.mastcell{color:#fff;padding:9px 12px;}'
+    + '.mastco{color:#C9A55C;font-size:16pt;font-weight:bold;}'
+    + '.masttag{color:#cfc6b0;font-size:7.5pt;}'
+    + '.mastdoc{color:#ffffff;font-size:9pt;font-weight:bold;}'
+    + '.mastcode{color:#C9A55C;font-size:7.5pt;font-family:Consolas,monospace;}'
+    + '.meta{font-size:9pt;margin:8px 0 12px;}'
+    + '.sec{margin:13px 0 4px;}'
+    + '.secnum{color:#C9A55C;font-weight:bold;width:26px;text-align:center;font-size:11pt;padding:5px;}'
+    + '.sectitle{color:#fff;padding:5px 10px;font-size:10pt;}'
+    + '.seces{color:#C9A55C;font-style:italic;font-size:9pt;}'
+    + '.frl{color:#6B7A8D;font-size:8.5pt;font-weight:bold;width:42%;padding:3px 8px 3px 0;vertical-align:top;}'
+    + '.frv{font-size:10pt;padding:3px 0;border-bottom:1px solid #D4CCBA;vertical-align:bottom;}'
+    + '.sublbl{color:#0B1628;font-weight:bold;font-size:9pt;margin:9px 0 3px;}'
+    + '.chip{font-size:9pt;padding:2px 8px 2px 0;width:50%;}'
+    + '.notesval{border:1px solid #D4CCBA;background:#FAF8F3;padding:6px 8px;font-size:10pt;margin:4px 0;}'
+    + '.sig{margin-top:8px;}.sigl{padding-bottom:2px;font-size:9pt;}.sigline{border-bottom:1px solid #888;height:30px;}.sigmeta{font-size:9pt;padding-top:3px;}';
+
+  return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'
+    + '<head><meta charset="utf-8"><title>Domia Stays \u2014 Property Onboarding</title>'
+    + '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->'
+    + '<style>' + styles + '</style></head><body>' + out.join('\n') + '</body></html>';
+}
+
+function downloadWord() {
+  doSave();
+  var m = getMeta();
+  var doc = buildWordDoc();
+  var blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = ('Domia Onboarding - ' + m.address + ' - ' + m.date).replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.doc';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  showBanner('\ud83d\udcdd Word document saved to Downloads — open it in Microsoft Word / Documento Word guardado en Descargas', true);
+}
+</script>
+</body>
+</html>
