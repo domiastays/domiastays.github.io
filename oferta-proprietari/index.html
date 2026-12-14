@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domia Stays · Ofertă pentru proprietari</title>
+<meta name="description" content="Ofertă Domia Stays pentru proprietari: administrare completă în Benidorm, 20% din venitul net, calculator de câștig.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Domia Stays · Ofertă pentru proprietari">
+<meta property="og:description" content="Administrare completă a locuinței dumneavoastră în Benidorm. Servicii, tarife și calculator de câștig.">
+<meta property="og:image" content="https://domiastays.github.io/oferta-proprietari/img/benidorm-dusk.jpg">
+<meta property="og:url" content="https://domiastays.github.io/oferta-proprietari/">
+<link rel="icon" href="img/monogram-gold.svg">
+<style>
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-wght-normal.woff2) format("woff2");font-weight:300 700;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 700;unicode-range:U+0100-02AF,U+0218-021B,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:300 700;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 700;unicode-range:U+0100-02AF,U+0218-021B,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light;--navy:#0F2740;--deep:#0A1C2F;--lift:#183A5C;--gold:#B08547;--gold-d:#AD8040;--gold-l:#E1D1B9;--cream:#FDEED3;--paper:#F7F5F0;--ink:#1A2430;--soft:#55616F;--rule:rgba(15,39,64,.14);--grad:linear-gradient(135deg,#AD8040,#E1D1B9);--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:14px}
+h3{font-size:24px;margin-bottom:6px}
+p{margin:0 0 12px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,8vw,104px) max(5vw,18px)}
+.dark{background:var(--navy);color:#F4EFE6}
+.dark .lead,.dark .muted{color:rgba(244,239,230,.76)}
+.kicker{display:block;color:var(--gold);font-size:15px;font-weight:600;margin-bottom:10px}
+.dark .kicker{color:var(--gold-l)}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
+.muted{color:var(--soft);font-size:15px}
+.nw{white-space:nowrap}
+.gold{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* bara de sus */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,28,47,.94);backdrop-filter:blur(8px);color:#F4EFE6;display:flex;align-items:center;gap:18px;padding:8px max(5vw,18px);min-height:56px}
+.top .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px;text-decoration:none;flex:none}
+.top .brand img{width:30px;height:30px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 10px;border-radius:99px;color:rgba(244,239,230,.8)}
+.nav a:hover,.nav a:focus-visible{color:#fff;background:rgba(255,255,255,.08)}
+/* butoane */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.g{background:var(--gold);color:var(--navy)}
+.btn.g:hover{background:var(--gold-l)}
+.btn.o{border-color:rgba(244,239,230,.4);color:#F4EFE6}
+.btn.o:hover{border-color:#F4EFE6}
+.btn.n{background:var(--navy);color:var(--gold-l)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* 1. copertă */
+.hero{position:relative;color:#F4EFE6;background:var(--deep);overflow:hidden}
+.hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,28,47,.96) 0%,rgba(10,28,47,.82) 48%,rgba(10,28,47,.35) 100%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:min(86vh,760px);padding:clamp(40px,7vw,90px) max(5vw,18px);max-width:calc(1180px + 2*max(5vw,18px))}
+.hero .logo{width:150px;margin-bottom:28px}
+.hero h1{font-size:clamp(38px,5.6vw,66px);line-height:1.04}
+.hero p.lead{color:rgba(244,239,230,.82);margin-top:18px}
+.seal{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:center;display:grid;place-items:center;text-align:center}
+.seal svg{position:absolute;inset:0;width:100%;height:100%}
+.seal .big{font-family:var(--serif);font-size:clamp(84px,11vw,132px);line-height:.9}
+.seal .sub{font-size:15px;color:rgba(244,239,230,.82);max-width:20ch;margin:8px auto 0}
+.seal .alt{margin-top:16px;padding-top:14px;border-top:1px solid rgba(225,209,185,.3);font-size:15px}
+.seal .alt b{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--gold-l);margin-right:6px}
+/* 2. despre */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:16px}
+.ticks li{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.ticks li::before{content:"";width:22px;height:22px;margin-top:3px;border-radius:50%;border:1.5px solid var(--gold);background:radial-gradient(circle,var(--gold) 0 4px,transparent 5px)}
+.ticks b{display:block;font-weight:600}
+.photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:12px}
+.photos img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.photos img:first-child{grid-row:span 2}
+.photos figcaption{grid-column:1/-1;font-size:13px;color:var(--soft)}
+/* 3. servicii */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:34px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(225,209,185,.2);border-radius:14px;padding:22px}
+.card svg{width:30px;height:30px;color:var(--gold-l);margin-bottom:12px}
+.card h3{font-size:22px}
+.card p{font-size:15px;color:rgba(244,239,230,.76);margin:0}
+/* 4. cum lucrăm */
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{position:relative;padding-top:58px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:24px;color:var(--navy);background:var(--grad)}
+.steps li::after{content:"";position:absolute;top:22px;left:52px;right:-8px;height:1px;background:var(--gold-l)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:22px}
+.steps p{font-size:15px;color:var(--soft)}
+.money{margin-top:44px;background:#fff;border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;box-shadow:0 10px 30px rgba(15,39,64,.07)}
+.money div{border-left:2px solid var(--gold-l);padding:4px 14px}
+.money b{display:block;font-family:var(--serif);font-size:28px;font-weight:500;color:var(--gold-d);line-height:1.1}
+.money span{font-size:14px;color:var(--soft)}
+/* 5. tarife */
+.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.tier{border:1px solid rgba(225,209,185,.28);border-radius:16px;padding:28px;background:linear-gradient(160deg,var(--lift),var(--navy) 60%)}
+.tier .pct{font-family:var(--serif);font-size:clamp(68px,9vw,96px);line-height:.95}
+.tier h3{margin-top:10px}
+.tier p{font-size:15px;color:rgba(244,239,230,.76);margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 28px;margin-top:28px}
+.facts div{padding:14px 0;border-top:1px solid rgba(225,209,185,.22)}
+.facts b{display:block;color:var(--gold-l);font-weight:600}
+.facts span{font-size:15px;color:rgba(244,239,230,.76)}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid rgba(225,209,185,.2);vertical-align:top}
+th{font-weight:600;color:var(--gold-l);font-size:14px}
+td.num{text-align:right;white-space:nowrap;font-family:var(--serif);font-size:24px;color:var(--cream)}
+td.ch{font-weight:600;white-space:nowrap}
+.note{font-size:14px;color:rgba(244,239,230,.66);margin-top:14px}
+/* 6. calculator */
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);margin-top:30px;align-items:start}
+.panel{background:#fff;border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(15,39,64,.07)}
+.fld{margin-bottom:22px}
+.fld>label,.fld>.lbl{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;margin-bottom:8px}
+.fld output{font-family:var(--serif);font-size:24px;color:var(--gold-d);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{flex:1 1 auto;position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:99px;font-size:15px;cursor:pointer;white-space:nowrap}
+.seg small{color:var(--soft);font-size:13px}
+.seg input:checked+span{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.seg input:checked+span small{color:var(--gold-l)}
+.seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.result{background:var(--navy);color:#F4EFE6;border-radius:16px;padding:26px}
+.result .you{font-family:var(--serif);font-size:clamp(56px,8vw,84px);line-height:1}
+.flow{list-style:none;padding:0;margin:18px 0 0}
+.flow li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(225,209,185,.18);font-size:15px}
+.flow li b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.flow li.m b{color:rgba(244,239,230,.7)}
+.flow li.t{font-weight:600;color:var(--cream)}
+.flow li.t b{color:var(--gold-l);font-weight:600}
+.bars{margin-top:22px}
+.bars h3{font-size:20px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.bar i{display:block;height:10px;border-radius:99px;background:rgba(225,209,185,.18);overflow:hidden}
+.bar i em{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.bar b{text-align:right;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar.on{color:var(--cream);font-weight:600}
+.plan{margin-top:20px}
+.plan h3{font-size:24px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.months button{min-height:52px;border-radius:10px;border:1px solid var(--rule);font:600 14px var(--sans);cursor:pointer;display:grid;place-items:center;line-height:1.15;padding:4px 0}
+.months button small{font-weight:400;font-size:11px}
+.months .tur{background:var(--grad);color:var(--navy);border-color:var(--gold)}
+.months .sez{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin:10px 0 0}
+.legend i,.split i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+i.tur{background:var(--grad)}i.sez{background:var(--navy)}
+.warn{background:#FDEED3;border-left:3px solid var(--gold);padding:10px 14px;border-radius:8px;font-size:14px;margin:12px 0 0}
+.sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:20px}
+.yearout{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 40px;padding-top:16px;border-top:1px solid var(--rule)}
+.yearout .big{font-family:var(--serif);font-size:clamp(44px,6vw,60px);color:var(--navy);line-height:1}
+.split{list-style:none;padding:0;margin:0;font-size:15px;display:grid;gap:6px}
+.split span{font-weight:600;font-variant-numeric:tabular-nums}
+.rules{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+.rules summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.rules ul{margin:6px 0 0;padding-left:18px;font-size:15px;display:grid;gap:6px}
+@media(max-width:900px){.sliders{grid-template-columns:minmax(0,1fr)}.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media print{.rules{display:block}.rules>*{display:block}}
+/* 7. obiective */
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.goal{border-top:2px solid var(--gold);padding-top:16px}
+.goal b{display:block;font-family:var(--serif);font-size:44px;font-weight:500;line-height:1;color:var(--gold-d);margin-bottom:8px}
+.goal p{font-size:15px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:14px;padding:8px 14px;border:1px solid var(--gold-l);border-radius:99px;background:#fff}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:44px;align-items:center}
+.fit img{border-radius:14px;width:100%;height:300px;object-fit:cover}
+/* 8. contact */
+.contact{position:relative;overflow:hidden;background:var(--deep)}
+.contact>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.contact .wrap{position:relative;z-index:1;text-align:center;max-width:820px}
+.contact .logo{width:170px;margin:0 auto 26px}
+.contact .lead{margin:0 auto}
+.contact .btns{justify-content:center}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px;text-align:left}
+.lines div{background:rgba(10,28,47,.7);border:1px solid rgba(225,209,185,.25);border-radius:14px;padding:16px 18px}
+.lines span{display:block;font-size:13px;color:rgba(244,239,230,.66)}
+.lines b{font-weight:600;font-size:17px;white-space:nowrap}
+footer{background:var(--deep);color:rgba(244,239,230,.6);font-size:13px;text-align:center;padding:22px 18px}
+/* bara mobilă */
+.dock{display:none}
+@media(max-width:900px){
+ .hero .wrap,.split,.calc,.fit{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap{min-height:0}
+ .seal{max-width:320px}
+ .steps{grid-template-columns:minmax(0,1fr);gap:22px}
+ .steps li{padding:0 0 0 60px;min-height:44px}
+ .steps li::after{top:52px;bottom:-14px;left:22px;right:auto;width:1px;height:auto}
+ .money,.goals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lines{grid-template-columns:minmax(0,1fr)}
+ footer{padding-bottom:96px}
+ .dock{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,28,47,.96);border-top:1px solid rgba(225,209,185,.2)}
+ .dock .btn{flex:1;justify-content:center;padding:0 12px}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .top .brand span{display:none}
+ .tiers{grid-template-columns:minmax(0,1fr)}
+ .photos{grid-template-rows:160px 160px}
+ .bar{grid-template-columns:96px minmax(0,1fr) 64px;font-size:13px}
+ .money,.goals{grid-template-columns:minmax(0,1fr)}
+ .chan thead{display:none}
+ .chan tr{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid rgba(225,209,185,.2)}
+ .chan td{border:0;padding:2px 0}
+ .chan td:last-child{grid-column:1/-1;color:rgba(244,239,230,.72)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i em{transition:none}}
+@media print{
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .top,.dock{display:none!important}
+ .gold{background:none;color:var(--gold-l)}
+ footer{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#start"><img src="img/monogram-gold.svg" alt=""><span>Domia Stays</span></a>
+  <nav class="nav" aria-label="Secțiuni">
+    <a href="#despre">Despre noi</a><a href="#servicii">Servicii</a><a href="#cum">Cum lucrăm</a><a href="#tarife">Tarife</a><a href="#calculator">Calculator</a><a href="#obiective">Obiective</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- 1. Copertă -->
+<section class="hero" id="start">
+  <img class="bg" src="img/benidorm-dusk.jpg" alt="Golful Benidorm la apus">
+  <div class="wrap band">
+    <div>
+      <img class="logo" src="img/logo-gold.svg" alt="Domia Stays Group">
+      <span class="kicker">Ofertă pentru proprietari · Benidorm, Costa Blanca</span>
+      <h1>Locuința dumneavoastră din Benidorm, administrată de la prima fotografie până la plata lunară.</h1>
+      <p class="lead">Ne ocupăm de oaspeți, prețuri, curățenie și acte. Dumneavoastră primiți banii și un raport clar în fiecare lună, totul în limba română.</p>
+      <div class="btns">
+        <a class="btn g" href="https://wa.me/34748092500"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Scrieți-ne pe WhatsApp</a>
+        <a class="btn o" href="#calculator">Calculați câștigul</a>
+      </div>
+    </div>
+    <div class="seal">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AD8040"/><stop offset="1" stop-color="#E1D1B9"/></linearGradient></defs><circle cx="100" cy="100" r="96" fill="rgba(15,39,64,.55)" stroke="url(#gg)" stroke-width="1.2"/><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(225,209,185,.25)" stroke-width=".6"/></svg>
+      <div style="position:relative">
+        <div class="big gold">20%</div>
+        <p class="sub">din venitul net, pentru apartamente</p>
+        <div class="alt"><b>24%</b>pentru vile</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Despre noi -->
+<section class="band" id="despre">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Despre noi</span>
+      <h2>O agenție locală din Benidorm, cu care vorbiți și românește.</h2>
+      <p class="lead">Domia Stays administrează apartamente și vile de vacanță în Benidorm și pe Costa Blanca. Echipa noastră vorbește românește, așa că discutați totul în limba română: contractul, rapoartele și orice întrebare.</p>
+      <ul class="ticks">
+        <li><div><b>Echipă pe teren, în Benidorm</b>Partener local, echipă de curățenie și tehnicieni care ajung repede la proprietate.</div></li>
+        <li><div><b>Tehnologie profesională</b>Un singur sistem pentru toate rezervările și calendarul, prețuri ajustate automat după cerere, mesaje automate către oaspeți, programarea curățeniei după fiecare plecare și rapoarte financiare lunare.</div></li>
+        <li><div><b>Transparență totală</b>Vedeți fiecare rezervare, fiecare comision și fiecare euro, lună de lună.</div></li>
+      </ul>
+    </div>
+    <figure class="photos" style="margin:0">
+      <img src="img/balcon-del-mar-01-sm.jpg" alt="Sufragerie luminoasă cu ieșire la balcon și vedere spre mare">
+      <img src="img/atico-sierra-cortina-02-sm.jpg" alt="Dormitor amenajat pentru oaspeți, cu lenjerie albă și albastră">
+      <img src="img/suite-rincon-de-loix-01-sm.jpg" alt="Living modern cu canapea și masă rotundă">
+      <figcaption>Locuințe din portofoliul Domia Stays, în Benidorm.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. Servicii -->
+<section class="band dark" id="servicii">
+  <div class="wrap">
+    <span class="kicker">Serviciile noastre</span>
+    <h2>Tot ce ține de închiriere, într-un singur loc.</h2>
+    <p class="lead">Preluăm toată munca de zi cu zi. Dumneavoastră păstrați controlul și vedeți tot ce se întâmplă.</p>
+    <div class="grid">
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17l5-5 4 4 8-8M14 8h6v6"/></svg><h3>Prețuri dinamice</h3><p>Tarife actualizate zilnic, automat, după cerere, sezon, evenimente locale și concurență.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Rezervări pe toate platformele</h3><p>Airbnb, Booking.com, Vrbo, Google și site-ul nostru, dintr-un singur calendar. Fără rezervări duble.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-2h4l2 2"/></svg><h3>Anunțuri profesionale</h3><p>Fotografii profesionale și descrieri în engleză și spaniolă, publicate pe toate canalele.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Check-in și check-out</h3><p>Primirea oaspeților și predarea cheilor de către echipa locală, cu instrucțiuni clare trimise înainte de sosire.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H8l-4 4z"/></svg><h3>Comunicarea cu oaspeții</h3><p>Răspundem oaspeților în mai multe limbi, înainte, în timpul și după sejur.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><h3>Curățenie și lenjerie</h3><p>Curățenie profesională după fiecare plecare, verificată cu fotografii. Costul este acoperit de taxa de curățenie plătită de oaspete.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><h3>Mentenanță</h3><p>Rețea locală de tehnicieni. Vă anunțăm orice problemă în cel mult 24 de ore.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><h3>Înregistrare turistică</h3><p>Ne ocupăm de înscrierea în Registrul de Turism (Registro de Turismo) al Comunității Valenciene. Numărul apare în fiecare anunț, cum cere legea.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11l2 2 4-4"/></svg><h3>Raportarea oaspeților</h3><p>Datele oaspeților ajung la SES.Hospedajes, platforma Ministerului de Interne, în 24 de ore de la check-in.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h3>Încasarea plăților</h3><p>Încasăm toate plățile oaspeților, de pe toate platformele, și ținem evidența fiecărei rezervări.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Raport lunar și acces online</h3><p>Raport detaliat în fiecare lună și acces online la calendar și rezervări, oricând, de pe orice dispozitiv.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Cum lucrăm -->
+<section class="band" id="cum">
+  <div class="wrap">
+    <span class="kicker">Cum lucrăm</span>
+    <h2>De la prima discuție la prima plată, în cinci pași.</h2>
+    <ol class="steps">
+      <li><h3>Evaluare</h3><p>Vedem proprietatea și vă spunem sincer cât poate câștiga.</p></li>
+      <li><h3>Contract</h3><p>Semnați digital, de oriunde. Contract pe 24 de luni, în spaniolă, cu traducere în română.</p></li>
+      <li><h3>Pregătire</h3><p>Inventar, pachet de inițiere, fotografii profesionale și înregistrarea turistică.</p></li>
+      <li><h3>Publicare</h3><p>Anunțurile intră pe Airbnb, Booking.com, Vrbo, Google și site-ul nostru.</p></li>
+      <li><h3>Plata lunară</h3><p>Primiți raportul și banii în fiecare lună, fără să cereți nimic.</p></li>
+    </ol>
+    <div class="money" aria-label="Cum circulă banii">
+      <div><b>Oaspetele</b><span>plătește rezervarea pe platformă sau pe site-ul nostru</span></div>
+      <div><b>Domia Stays</b><span>încasează plățile și reține comisionul agenției</span></div>
+      <div><b>Raport lunar</b><span>primiți raportul detaliat al lunii trecute, la o dată fixă</span></div>
+      <div><b>Plată lunară</b><span>banii ajung în contul dumneavoastră, tot la o dată fixă</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Tarife -->
+<section class="band dark" id="tarife">
+  <div class="wrap">
+    <span class="kicker">Tarife</span>
+    <h2>Un singur comision, spus deschis.</h2>
+    <p class="lead">Comisionul se calculează din venitul net: ce rămâne din prețul plătit de oaspete după comisionul platformei, fără TVA. Câștigăm doar când câștigați și dumneavoastră.</p>
+    <div class="tiers">
+      <div class="tier"><div class="pct gold">20%</div><h3>Apartamente</h3><p>Din venitul net, plus TVA de 21% la comision, pe factura lunară.</p></div>
+      <div class="tier"><div class="pct gold">24%</div><h3>Vile</h3><p>Din venitul net, plus TVA de 21% la comision. Pentru vile și locuințe mari, care cer mai multă pregătire și întreținere.</p></div>
+    </div>
+    <div class="facts">
+      <div><b>Durata contractului</b><span>24 de luni, cu preaviz de 60 de zile</span></div>
+      <div><b>Taxa de curățenie</b><span>O plătește oaspetele și merge direct la echipa de curățenie</span></div>
+      <div><b>Zile pentru uz propriu</b><span>Ne anunțați din timp, mai ales în sezonul de vârf. Detaliile le stabilim în contract</span></div>
+    </div>
+    <h3 style="margin-top:44px">Comisioanele platformelor, decembrie 2026</h3>
+    <p class="muted">Acestea sunt costurile reale ale fiecărui canal. Le scădem înainte de calculul comisionului nostru, așa că nu plătiți comision Domia din ele.</p>
+    <table class="chan">
+      <thead><tr><th>Canal</th><th style="text-align:right">Comision</th><th>Ce înseamnă</th></tr></thead>
+      <tbody>
+        <tr><td class="ch">Airbnb</td><td class="num">15,5%</td><td>Comision unic pentru gazdă, în vigoare din 13 octombrie 2026</td></tr>
+        <tr><td class="ch">Booking.com</td><td class="num">≈ 16,5%</td><td>Aproximativ 15% comision plus costul plăților online</td></tr>
+        <tr><td class="ch">Vrbo</td><td class="num">12%</td><td>Comision unic pentru gazdă, în vigoare din 29 octombrie 2026</td></tr>
+        <tr><td class="ch">Google Vacation Rentals</td><td class="num">0%</td><td>Fără comision. Oaspetele rezervă pe site-ul nostru, așa că se plătește doar procesarea cardului, aproximativ 3%</td></tr>
+        <tr><td class="ch">Site-ul Domia Stays</td><td class="num">≈ 3%</td><td>Doar procesarea plății cu cardul</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Din 1 decembrie 2026, sejururile de până la 30 de nopți au TVA de 10%, inclusă în prețul plătit de oaspete. Comisioanele platformelor se pot schimba; le actualizăm de fiecare dată când se modifică.</p>
+  </div>
+</section>
+
+<!-- 6. Calculator -->
+<section class="band" id="calculator">
+  <div class="wrap">
+    <span class="kicker">Calculator</span>
+    <h2>Cât primiți <span class="nw">dintr-o rezervare.</span></h2>
+    <p class="lead">Alegeți tipul proprietății, prețul și canalul. Vedeți pas cu pas unde merge fiecare euro.</p>
+    <div class="calc">
+      <div class="panel">
+        <div class="fld"><span class="lbl">Tipul proprietății</span>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="tip" value="0.20" checked><span>Apartament <small>20%</small></span></label>
+            <label><input type="radio" name="tip" value="0.24"><span>Vilă <small>24%</small></span></label>
+          </div>
+        </div>
+        <div class="fld"><label for="pret">Prețul plătit de oaspete <output id="pretOut">1.000 €</output></label>
+          <input type="range" id="pret" min="200" max="5000" step="50" value="1000"></div>
+        <div class="fld"><span class="lbl">Canalul rezervării</span>
+          <div class="seg" id="canale" role="radiogroup"></div>
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <p style="margin:0;color:rgba(244,239,230,.76)">Primiți din această rezervare</p>
+        <div class="you gold" id="tu">0 €</div>
+        <ol class="flow" id="flow"></ol>
+        <div class="bars"><h3>Ce primiți, pe fiecare canal</h3><div id="bars"></div></div>
+      </div>
+    </div>
+    <div class="plan panel">
+      <h3>Planul anului: turistic și contracte de sezon</h3>
+      <p class="muted" style="margin:0 0 14px">Unii oaspeți vor să stea câteva luni sau tot anul. Apăsați pe o lună ca să alegeți între închiriere turistică și contract de sezon.</p>
+      <div class="months" id="luni" role="group" aria-label="Lunile anului"></div>
+      <div class="legend"><span><i class="tur"></i>Turistic: maximum 10 nopți pentru același oaspete</span><span><i class="sez"></i>Contract de sezon: peste 31 de zile, maximum 12 luni</span></div>
+      <p class="warn" id="avert" hidden>O singură lună de sezon nu ajunge: contractul de sezon trebuie să depășească 31 de zile, deci alegeți cel puțin două luni la rând.</p>
+      <div class="sliders">
+        <div class="fld"><label for="nopti">Nopți ocupate pe lună turistică <output id="noptiOut">18</output></label>
+          <input type="range" id="nopti" min="5" max="30" value="18"></div>
+        <div class="fld"><label for="tarif">Tarif mediu pe noapte <output id="tarifOut">120 €</output></label>
+          <input type="range" id="tarif" min="50" max="400" step="5" value="120"></div>
+        <div class="fld"><label for="chirie">Chirie lunară de sezon <output id="chirieOut">1.100 €</output></label>
+          <input type="range" id="chirie" min="500" max="3000" step="50" value="1100"></div>
+      </div>
+      <div class="yearout">
+        <div><p style="margin:0 0 4px;font-size:15px">Venitul dumneavoastră estimat pe an</p><div class="big" id="an">0 €</div></div>
+        <ul class="split">
+          <li><i class="tur"></i><span id="anTur">0 €</span> din <b id="nTur">0</b> luni turistice, pe canalul ales</li>
+          <li><i class="sez"></i><span id="anSez">0 €</span> din <b id="nSez">0</b> luni cu contract de sezon</li>
+        </ul>
+      </div>
+      <p class="muted" id="sezNota" style="margin:10px 0 0"></p>
+      <details class="rules">
+        <summary>Ce spune legea pentru șederile lungi</summary>
+        <ul>
+          <li><b>Închiriere turistică (licență VUT):</b> maximum 10 nopți pentru același oaspete. Prețul include TVA de 10%.</li>
+          <li><b>Contract de sezon:</b> peste 31 de zile și, de regulă, maximum 12 luni, cu un motiv documentat al chiriașului (muncă, studii, tratament medical). Fără TVA la chirie.</li>
+          <li><b>Între 11 și 31 de nopți</b> nu există o formă legală clară în Comunitatea Valenciană, așa că nu acceptăm astfel de șederi.</li>
+          <li>Lunile de sezon trebuie să fie <b>în afara perioadei declarate pentru uz turistic</b>. În aceeași perioadă nu se pot amesteca cele două.</li>
+          <li>Mai mult de două contracte de sezon la rând cu același chiriaș devin un contract obișnuit de locuință pe 5 ani.</li>
+        </ul>
+        <p class="muted" style="margin:8px 0 0">Reguli în vigoare în decembrie 2026: Decreto-ley 9/2024 al Comunității Valenciene și Real Decreto-ley 29/2026. Pentru fiecare proprietate le confirmăm cu avocatul înainte de semnare.</p>
+      </details>
+    </div>
+    <p class="muted" style="margin-top:18px">Estimare orientativă. Rezultatul real depinde de proprietate, sezon, gradul de ocupare și canalul rezervării. Nu garantăm un venit minim. TVA de 21% la comisionul Domia se aplică conform contractului.</p>
+  </div>
+</section>
+
+<!-- 7. Obiective -->
+<section class="band" id="obiective" style="background:#fff">
+  <div class="wrap">
+    <span class="kicker">Obiectivele noastre</span>
+    <h2>Puține proprietăți, foarte bine îngrijite.</h2>
+    <p class="lead">Preferăm un portofoliu mic, în care fiecare proprietar știe cine se ocupă de casa lui.</p>
+    <div class="goals">
+      <div class="goal"><b>25–30</b><p>proprietăți, ținta portofoliului nostru în Benidorm și pe Costa Blanca</p></div>
+      <div class="goal"><b>70%</b><p>gradul de ocupare pe care îl urmărim pe parcursul anului</p></div>
+      <div class="goal"><b>5 stele</b><p>standardul la care pregătim fiecare sejur, pentru recenzii excelente</p></div>
+      <div class="goal"><b>Lunar</b><p>raportul și plata, la date fixe, în fiecare lună</p></div>
+    </div>
+    <div class="fit">
+      <div>
+        <h3>Ne potrivim cel mai bine cu</h3>
+        <ul class="ticks" style="margin-top:12px">
+          <li><div>Apartamente bine poziționate în Benidorm, aproape de plajă sau cu vedere la mare</div></li>
+          <li><div>Locuințe moderne sau renovate, gata să primească oaspeți</div></li>
+          <li><div>Vile cu sau fără piscină pe Costa Blanca</div></li>
+        </ul>
+        <h3 style="margin-top:28px">Totul în regulă cu legea</h3>
+        <div class="chips"><span>Înregistrare în Registrul de Turism</span><span>Raportarea oaspeților la autorități (SES.Hospedajes)</span><span>TVA de 10% la sejururi</span><span>Protecția datelor personale (RGPD)</span></div>
+      </div>
+      <img src="img/mirador-del-levante-01-sm.jpg" alt="Apartament cu terasă închisă și vedere spre Benidorm">
+    </div>
+  </div>
+</section>
+
+<!-- 8. Contact -->
+<section class="band contact dark" id="contact">
+  <img class="bg" src="img/bay-night-sm.jpg" alt="">
+  <div class="wrap">
+    <img class="logo" src="img/logo-gold.svg" alt="Domia Stays Group">
+    <h2>Haideți să vorbim despre proprietatea dumneavoastră.</h2>
+    <p class="lead">Trimiteți-ne adresa și câteva fotografii pe WhatsApp. Revenim cu o estimare sinceră a câștigului, fără nicio obligație.</p>
+    <div class="btns">
+      <a class="btn g" href="https://wa.me/34748092500">Scrieți-ne pe WhatsApp</a>
+      <a class="btn o" href="tel:+34748092500">Sunați: +34 748 092 500</a>
+    </div>
+    <div class="lines">
+      <div><span>Telefon și WhatsApp</span><b>+34 748 092 500</b></div>
+      <div><span>E-mail</span><b>info@domiastays.com</b></div>
+      <div><span>Adresă</span><b>Benidorm 03500, Spania</b></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Domia Stays Group S.L. · Benidorm, Alicante, Spania</footer>
+
+<div class="dock">
+  <a class="btn g" href="https://wa.me/34748092500">WhatsApp</a>
+  <a class="btn o" href="tel:+34748092500">Sunați</a>
+</div>
+
+<script>
+{
+  // Comisioanele platformelor (dec. 2026), aceleași ca în calculatorul de pe site
+  const CH = [
+    {n:'Site direct', f:3, card:true},
+    {n:'Airbnb', f:15.5},
+    {n:'Booking.com', f:16.5},
+    {n:'Vrbo', f:12},
+    {n:'Google', f:3, full:'Google Vacation Rentals', card:true}
+  ];
+  const $ = s => document.querySelector(s);
+  const eur = v => Math.round(v).toLocaleString('de-DE') + ' €';
+  const pc = v => String(v).replace('.', ',') + '%';
+  $('#canale').innerHTML = CH.map((c, i) =>
+    `<label><input type="radio" name="canal" value="${i}"${i ? '' : ' checked'}><span>${c.n} <small>${pc(c.f)}</small></span></label>`).join('');
+
+  // TVA 10% e inclus în preț; comisionul platformei se aplică la prețul întreg;
+  // comisionul Domia se aplică la ce rămâne fără TVA; la comision se adaugă TVA de 21%.
+  const split = (p, f, r) => {
+    const vat = p / 11, fee = p * f / 100, net = p - vat - fee, dom = net * r, domVat = dom * .21;
+    return {vat, fee, net, dom, domVat, you: net - dom - domVat};
+  };
+
+  const draw = () => {
+    const r = +document.querySelector('[name=tip]:checked').value;
+    const ci = +document.querySelector('[name=canal]:checked').value, c = CH[ci];
+    const p = +$('#pret').value, s = split(p, c.f, r);
+    $('#pretOut').textContent = eur(p);
+    $('#tu').textContent = eur(s.you);
+    const rows = [
+      ['Prețul plătit de oaspete', eur(p), ''],
+      ['TVA de 10%, plătită statului', '−' + eur(s.vat), 'm'],
+      [c.card ? `Procesarea cardului (${pc(c.f)})` : `Comisionul ${c.n} (${pc(c.f)})`, '−' + eur(s.fee), 'm'],
+      ['Venit net, fără TVA', eur(s.net), ''],
+      [`Comisionul Domia (${Math.round(r * 100)}%)`, '−' + eur(s.dom), 'm'],
+      ['TVA de 21% la comisionul Domia', '−' + eur(s.domVat), 'm'],
+      ['Primiți dumneavoastră', eur(s.you), 't']
+    ];
+    $('#flow').innerHTML = rows.map(x => `<li class="${x[2]}"><span>${x[0]}</span><b>${x[1]}</b></li>`).join('');
+    const max = Math.max(...CH.map(k => split(p, k.f, r).you));
+    $('#bars').innerHTML = CH.map((k, i) => {
+      const y = split(p, k.f, r).you;
+      return `<div class="bar${i === ci ? ' on' : ''}"><span>${k.n}</span><i><em style="width:${(y / max * 100).toFixed(1)}%"></em></i><b>${eur(y)}</b></div>`;
+    }).join('');
+    const n = +$('#nopti').value, t = +$('#tarif').value, ch = +$('#chirie').value;
+    $('#noptiOut').textContent = n;
+    $('#tarifOut').textContent = eur(t);
+    $('#chirieOut').textContent = eur(ch);
+    const nS = plan.filter(Boolean).length, nT = 12 - nS;
+    // contract de sezon: fără TVA la chirie și fără platformă (plată prin transfer); comisionul Domia + TVA 21%
+    const sezLuna = ch * (1 - SEZ(r) * 1.21);
+    const aT = split(n * t * nT, c.f, r).you, aS = sezLuna * nS;
+    $('#an').textContent = eur(aT + aS);
+    $('#anTur').textContent = eur(aT); $('#nTur').textContent = nT;
+    $('#anSez').textContent = eur(aS); $('#nSez').textContent = nS;
+    $('#sezNota').textContent = nS ? `Contract de sezon: ${eur(ch)} pe lună, fără TVA și fără comision de platformă. Comisionul Domia de ${Math.round(SEZ(r) * 100)}% plus TVA de 21%: primiți ${eur(sezLuna)} pe lună.` : '';
+    // o serie de sezon trebuie să aibă cel puțin 2 luni la rând (peste 31 de zile); anul se citește circular
+    const single = plan.some((s, i) => s && !plan[(i + 11) % 12] && !plan[(i + 1) % 12]) && nS < 12;
+    $('#avert').hidden = !single;
+    $('#luni').innerHTML = LUNI.map((m, i) => `<button type="button" class="${plan[i] ? 'sez' : 'tur'}" data-i="${i}" aria-pressed="${plan[i]}">${m}<small>${plan[i] ? 'sezon' : 'turistic'}</small></button>`).join('');
+  };
+  const LUNI = ['Ian','Feb','Mar','Apr','Mai','Iun','Iul','Aug','Sep','Oct','Nov','Dec'];
+  // implicit: iarna (noiembrie–martie) cu contract de sezon, restul turistic
+  const plan = [1,1,1,0,0,0,0,0,0,0,1,1].map(Boolean);
+  const SEZ = () => 0.15; // comisionul pe contractele de sezon: 15% (Horatiu, 14 dec 2026)
+  $('#luni').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; plan[+b.dataset.i] = !plan[+b.dataset.i]; draw(); });
+  document.querySelectorAll('input').forEach(el => el.addEventListener('input', draw));
+  draw();
+}
+</script>
+</body>
+</html>
