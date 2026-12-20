@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Domia"><meta name="theme-color" content="#0F2740">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<script src="config.js"></script><script src="shim.js"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domia onboarding form</title>
+<meta name="claude:search" content="A bilingual English and Romanian property onboarding form for a holiday-rental agency, one saved form per apartment, filled in on a phone or laptop while walking through it. Owner details, property identification, rooms ticked present, missing or not applicable, counts, codes, photos, fix list, signatures and a report, like an inspection or move-in checklist that saves itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0F2740;--gold:#B08547;--goldl:#E1D1B9;--cream:#FDEED3;--bg:#F7F5F0;--ink:#1A2430;--mute:#5d6672;--line:#e4dfd4;--ok:#2e7d4f;--bad:#a33a3a;--na:#8a939e;--law:#3b6ea8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:8px 14px;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.top b{font:600 20px "Cormorant Garamond",serif;color:var(--cream);margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{flex:1 0 100%;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#AD8040,#E1D1B9);width:0}
+.top small{color:var(--goldl);font-size:13px}
+.chip{font-size:12.5px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.12);color:var(--goldl);white-space:nowrap}
+.chip.ok{background:#2e7d4f;color:#fff}.chip.off{background:#a36a1f;color:#fff}.chip.err{background:var(--bad);color:#fff}
+.tbtn{background:transparent;color:var(--goldl);border:1px solid rgba(225,209,185,.5);border-radius:8px;min-height:40px;padding:0 10px;cursor:pointer}
+.jump{background:transparent;color:var(--goldl);border:1px solid rgba(225,209,185,.5);border-radius:8px;min-height:40px;padding:0 6px;max-width:38vw;flex:0 1 auto}
+.jump option{color:#000}
+.wrap{max-width:820px;margin:auto;padding:14px}
+.intro{background:var(--navy);color:#fff;border-radius:14px;padding:18px;margin-bottom:14px}
+.intro h1{font-size:clamp(28px,6vw,40px);color:#fff}
+.intro p{color:var(--goldl);margin:8px 0 0;font-size:15px}
+.ro{display:block;font-size:13px;color:var(--mute);font-style:italic}
+.intro .ro{color:var(--goldl);opacity:.85}
+section.s{background:#fff;border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden;scroll-margin-top:80px}
+.sh{display:flex;gap:10px;align-items:baseline;padding:14px 16px;border-bottom:1px solid var(--line);background:#fbf9f4}
+.sh h2{font-size:23px;margin-right:auto}.sh .n{font-size:13px;color:var(--mute);white-space:nowrap}
+.hint{padding:8px 16px;font-size:13.5px;color:var(--mute);border-bottom:1px solid var(--line)}
+.sub{padding:10px 16px 4px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 16px;border-bottom:1px solid var(--line);align-items:center}
+.lb{font-size:15px}
+.law{display:block;font-size:12.5px;color:var(--law)}
+.tri{display:flex;gap:4px}
+.tri button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 8px;cursor:pointer}
+.tri button[aria-pressed=true][data-v=ok]{background:var(--ok);border-color:var(--ok);color:#fff}
+.tri button[aria-pressed=true][data-v=no]{background:var(--bad);border-color:var(--bad);color:#fff}
+.tri button[aria-pressed=true][data-v=na]{background:var(--na);border-color:var(--na);color:#fff}
+.it.no{background:#fbeeee}
+.full{grid-column:1/-1}
+input[type=text],input[type=number],input[type=date],input[type=tel],input[type=email],input[type=search],select,textarea{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+input[type=number]{width:96px}
+textarea{min-height:80px;resize:vertical}
+.fix{display:none;grid-column:1/-1;gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.it.no .fix{display:grid}
+.warn{display:none;grid-column:1/-1;color:var(--bad);font-size:14px}
+.warn.on{display:block}
+.btn{min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:var(--cream);font-weight:500;cursor:pointer}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px}
+.fixlist{padding:4px 16px 12px 36px}.fixlist li{margin:6px 0}
+.ph{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-top:1px solid var(--line);background:#fbf9f4}
+.ph img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.ph label.btn{display:inline-flex;align-items:center}
+.ph input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.notes{padding:10px 16px;border-top:1px solid var(--line)}
+.notes label{font-size:14px;color:var(--mute)}
+canvas{width:100%;height:150px;border:1px dashed var(--line);border-radius:10px;background:#fff;touch-action:none;display:block}
+.sig{padding:12px 16px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.sig label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--navy);color:var(--cream);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:92vw}
+.toast.on{opacity:1}
+/* home list */
+.homes{list-style:none;margin:0;padding:0}
+.homes li{border-bottom:1px solid var(--line)}
+.homes li:last-child{border-bottom:0}
+.homes button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:2px 12px;width:100%;padding:12px 16px;cursor:pointer;align-items:center}
+.homes button:hover{background:#fbf9f4}
+.homes button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.homes .nm{font-weight:500}.homes .meta{font-size:13px;color:var(--mute);grid-column:1}
+.homes .pc{grid-row:1/3;grid-column:2;text-align:right;font-weight:700;color:var(--navy)}
+.mini{height:5px;background:var(--line);border-radius:3px;overflow:hidden;grid-column:1/-1}.mini i{display:block;height:100%;background:var(--gold)}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:20px}
+@media print{.top,.tri button:not([aria-pressed=true]),.row,.toast,.ph label{display:none!important}section.s{break-inside:avoid-page}body{background:#fff}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="tbtn" id="trk" href="index.html#homes" style="display:inline-flex;align-items:center;text-decoration:none">← Tracker</a><button class="tbtn" id="back" hidden>☰ All homes</button><b id="ttl">Domia · Onboarding</b><span class="chip" id="sync">Loading…</span><small id="pct" hidden>0%</small><select class="jump" id="lang" aria-label="Language / Limbă / Idioma" style="max-width:34vw"></select><select class="jump" id="jump" aria-label="Jump to section" hidden></select><div class="bar" id="barW" hidden><i id="barI"></i></div></div>
+<div class="wrap">
+
+<div id="listView">
+<div class="intro"><h1 id="i_h">Property onboarding</h1><span class="ro">DS-FORM-PROP-003</span><p id="i_p"></p></div>
+<section class="s"><div class="sh"><h2 id="i_homes">Homes</h2><span class="n" id="homeN"></span></div>
+<div class="row"><input type="search" id="q" placeholder="Search / Caută" aria-label="Search homes" style="flex:1 1 200px"><button class="btn gold" id="newHome">+ New property</button></div>
+<ul class="homes" id="homes"></ul></section>
+</div>
+
+<div id="formView" hidden>
+<div id="form"></div>
+<section class="s" id="sec-fix"><div class="sh"><h2 id="i_fix">Fix list</h2><span class="n" id="fixN"></span></div><ol class="fixlist" id="fixlist"></ol>
+<div class="it"><label class="lb full"><span id="i_obs">General notes</span><textarea id="obs" data-k="obs" data-f="t"></textarea></label></div></section>
+<section class="s" id="sec-sign"><div class="sh"><h2 id="i_sign">Sign-off</h2></div>
+<div class="sig"><label><span id="i_si">Inspector</span><input type="text" id="sig_iname" data-k="sig_iname" data-f="t"><canvas id="sig_i"></canvas><button type="button" class="btn ghost" data-clear="sig_i" class="i_clr">Clear</button></label>
+<label><span id="i_so">Owner</span><input type="text" id="sig_oname" data-k="sig_oname" data-f="t"><canvas id="sig_o"></canvas><button type="button" class="btn ghost" data-clear="sig_o" class="i_clr">Clear</button></label></div></section>
+<section class="s"><div class="row"><button class="btn gold" id="copy">Copy report</button><button class="btn" id="dl" hidden>Download report (.txt)</button><button class="btn ghost" id="send" hidden>Send by email</button><button class="btn ghost" id="print" hidden>Print / PDF</button></div>
+<p class="hint" style="border:0" id="i_rep"></p></section>
+</div>
+<footer>Domia Stays Group S.L. · info@domiastays.com · +34 748 092 500</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* Item: [id, EN, RO, type, law/hint]. type: c tick · ct tick+text · cn tick+number · t text · n number · d date · tel · email · sel:a|b · "-" sub-heading */
+const HOMES=[["h01","Cala Esmeralda 2-1-3Q"],["h02","Av. Villajoyosa 10, 8A"],["h03","Coruña 9F"],["h04","Eagle Tower 12-23 B"],["h05","Eagle Tower 21-41 B"],["h06","Rosa dels Vents 4, 4-11A"],["h07","Rep. Argentina 17, T1 3-2"],["h08","El Pato 7-2"],["h09","Gemelos 24, 1C"],["h10","Gregal 3, 1-3-5-4"],["h11","Camporroso Serpentine P1 5A"],["h12","Serpentine P5 3A"],["h13","Serpentine P3 1B"],["h14","Serpentine P2 5C"],["h15","Serpentine P6 5D"],["h16","Las Terrazas 16D"],["h17","Torrepinar 18B"],["h18","Torremar 8D"],["h19","Nere 4D"],["h20","Sirena 5-10"],["h21","Gemelos XX 24H"],["h22","Tamarindos (Xaloc 6)"]];
+const S=[
+["visit","Visit","Vizită","",[
+ ["v_date","Date","Data","d"],["v_by","Inspector","Inspector","t"],
+ ["v_owner","Owner present?","Proprietar prezent?","sel:Yes / Da|No, informed / Nu, informat|No / Nu"]]],
+["prop","Property identification","Identificarea proprietății","",[
+ ["p_name","Name we use for this home","Numele folosit pentru locuință","t"],
+ ["p_town","Town","Localitate","sel:Benidorm|La Vila Joiosa / Villajoyosa|Finestrat|L'Alfàs del Pi|Altea|Other / Alta"],
+ ["p_addr","Street and number","Strada și numărul","t"],
+ ["p_post","Postcode","Cod poștal","t"],
+ ["p_complex","Building / complex name","Numele clădirii / complexului","t"],
+ ["p_unit","Block, staircase, floor, door","Bloc, scară, etaj, ușă","t"],
+ ["p_cad","Cadastral reference (20 characters)","Referință cadastrală (20 caractere)","t","§ Each flat needs its own"],
+ ["p_vtstat","Tourist registration status","Stadiul înregistrării turistice","sel:Granted / Acordată|Applied / Depusă|Not applied / Nedepusă|Denied / Respinsă"],
+ ["p_vt","VT number","Număr VT","t","§ Must appear on every ad"],
+ ["p_map","Google Maps link or exact entrance","Link Google Maps sau intrarea exactă","t"]]],
+["own","Owner details","Datele proprietarului","Check against the ID document. / Verifică după actul de identitate.",[
+ ["-","Owner 1","Proprietar 1"],
+ ["ow1_name","Full name, as on the ID","Nume complet, ca în act","t"],
+ ["ow1_nat","Nationality","Naționalitate","t"],
+ ["ow1_idtype","ID type","Tip act","sel:NIE|DNI|Passport / Pașaport|Romanian ID / CI română|Other / Altul"],
+ ["ow1_id","ID number","Număr act","t"],
+ ["ow1_dob","Date of birth","Data nașterii","d"],
+ ["ow1_phone","Phone","Telefon","tel"],
+ ["ow1_wa","WhatsApp, if a different number","WhatsApp, dacă e alt număr","tel"],
+ ["ow1_email","Email","Email","email"],
+ ["ow1_addr","Home address (for the contract and invoices)","Adresa de domiciliu (pentru contract și facturi)","t"],
+ ["ow1_tax","Country of tax residence","Țara de rezidență fiscală","t","§ Non-residents file Modelo 210: confirm with the gestor"],
+ ["ow1_lang","Preferred language","Limba preferată","sel:Romanian / Română|Spanish / Spaniolă|English / Engleză|Other / Alta"],
+ ["ow1_contact","Best way to reach them","Cum îl contactăm","sel:WhatsApp|Phone / Telefon|Email"],
+ ["-","Ownership","Proprietate"],
+ ["ow_sole","Who owns the home","Cine deține locuința","sel:One owner / Un proprietar|Two or more owners / Doi sau mai mulți|A company / O firmă"],
+ ["ow_share","Ownership split (e.g. 50/50)","Împărțirea proprietății (ex. 50/50)","t"],
+ ["ow_co","Company name and CIF, if a company","Nume firmă și CIF, dacă e firmă","t"],
+ ["-","Owner 2","Proprietar 2"],
+ ["ow2_name","Full name, as on the ID","Nume complet, ca în act","t"],
+ ["ow2_nat","Nationality","Naționalitate","t"],
+ ["ow2_id","ID type and number","Tip și număr act","t"],
+ ["ow2_phone","Phone","Telefon","tel"],
+ ["ow2_email","Email","Email","email"],
+ ["-","Payment & local contacts","Plată și contacte locale"],
+ ["ow_iban","IBAN for the monthly payout","IBAN pentru plata lunară","t"],
+ ["ow_holder","Account holder (must be an owner)","Titularul contului (trebuie să fie proprietar)","t"],
+ ["ow_local","Local key holder or emergency contact (name, phone)","Persoană locală cu cheie sau de urgență (nume, telefon)","t"],
+ ["ow_repair","Owner's own plumber / electrician, if any","Instalatorul / electricianul proprietarului, dacă are","t"],
+ ["ow_use","Dates the owner wants to use the home this year","Datele în care proprietarul vrea să folosească locuința anul acesta","t"],
+ ["ow_limit","Spending we may approve without asking (€)","Suma pe care o putem aproba fără să întrebăm (€)","n"]]],
+["docs","Documents from the owner","Documente de la proprietar","Send this list by WhatsApp a few days before. On site you only check what is missing. / Trimite lista pe WhatsApp cu câteva zile înainte. La fața locului verifici doar ce lipsește.",[
+ ["d_deed","Title deed or nota simple, names match","Act de proprietate sau nota simple, numele corespund","c"],
+ ["d_id","Copy of the ID of every owner","Copie după actul fiecărui proprietar","c"],
+ ["d_vt","Tourist registration resolution (VT)","Rezoluția înregistrării turistice (VT)","ct","§ Registro de Turismo CV: valid 5 years"],
+ ["d_compat","Municipal urban-compatibility report","Raport municipal de compatibilitate urbanistică","ct","§ Decreto-ley 9/2024 (replaces the old “IMCU”)"],
+ ["d_hoa","Community approval, 3/5 of owners, or statutes allowing tourist use","Acordul comunității, 3/5 din proprietari, sau statut care permite","ct","§ LO 1/2025 and Ley 3/2026 CV (replaces the old “60%”)"],
+ ["d_occ","Occupancy licence / cédula de habitabilidad","Licență de ocupare / cédula","ct","§ Needed for the registration"],
+ ["d_cee","Energy certificate (CEE) and label","Certificat energetic (CEE) și etichetă","ct","§ Needed to advertise; valid 10 years"],
+ ["d_ins","Liability insurance covering tourist use (insurer, policy no.)","Asigurare de răspundere pentru uz turistic (asigurator, nr. poliță)","ct","§ Decreto 10/2021 art. 26: a home policy is not enough. Confirm the minimum with the gestor"],
+ ["d_ibi","Latest IBI receipt","Ultima chitanță IBI","c"],
+ ["d_bas","Latest rubbish tax receipt","Ultima chitanță taxa de gunoi","c"],
+ ["d_util","Electricity, water, internet bills (holder, CUPS)","Facturi curent, apă, internet (titular, CUPS)","c"],
+ ["d_fees","Community fees up to date","Cotele comunității la zi","ct"],
+ ["d_bank","Bank certificate showing the IBAN holder","Certificat bancar cu titularul IBAN","c"]]],
+["arrive","Arrival, keys & building","Sosire, chei și clădire","",[
+ ["a_portal","Building door code","Cod ușa blocului","t"],
+ ["a_method","Key method","Metodă chei","sel:Physical key / Cheie|Lockbox / Cutie cu cod|Smart lock / Yală smart|Keypad / Tastatură"],
+ ["a_box","Lockbox is not on the public street","Cutia cu chei nu e pe stradă","c","§ Valencian rule"],
+ ["a_where","Lockbox location","Locația cutiei","t"],
+ ["a_code","Lockbox code","Cod cutie","t"],
+ ["a_smart","Smart lock / keypad: brand, code or app","Yală smart / tastatură: marcă, cod sau aplicație","t"],
+ ["a_sets","Key sets handed to us","Seturi de chei primite","n"],
+ ["a_mail","Mailbox key","Cheie cutie poștală","c"],
+ ["a_fob","Garage remote / parking fob","Telecomandă garaj / cartelă","ct"],
+ ["a_park","Parking space (number)","Loc de parcare (număr)","ct"],
+ ["a_garage","Private garage (number, max height)","Garaj privat (număr, înălțime maximă)","ct"],
+ ["a_store","Storage room","Boxă","ct"],
+ ["a_floor","Floor","Etaj","n"],
+ ["a_lift","Lift","Lift","c","§ Required above the 4th floor"],
+ ["a_access","Step-free access (or how many steps)","Acces fără trepte (sau câte trepte)","ct"],
+ ["a_pool","Community pool: hours, season, card","Piscina comunității: program, sezon, card","ct"],
+ ["a_gym","Gym","Sală de sport","ct"],
+ ["a_other","Other facilities (tennis, playground, sauna)","Alte facilități (tenis, loc de joacă, saună)","t"],
+ ["a_bins","Where the bins and recycling are","Unde sunt containerele","t"],
+ ["a_admin","Administrator contact","Contact administrator","t"],
+ ["a_fee","Community fee (€ per month)","Cota comunității (€ pe lună)","n"],
+ ["a_rules","Community rules for guests (pool, noise, lifts)","Reguli ale comunității pentru oaspeți","t"],
+ ["a_plaque","Official plaque at the entrance with the VT number","Placa oficială la intrare, cu numărul VT","c","§ Valencian rule"]]],
+["entry","Entrance, meters & safety","Intrare, contoare și siguranță","",[
+ ["e_claims","Complaint forms (hojas de reclamaciones) + notice","Foi de reclamații + anunț","c","§ Bought with Modelo 046"],
+ ["e_info","Info posted: 24 h phone, 112, emergency steps in several languages, house rules","Afișat: telefon 24 h, 112, pași de urgență în mai multe limbi, regulament","c","§ Valencian rule"],
+ ["e_fuse","Fuse box location; earth-leakage switch works","Tablou electric; diferențialul funcționează","ct"],
+ ["e_emeter","Electricity meter: location and reading (photo)","Contor curent: locație și index (poză)","ct"],
+ ["e_prov_el","Electricity company, CUPS, contracted power (kW)","Furnizor curent, CUPS, putere contractată (kW)","t"],
+ ["e_wmeter","Water meter and main stopcock (photo)","Contor apă și robinet principal (poză)","ct"],
+ ["e_prov_w","Water company and contract number","Furnizor apă și număr contract","t"],
+ ["e_gas","Gas cut-off / butane; check date","Robinet gaz / butelii; data reviziei","ct"],
+ ["e_hw","Water heater: type; hot water works","Boiler: tip; apa caldă funcționează","ct","§ Hot and cold water required"],
+ ["e_router","Router location, WiFi name","Router, nume WiFi","ct","§ Internet required"],
+ ["e_pass","WiFi password","Parolă WiFi","t"],
+ ["e_prov_i","Internet company, contract holder","Furnizor internet, titular contract","t"],
+ ["e_speed","WiFi speed in the furthest bedroom (Mbps)","Viteză WiFi în cel mai îndepărtat dormitor (Mbps)","n"],
+ ["e_damp","No damp, mould or leaks","Fără umezeală, mucegai sau scurgeri","c"],
+ ["e_smoke","Smoke detectors (how many)","Detectoare de fum (câte)","cn"],
+ ["e_co","CO detector (if gas)","Detector CO (dacă e gaz)","c"],
+ ["e_ext","Fire extinguisher (check date)","Extinctor (data reviziei)","ct"],
+ ["e_evac","Evacuation plan / exit sign","Plan de evacuare / semn ieșire","c"],
+ ["e_aid","First aid kit","Trusă de prim ajutor","c","§ Valencian rule"],
+ ["e_alarm","Alarm (code, company)","Alarmă (cod, firmă)","ct"]]],
+["living","Living & dining","Living și sufragerie","",[
+ ["l_sofa","Sofa / armchairs in good condition","Canapea / fotolii în stare bună","c"],
+ ["l_sofabed","Sofa beds (how many)","Canapele extensibile (câte)","cn"],
+ ["l_table","Dining table, a chair per guest (chairs)","Masă, un scaun per oaspete (scaune)","cn"],
+ ["l_tv","TV: size in inches","TV: diagonală în inch","cn","§ TV required"],
+ ["l_smart","Smart TV","Smart TV","c"],
+ ["l_stream","Netflix / streaming (whose account)","Netflix / streaming (al cui cont)","ct"],
+ ["l_ac","AC: units, brand/model, remotes","AC: aparate, marcă/model, telecomenzi","ct","§ Heating and AC at least in the living room"],
+ ["l_heat","Heating","Încălzire","ct"],
+ ["l_fan","Fans","Ventilatoare","cn"],
+ ["l_blind","Blinds and curtains work","Jaluzele și perdele funcționează","c"],
+ ["l_vent","Ventilates directly outside","Aerisire directă spre exterior","c","§ Every room"],
+ ["l_sock","Sockets work","Prizele funcționează","c","§ Every room"],
+ ["l_work","Desk / workspace for laptop","Birou / loc de lucru","c"],
+ ["l_games","Books / board games / console","Cărți / jocuri / consolă","ct"]]],
+["kitchen","Kitchen","Bucătărie","Count for a full house + 2. / Numără pentru casa plină + 2.",[
+ ["k_hob","Hob: type and burners","Plită: tip și ochiuri","cn","§ 2 burners up to 4 guests, 3 from 5"],
+ ["k_oven","Oven","Cuptor","c"],["k_micro","Microwave","Cuptor cu microunde","c"],["k_fridge","Fridge / freezer","Frigider / congelator","c"],
+ ["k_dish","Dishwasher","Mașină de spălat vase","c"],["k_hood","Extractor hood","Hotă","c"],
+ ["k_coffee","Coffee maker (type, capsules)","Cafetieră (tip, capsule)","ct"],["k_kettle","Kettle","Fierbător","c"],["k_toast","Toaster","Prăjitor","c"],
+ ["k_pots","Pots and pans","Oale și tigăi","c"],
+ ["k_plates","Plates (count)","Farfurii (număr)","n"],["k_bowls","Bowls (count)","Boluri (număr)","n"],
+ ["k_cut","Cutlery sets (count)","Seturi tacâmuri (număr)","n"],["k_glass","Glasses (count)","Pahare (număr)","n"],
+ ["k_wine","Wine glasses (count)","Pahare de vin (număr)","n"],["k_cups","Cups / mugs (count)","Căni (număr)","n"],
+ ["k_knife","Sharp knives, chopping board","Cuțite ascuțite, tocător","c"],
+ ["k_utens","Utensils: ladle, spatula, opener, corkscrew","Ustensile: polonic, spatulă, deschizător, tirbușon","c"],
+ ["k_bins","Bins and recycling bags","Coșuri și saci de reciclare","c"],
+ ["k_blank","Fire blanket","Pătură ignifugă","c"],
+ ["k_clean","Cleaning products, sponges","Produse de curățenie, bureți","c"]]],
+["bed","Bedrooms & beds","Dormitoare și paturi","",[
+ ["b_rooms","Bedrooms","Dormitoare","n"],
+ ["b_double","Double beds","Paturi duble","n"],["b_single","Single beds","Paturi simple","n"],
+ ["b_bunk","Bunk beds","Paturi supraetajate","n"],
+ ["b_extra","Folding / extra beds","Paturi pliante / suplimentare","n"],
+ ["b_sizes","Bed type and size in each room (e.g. R1: double 150×190; R2: 2 singles 90×190)","Tipul și mărimea patului în fiecare cameră (ex. C1: dublu 150×190; C2: 2 simple 90×190)","t"],
+ ["b_cot","Cot / high chair","Pătuț / scaun copil","ct"],
+ ["b_mattr","Mattresses good, protector on every bed","Saltele bune, protecție pe fiecare pat","c"],
+ ["b_pillow","Pillows: 2 per guest, with protectors (count)","Perne: 2 per oaspete, cu protecții (număr)","n"],
+ ["b_duvet","Duvet / blanket per bed + spare","Pilotă / pătură per pat + rezervă","c"],
+ ["b_linen","Linen sets: 2 per bed (count)","Seturi lenjerie: 2 per pat (număr)","n","§ Full set per bed required"],
+ ["b_ward","Wardrobe in every bedroom, 8+ hangers","Dulap în fiecare dormitor, 8+ umerașe","c","§ Valencian rule"],
+ ["b_lamp","Bedside lamps","Veioze","c"],
+ ["b_black","Blackout blinds or curtains","Jaluzele sau perdele blackout","c"],
+ ["b_ac","AC / heating in bedrooms","AC / încălzire în dormitoare","ct"],
+ ["b_vent","Ventilates directly outside, sockets work","Aerisire spre exterior, prize funcționale","c","§ Every room"]]],
+["bath","Bathrooms","Băi","",[
+ ["h_rooms","Bathrooms","Băi","n"],
+ ["h_shower","Shower / bath, drains, seals, water pressure","Duș / cadă, scurgeri, silicon, presiune","ct"],
+ ["h_towel","Towel sets: 2 per guest (count)","Seturi prosoape: 2 per oaspete (număr)","n"],
+ ["h_beach","Beach towels (count)","Prosoape de plajă (număr)","n"],
+ ["h_hair","Hairdryer","Uscător de păr","c"],
+ ["h_mat","Bath mat","Covoraș de baie","c"],
+ ["h_wc","Toilet brush, bin, spare toilet paper","Perie WC, coș, hârtie de rezervă","c"],
+ ["h_mirror","Mirror, lighting","Oglindă, iluminat","c"],
+ ["h_vent","Ventilation (window or extractor)","Aerisire (geam sau ventilator)","c"]]],
+["laundry","Laundry & cleaning","Spălătorie și curățenie","",[
+ ["w_wash","Washing machine","Mașină de spălat","c","§ Required"],
+ ["w_dryer","Dryer","Uscător","c"],["w_airer","Clothes airer","Uscător de rufe","c"],
+ ["w_iron","Iron and ironing board","Fier și masă de călcat","c","§ Iron required"],
+ ["w_vac","Vacuum, mop, broom, bucket","Aspirator, mop, mătură, găleată","c"],
+ ["w_store","Lockable storage for supplies and linen","Spațiu (cu cheie) pentru consumabile și lenjerie","ct"]]],
+["out","Terrace & outdoor","Terasă și exterior","",[
+ ["o_terr","Balcony / terrace (m²)","Balcon / terasă (m²)","cn"],
+ ["o_view","View","Priveliște","sel:Sea / Mare|Partial sea / Parțial mare|Mountain / Munte|City / Oraș|Pool / Piscină"],
+ ["o_furn","Outdoor table and chairs (seats)","Masă și scaune afară (locuri)","cn"],
+ ["o_loung","Sun loungers","Șezlonguri","cn"],
+ ["o_bbq","Barbecue / grill (type)","Grătar (tip)","ct"],
+ ["o_garden","Private garden","Grădină privată","ct"],
+ ["o_rail","Railings and windows safe for children","Balustrade și ferestre sigure pentru copii","c"],
+ ["o_ppool","Private pool: size (m), depth, heated?","Piscină privată: dimensiuni (m), adâncime, încălzită?","ct"],
+ ["o_fence","Private pool fence / gate","Gard / poartă piscină privată","c"]]],
+["specs","Capacity check","Verificare capacitate","Fill after the walk-through. / Completează după tur.",[
+ ["s_type","Property type","Tip proprietate","sel:Studio|1-bed|2-bed|3-bed|4-bed+|Villa, no pool / Vilă fără piscină|Villa with pool / Vilă cu piscină|Penthouse / Ático|Townhouse / Casă înșiruită"],
+ ["s_m2","Size (m²)","Suprafață (m²)","n"],
+ ["s_fixed","Fixed places (beds)","Locuri fixe (paturi)","n"],
+ ["s_extra","Extra places (sofa beds, extra beds)","Locuri suplimentare (canapele, paturi suplimentare)","n","§ At most 50% of fixed places"],
+ ["s_max","Maximum guests (must match the registration)","Număr maxim oaspeți (ca în înregistrare)","n","§ Must match the registration"]]],
+["photos","Photos & video","Poze și video","Lights on, curtains open, horizontal, chest height, HDR. 20+ photos. Add them with the photo button under each section. / Lumini aprinse, perdele trase, orizontal, la nivelul pieptului, HDR. 20+ poze. Adaugă-le cu butonul de poze de sub fiecare secțiune.",[
+ ["p_ext","Building, entrance, view","Clădire, intrare, priveliște","c"],["p_liv","Living, 2+ angles from corners","Living, 2+ unghiuri din colțuri","c"],
+ ["p_kit","Kitchen","Bucătărie","c"],["p_bed","Each bedroom, 2 angles","Fiecare dormitor, 2 unghiuri","c"],["p_bath","Each bathroom","Fiecare baie","c"],
+ ["p_terr","Terrace / pool / complex","Terasă / piscină / complex","c"],["p_area","Beach, street, surroundings","Plajă, stradă, împrejurimi","c"],
+ ["p_vid","Vertical walk-through video, 20–35 s","Video vertical, 20–35 s","c"],
+ ["p_cond","Condition photos of every room and appliance","Poze de stare pentru fiecare cameră și aparat","c"],
+ ["p_serial","Appliance models / serial numbers","Modele / serii aparate","c"]]],
+["listing","Listing & house rules","Anunț și reguli","",[
+ ["g_best","Three best features","Cele mai bune trei atuuri","t"],
+ ["g_beach","Nearest beach, minutes walking","Plaja cea mai apropiată, minute pe jos","t"],
+ ["g_super","Nearest supermarket","Supermarket","t"],["g_rest","Restaurants and bars nearby","Restaurante și baruri în apropiere","t"],
+ ["g_bus","Bus / tram stop","Stație autobuz / tramvai","t"],["g_centre","Distance to centre / old town","Distanța până în centru","t"],
+ ["g_noise","Noise nearby (bars, works, road)","Zgomot în zonă (baruri, șantier, drum)","t"],
+ ["g_in","Check-in from / check-out by","Check-in de la / check-out până la","t"],
+ ["g_late","Late or early check-in possible?","Check-in târziu sau devreme posibil?","t"],
+ ["g_quiet","Quiet hours","Ore de liniște","t"],
+ ["g_kids","Children welcome","Copii bineveniți","sel:Yes / Da|No / Nu"],
+ ["g_pets","Pets allowed","Animale permise","sel:No / Nu|Yes / Da|On request / La cerere"],
+ ["g_smoke","Smoking","Fumat","sel:Not allowed / Interzis|Terrace only / Doar pe terasă"],
+ ["g_party","Parties and events","Petreceri și evenimente","sel:Not allowed / Interzise|Small gatherings on request / Întâlniri mici la cerere"],
+ ["g_10n","Stays limited to 10 nights per guest","Sejur limitat la 10 nopți per oaspete","c","§ Decreto-ley 9/2024"]]],
+["office","Back at the office","Înapoi la birou","Not on site: tick these when done. / Nu la fața locului: bifează când sunt gata.",[
+ ["f_contract","Management contract signed (Signaturit)","Contract de administrare semnat","c"],
+ ["f_gdpr","Owner data-protection consent","Acord GDPR proprietar","c"],
+ ["f_vat","Owner VAT set-up for 10% VAT on stays","Înregistrare TVA pentru TVA 10% la sejururi","c","§ RDL 29/2026, since 1 Dec 2026. Who charges it is still open"],
+ ["f_ses","Establishment in Chekin / SES.Hospedajes","Unitate în Chekin / SES.Hospedajes","c","§ Guests reported within 24 h"],
+ ["f_lodgify","Lodgify: max 10 nights, max guests, rules, VT number on the listing","Lodgify: max 10 nopți, max oaspeți, reguli, numărul VT în anunț","c","§ Decreto-ley 9/2024"],
+ ["f_turno","Cleaning set up in Turno","Curățenie configurată în Turno","c"],
+ ["f_guide","Welcome guide written","Ghid de bun venit scris","c"],
+ ["f_tracker","Property tracker updated (steps, photos)","Registru actualizat (pași, poze)","c"]]]];
+
+const ES={
+v_date:"Fecha",v_by:"Inspector",v_owner:"¿Propietario presente?",
+p_name:"Nombre que usamos para la vivienda",p_town:"Municipio",p_addr:"Calle y número",p_post:"Código postal",p_complex:"Nombre del edificio / urbanización",p_unit:"Bloque, escalera, planta, puerta",p_cad:"Referencia catastral (20 caracteres)",p_vtstat:"Estado del registro turístico",p_vt:"Número VT",p_map:"Enlace de Google Maps o entrada exacta",
+"Owner 1":"Propietario 1",ow1_name:"Nombre completo, como en el documento",ow1_nat:"Nacionalidad",ow1_idtype:"Tipo de documento",ow1_id:"Número de documento",ow1_dob:"Fecha de nacimiento",ow1_phone:"Teléfono",ow1_wa:"WhatsApp, si es otro número",ow1_email:"Email",ow1_addr:"Domicilio (para el contrato y las facturas)",ow1_tax:"País de residencia fiscal",ow1_lang:"Idioma preferido",ow1_contact:"Mejor forma de contacto",
+"Ownership":"Titularidad",ow_sole:"Quién es el propietario",ow_share:"Reparto de la propiedad (p. ej. 50/50)",ow_co:"Nombre de la empresa y CIF, si es una empresa",
+"Owner 2":"Propietario 2",ow2_name:"Nombre completo, como en el documento",ow2_nat:"Nacionalidad",ow2_id:"Tipo y número de documento",ow2_phone:"Teléfono",ow2_email:"Email",
+"Payment & local contacts":"Pago y contactos locales",ow_iban:"IBAN para el pago mensual",ow_holder:"Titular de la cuenta (debe ser propietario)",ow_local:"Persona local con llave o de emergencia (nombre, teléfono)",ow_repair:"Fontanero / electricista del propietario, si tiene",ow_use:"Fechas en que el propietario quiere usar la vivienda este año",ow_limit:"Gasto que podemos aprobar sin preguntar (€)",
+d_deed:"Escritura o nota simple, los nombres coinciden",d_id:"Copia del documento de cada propietario",d_vt:"Resolución del registro turístico (VT)",d_compat:"Informe municipal de compatibilidad urbanística",d_hoa:"Acuerdo de la comunidad, 3/5 de los propietarios, o estatutos que lo permiten",d_occ:"Licencia de ocupación / cédula de habitabilidad",d_cee:"Certificado energético (CEE) y etiqueta",d_ins:"Seguro de responsabilidad civil para uso turístico (aseguradora, nº póliza)",d_ibi:"Último recibo del IBI",d_bas:"Último recibo de la tasa de basura",d_util:"Facturas de luz, agua, internet (titular, CUPS)",d_fees:"Cuotas de comunidad al día",d_bank:"Certificado bancario con el titular del IBAN",
+a_portal:"Código de la puerta del edificio",a_method:"Tipo de llave",a_box:"La caja de llaves no está en la vía pública",a_where:"Ubicación de la caja de llaves",a_code:"Código de la caja",a_smart:"Cerradura inteligente / teclado: marca, código o app",a_sets:"Juegos de llaves entregados",a_mail:"Llave del buzón",a_fob:"Mando del garaje / tarjeta de parking",a_park:"Plaza de parking (número)",a_garage:"Garaje privado (número, altura máxima)",a_store:"Trastero",a_floor:"Planta",a_lift:"Ascensor",a_access:"Acceso sin escalones (o cuántos escalones)",a_pool:"Piscina comunitaria: horario, temporada, tarjeta",a_gym:"Gimnasio",a_other:"Otras instalaciones (tenis, parque infantil, sauna)",a_bins:"Dónde están los contenedores y el reciclaje",a_admin:"Contacto del administrador",a_fee:"Cuota de comunidad (€ al mes)",a_rules:"Normas de la comunidad para huéspedes (piscina, ruido, ascensores)",a_plaque:"Placa oficial en la entrada con el número VT",
+e_claims:"Hojas de reclamaciones + cartel",e_info:"Información a la vista: teléfono 24 h, 112, pasos de emergencia en varios idiomas, normas de la casa",e_fuse:"Cuadro eléctrico; el diferencial funciona",e_emeter:"Contador de luz: ubicación y lectura (foto)",e_prov_el:"Compañía eléctrica, CUPS, potencia contratada (kW)",e_wmeter:"Contador de agua y llave de paso general (foto)",e_prov_w:"Compañía de agua y número de contrato",e_gas:"Llave del gas / butano; fecha de revisión",e_hw:"Calentador: tipo; hay agua caliente",e_router:"Ubicación del router, nombre del WiFi",e_pass:"Contraseña del WiFi",e_prov_i:"Compañía de internet, titular del contrato",e_speed:"Velocidad WiFi en el dormitorio más lejano (Mbps)",e_damp:"Sin humedad, moho ni fugas",e_smoke:"Detectores de humo (cuántos)",e_co:"Detector de CO (si hay gas)",e_ext:"Extintor (fecha de revisión)",e_evac:"Plan de evacuación / señal de salida",e_aid:"Botiquín",e_alarm:"Alarma (código, empresa)",
+l_sofa:"Sofá / sillones en buen estado",l_sofabed:"Sofás cama (cuántos)",l_table:"Mesa de comedor, una silla por huésped (sillas)",l_tv:"TV: tamaño en pulgadas",l_smart:"Smart TV",l_stream:"Netflix / streaming (de quién es la cuenta)",l_ac:"Aire acondicionado: equipos, marca/modelo, mandos",l_heat:"Calefacción",l_fan:"Ventiladores",l_blind:"Persianas y cortinas funcionan",l_vent:"Ventilación directa al exterior",l_sock:"Los enchufes funcionan",l_work:"Escritorio / zona de trabajo",l_games:"Libros / juegos de mesa / consola",
+k_hob:"Placa: tipo y fuegos",k_oven:"Horno",k_micro:"Microondas",k_fridge:"Frigorífico / congelador",k_dish:"Lavavajillas",k_hood:"Campana extractora",k_coffee:"Cafetera (tipo, cápsulas)",k_kettle:"Hervidor",k_toast:"Tostadora",k_pots:"Ollas y sartenes",k_plates:"Platos (número)",k_bowls:"Cuencos (número)",k_cut:"Juegos de cubiertos (número)",k_glass:"Vasos (número)",k_wine:"Copas de vino (número)",k_cups:"Tazas (número)",k_knife:"Cuchillos afilados, tabla de cortar",k_utens:"Utensilios: cucharón, espátula, abrelatas, sacacorchos",k_bins:"Cubos y bolsas de reciclaje",k_blank:"Manta ignífuga",k_clean:"Productos de limpieza, estropajos",
+b_rooms:"Dormitorios",b_double:"Camas dobles",b_single:"Camas individuales",b_bunk:"Literas",b_extra:"Camas plegables / supletorias",b_sizes:"Tipo y medida de cama en cada habitación (p. ej. H1: doble 150×190; H2: 2 individuales 90×190)",b_cot:"Cuna / trona",b_mattr:"Colchones en buen estado, protector en cada cama",b_pillow:"Almohadas: 2 por huésped, con protector (número)",b_duvet:"Edredón / manta por cama + repuesto",b_linen:"Juegos de sábanas: 2 por cama (número)",b_ward:"Armario en cada dormitorio, 8+ perchas",b_lamp:"Lámparas de mesita",b_black:"Persianas o cortinas opacas",b_ac:"Aire / calefacción en los dormitorios",b_vent:"Ventilación directa al exterior, enchufes funcionan",
+h_rooms:"Baños",h_shower:"Ducha / bañera, desagües, sellado, presión del agua",h_towel:"Juegos de toallas: 2 por huésped (número)",h_beach:"Toallas de playa (número)",h_hair:"Secador de pelo",h_mat:"Alfombrilla de baño",h_wc:"Escobilla, papelera, papel higiénico de repuesto",h_mirror:"Espejo, iluminación",h_vent:"Ventilación (ventana o extractor)",
+w_wash:"Lavadora",w_dryer:"Secadora",w_airer:"Tendedero",w_iron:"Plancha y tabla de planchar",w_vac:"Aspiradora, fregona, escoba, cubo",w_store:"Armario con llave para consumibles y ropa de cama",
+o_terr:"Balcón / terraza (m²)",o_view:"Vistas",o_furn:"Mesa y sillas exteriores (plazas)",o_loung:"Tumbonas",o_bbq:"Barbacoa (tipo)",o_garden:"Jardín privado",o_rail:"Barandillas y ventanas seguras para niños",o_ppool:"Piscina privada: medidas (m), profundidad, ¿climatizada?",o_fence:"Valla / puerta de la piscina privada",
+s_type:"Tipo de vivienda",s_m2:"Superficie (m²)",s_fixed:"Plazas fijas (camas)",s_extra:"Plazas supletorias (sofás cama, camas supletorias)",s_max:"Máximo de huéspedes (igual que en el registro)",
+p_ext:"Edificio, entrada, vistas",p_liv:"Salón, 2+ ángulos desde las esquinas",p_kit:"Cocina",p_bed:"Cada dormitorio, 2 ángulos",p_bath:"Cada baño",p_terr:"Terraza / piscina / urbanización",p_area:"Playa, calle, alrededores",p_vid:"Vídeo vertical del recorrido, 20–35 s",p_cond:"Fotos del estado de cada habitación y electrodoméstico",p_serial:"Modelos / números de serie de los electrodomésticos",
+g_best:"Los tres mejores puntos",g_beach:"Playa más cercana, minutos a pie",g_super:"Supermercado más cercano",g_rest:"Restaurantes y bares cercanos",g_bus:"Parada de autobús / tranvía",g_centre:"Distancia al centro / casco antiguo",g_noise:"Ruido cercano (bares, obras, carretera)",g_in:"Entrada desde / salida hasta",g_late:"¿Entrada tarde o temprano posible?",g_quiet:"Horas de silencio",g_kids:"Niños bienvenidos",g_pets:"Mascotas permitidas",g_smoke:"Fumar",g_party:"Fiestas y eventos",g_10n:"Estancias limitadas a 10 noches por huésped",
+f_contract:"Contrato de gestión firmado (Signaturit)",f_gdpr:"Consentimiento de protección de datos del propietario",f_vat:"Alta de IVA del propietario para el 10% de IVA en estancias",f_ses:"Establecimiento en Chekin / SES.Hospedajes",f_lodgify:"Lodgify: máx. 10 noches, máx. huéspedes, normas, número VT en el anuncio",f_turno:"Limpieza configurada en Turno",f_guide:"Guía de bienvenida redactada",f_tracker:"Registro de propiedades actualizado (pasos, fotos)"};
+const ESL={p_cad:"§ Cada vivienda necesita la suya",p_vt:"§ Debe figurar en cada anuncio",ow1_tax:"§ Los no residentes presentan el Modelo 210: confirmar con el gestor",d_vt:"§ Registro de Turismo CV: válido 5 años",d_compat:"§ Decreto-ley 9/2024 (sustituye al antiguo “IMCU”)",d_hoa:"§ LO 1/2025 y Ley 3/2026 CV (sustituye al antiguo “60%”)",d_occ:"§ Necesaria para el registro",d_cee:"§ Necesario para anunciar; válido 10 años",d_ins:"§ Decreto 10/2021 art. 26: no basta un seguro de hogar. Confirmar el mínimo con el gestor",a_box:"§ Norma valenciana",a_lift:"§ Obligatorio por encima de la 4ª planta",a_plaque:"§ Norma valenciana",e_claims:"§ Se compran con el Modelo 046",e_info:"§ Norma valenciana",e_hw:"§ Agua fría y caliente obligatoria",e_router:"§ Internet obligatorio",e_aid:"§ Norma valenciana",l_tv:"§ TV obligatoria",l_ac:"§ Calefacción y aire al menos en el salón",l_vent:"§ Cada habitación",l_sock:"§ Cada habitación",k_hob:"§ 2 fuegos hasta 4 huéspedes, 3 desde 5",b_linen:"§ Juego completo por cama obligatorio",b_ward:"§ Norma valenciana",b_vent:"§ Cada habitación",w_wash:"§ Obligatoria",w_iron:"§ Plancha obligatoria",s_extra:"§ Como máximo el 50% de las plazas fijas",s_max:"§ Debe coincidir con el registro",g_10n:"§ Decreto-ley 9/2024",f_vat:"§ RDL 29/2026, desde el 1 dic 2026. Aún no está claro quién lo cobra",f_ses:"§ Huéspedes comunicados en 24 h",f_lodgify:"§ Decreto-ley 9/2024"};
+const SES={visit:["Visita",""],prop:["Identificación de la vivienda",""],own:["Datos del propietario","Comprobar con el documento de identidad."],docs:["Documentos del propietario","Envía esta lista por WhatsApp unos días antes. En la visita solo compruebas lo que falta."],arrive:["Llegada, llaves y edificio",""],entry:["Entrada, contadores y seguridad",""],living:["Salón y comedor",""],kitchen:["Cocina","Cuenta para la casa llena + 2."],bed:["Dormitorios y camas",""],bath:["Baños",""],laundry:["Lavado y limpieza",""],out:["Terraza y exterior",""],specs:["Comprobación de capacidad","Rellenar después del recorrido."],photos:["Fotos y vídeo","Luces encendidas, cortinas abiertas, en horizontal, a la altura del pecho, HDR. 20+ fotos. Añádelas con el botón de fotos de cada sección."],listing:["Anuncio y normas de la casa",""],office:["De vuelta en la oficina","No en la visita: marca cuando esté hecho."]};
+const OES={"Yes":"Sí","No, informed":"No, informado","No":"No","Other":"Otro","Granted":"Concedida","Applied":"Solicitada","Not applied":"No solicitada","Denied":"Denegada","Passport":"Pasaporte","Romanian ID":"DNI rumano","Romanian":"Rumano","Spanish":"Español","English":"Inglés","Phone":"Teléfono","One owner":"Un propietario","Two or more owners":"Dos o más propietarios","A company":"Una empresa","Physical key":"Llave física","Lockbox":"Caja de llaves","Smart lock":"Cerradura inteligente","Keypad":"Teclado","Sea":"Mar","Partial sea":"Mar parcial","Mountain":"Montaña","City":"Ciudad","Pool":"Piscina","Villa, no pool":"Villa sin piscina","Villa with pool":"Villa con piscina","Penthouse":"Ático","Townhouse":"Adosado","On request":"Bajo petición","Not allowed":"No permitido","Terrace only":"Solo en la terraza","Small gatherings on request":"Reuniones pequeñas bajo petición"};
+
+/* languages: first = main, others shown small underneath; chosen per device */
+const LANGS=[["en,ro","EN + RO"],["en,es","EN + ES"],["es,ro","ES + RO"],["es,en","ES + EN"],["ro,en","RO + EN"],["ro,es","RO + ES"],["en,ro,es","EN · RO · ES"],["en","EN"],["es","ES"],["ro","RO"]];
+let LANG=(()=>{try{return localStorage.getItem("domia-lang")||"en,ro"}catch(e){return"en,ro"}})().split(",");
+const pick=(en,ro,es)=>LANG.map(l=>({en,ro,es:es||en}[l]));
+const lbl=(en,ro,es)=>{const [m,...o]=pick(en,ro,es);return esc(m)+o.filter(x=>x!==m).map(x=>`<span class="ro">${esc(x)}</span>`).join("")};
+const pl=(en,ro,es)=>[...new Set(pick(en,ro,es))].join(" / ");
+const optT=o=>{const [en,ro]=o.split(" / ");return pl(en,ro||en,OES[en]||en)};
+const hintT=(sid,h)=>{if(!h)return"";const [en,ro]=h.split(" / ");return pl(en,ro||en,(SES[sid]||[])[1]||en)};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ALL=S.flatMap(s=>s[4]).filter(i=>i[0]!=="-");
+const ticks=ALL.filter(i=>/^c/.test(i[3]));
+const fields=ALL.filter(i=>!/^c/.test(i[3]));
+const LS="domia-onb3:";
+let db=null,assets=null,downloads=null,dbState="wait"; // wait | on | off
+let homes={};          // id -> {name,pct,updatedAt}
+let cur=null,st={},dirty=new Set(),exists=null,unsub=null,flushing=false,lastErr=false;
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2400)}
+const now=()=>Date.now();
+const lsGet=id=>{try{return JSON.parse(localStorage.getItem(LS+id)||"null")}catch(e){return null}};
+const lsPut=(id,o)=>{try{localStorage.setItem(LS+id,JSON.stringify(o))}catch(e){}};
+const lsIds=()=>{const r=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(LS))r.push(k.slice(LS.length))}}catch(e){}return r};
+function pctOf(d){return Math.round((ticks.filter(i=>(d[i[0]]||{}).s).length+fields.filter(i=>(d[i[0]]||{}).t).length)/(ticks.length+fields.length)*100)}
+function nameOf(id,d){return ((d||{}).p_name||{}).t||(homes[id]||{}).name||(HOMES.find(h=>h[0]===id)||[])[1]||"New property"}
+
+/* ---------- sync status ---------- */
+function setSync(){const c=$("#sync");let t,k="";
+ const m=(en,ro,es)=>pick(en,ro,es)[0];
+ if(dbState==="wait"){t=m("Connecting…","Se conectează…","Conectando…")}
+ else if(dbState==="off"){t=m("Saved on this device","Salvat pe acest dispozitiv","Guardado en este dispositivo")}
+ else if(!navigator.onLine||lastErr||(window.DOMIA_PENDING&&DOMIA_PENDING()>0)){t=dirty.size?m("Offline · saved on device, will sync","Offline · salvat pe dispozitiv, se va sincroniza","Sin conexión · guardado en el dispositivo, se sincronizará"):"Offline";k="off"}
+ else if(dirty.size||flushing){t=m("Saving…","Se salvează…","Guardando…")}
+ else{t=m("Saved ✓","Salvat ✓","Guardado ✓");k="ok"}
+ c.textContent=t;c.className="chip "+k}
+
+/* ---------- home list ---------- */
+function renderList(){
+ const ids=new Set([...HOMES.map(h=>h[0]),...Object.keys(homes),...lsIds().filter(id=>dbState!=="on"||homes[id]||((lsGet(id)||{}).dirty||[]).length)]);
+ const q=$("#q").value.trim().toLowerCase();
+ const rows=[...ids].map(id=>{const loc=lsGet(id),h=homes[id]||{};const nm=h.name||nameOf(id,loc&&loc.data);const pc=h.pct??(loc?pctOf(loc.data||{}):0);const at=Math.max(h.updatedAt||0,(loc||{}).updatedAt||0);return{id,nm,pc,at}})
+  .filter(r=>!q||r.nm.toLowerCase().includes(q)).sort((a,b)=>a.id.localeCompare(b.id));
+ $("#homeN").textContent=rows.length;
+ $("#homes").innerHTML=rows.map(r=>`<li><button type="button" data-open="${esc(r.id)}"><span class="nm">${esc(r.nm)}</span><span class="pc">${r.pc}%</span><span class="meta">${r.at?pl("Last edit","Ultima modificare","Última edición")+" "+new Date(r.at).toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):pl("Not started","Neînceput","Sin empezar")}</span><span class="mini"><i style="width:${r.pc}%"></i></span></button></li>`).join("");
+}
+function showList(){
+ if(unsub){unsub();unsub=null}
+ flush();cur=null;
+ $("#trk").href="index.html#homes";try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+ $("#formView").hidden=true;$("#listView").hidden=false;$("#back").hidden=true;$("#jump").hidden=true;$("#pct").hidden=true;$("#barW").hidden=true;$("#ttl").textContent="Domia · Onboarding";
+ renderList();scrollTo(0,0)}
+
+/* ---------- form ---------- */
+function item(i){
+ const [id,en,ro,type,law]=i;
+ if(id==="-")return`<div class="sub">${esc(pick(en,ro,ES[en]).filter((x,i,a)=>a.indexOf(x)===i).join(" · "))}</div>`;
+ const v=st[id]||{},lab=`<span class="lb">${lbl(en,ro,ES[id])}${law?`<span class="law">${esc(LANG[0]==="es"&&ESL[id]||law)}</span>`:""}</span>`;
+ const fix=`<div class="fix"><input type="text" id="${id}_who" data-k="${id}" data-f="who" value="${esc(v.who)}" placeholder="${pl("Who pays?","Cine plătește?","¿Quién paga?")}" aria-label="Who pays"><input type="text" id="${id}_when" data-k="${id}" data-f="when" value="${esc(v.when)}" placeholder="${pl("By when?","Până când?","¿Para cuándo?")}" aria-label="By when"></div>`;
+ if(type.startsWith("sel:"))return`<div class="it">${lab}<select id="${id}" data-k="${id}" data-f="t" style="width:auto;max-width:48vw" aria-label="${esc(en)}"><option value=""></option>${type.slice(4).split("|").map(o=>`<option value="${esc(o)}" ${v.t===o?"selected":""}>${esc(optT(o))}</option>`).join("")}</select></div>`;
+ if(type==="t"||type==="d"||type==="tel"||type==="email")return`<div class="it"><label class="full">${lab}<input type="${type==="d"?"date":type==="t"?"text":type}" id="${id}" data-k="${id}" data-f="t" value="${esc(v.t)}"></label></div>`;
+ if(type==="n")return`<div class="it"><label for="${id}">${lab}</label><input type="number" inputmode="decimal" min="0" id="${id}" data-k="${id}" data-f="t" value="${esc(v.t)}"><div class="warn" id="${id}_warn"></div></div>`;
+ const tri=`<span class="tri" role="group" aria-label="${esc(en)}">${[["ok","✓"],["no","✗"],["na","N/A"]].map(([k,t])=>`<button type="button" data-k="${id}" data-v="${k}" aria-pressed="${v.s===k}">${t}</button>`).join("")}</span>`;
+ const extra=type==="ct"?`<input class="full" type="text" id="${id}_t" data-k="${id}" data-f="t" value="${esc(v.t)}" placeholder="${pl("Details","Detalii","Detalles")}" aria-label="${esc(en)} details">`:type==="cn"?`<input class="full" type="number" inputmode="decimal" min="0" id="${id}_t" data-k="${id}" data-f="t" value="${esc(v.t)}" placeholder="${pl("How many","Câte","Cuántos")}" aria-label="${esc(en)} number" style="width:140px">`:"";
+ return`<div class="it ${v.s==="no"?"no":""}" id="row_${id}">${lab}${tri}${extra}${fix}</div>`}
+
+function photosHtml(sid){const ph=(st[sid+"_ph"]||{}).ph||[];
+ return`<div class="ph" id="ph-${sid}">${ph.map(p=>`<a href="${esc(BLOB(p))}" target="_blank" rel="noopener"><img src="${esc(BLOB(p))}" alt="" loading="lazy"></a>`).join("")}${assets?`<label class="btn ghost">📷 ${pl("Add photos","Adaugă poze","Añadir fotos")}<input type="file" accept="image/*,video/*" multiple data-up="${sid}"></label>`:`<span class="hint" style="border:0;padding:0">${ph.length?"":pl("Photos can be added when the form is open online.","Pozele se pot adăuga când formularul e deschis online.","Las fotos se pueden añadir con el formulario abierto en línea.")}</span>`}</div>`}
+
+function build(){
+ $("#form").innerHTML=S.map(([sid,en,ro,hint,its])=>`<section class="s" id="sec-${sid}"><div class="sh"><h2>${lbl(en,ro,SES[sid][0])}</h2><span class="n" id="n-${sid}"></span></div>${hint?`<div class="hint">${esc(hintT(sid,hint))}</div>`:""}${sid==="docs"?`<div class="row"><button type="button" class="btn ghost" id="ask">${pl("Copy request for the owner (WhatsApp)","Copiază cererea pentru proprietar (WhatsApp)","Copiar la petición para el propietario (WhatsApp)")}</button></div>`:""}${its.map(item).join("")}${sid==="visit"||sid==="office"?"":`<div class="notes"><label>${pl("Notes","Note","Notas")}<textarea id="${sid}_notes" data-k="${sid}_notes" data-f="t">${esc((st[sid+"_notes"]||{}).t)}</textarea></label></div>`}${sid==="visit"||sid==="office"||sid==="own"||sid==="docs"?"":photosHtml(sid)}</section>`).join("");
+ $("#jump").innerHTML=`<option value="">${pick("Jump to…","Salt la…","Ir a…")[0]}</option>`+S.map(s=>`<option value="sec-${s[0]}">${esc(pick(s[1],s[2],SES[s[0]][0])[0])}</option>`).join("")+`<option value="sec-fix">${pick("Fix list & notes","Remedieri și note","Arreglos y notas")[0]}</option><option value="sec-sign">${pick("Sign-off","Semnături","Firmas")[0]}</option>`;
+ ["obs","sig_iname","sig_oname"].forEach(k=>$("#"+k).value=(st[k]||{}).t||"");
+ sigs.forEach(loadSig);update()}
+
+function update(){
+ const p=pctOf(st);$("#pct").textContent=p+"%";$("#barI").style.width=p+"%";
+ $("#ttl").textContent=nameOf(cur,st);
+ S.forEach(([sid,,,,its])=>{const t=its.filter(i=>i[0]!=="-");const n=$("#n-"+sid);if(n)n.textContent=`${t.filter(i=>{const v=st[i[0]]||{};return/^c/.test(i[3])?v.s:v.t}).length}/${t.length}`});
+ const fx=ticks.filter(i=>(st[i[0]]||{}).s==="no");$("#fixN").textContent=fx.length+" ✗";
+ $("#fixlist").innerHTML=fx.length?fx.map(i=>{const v=st[i[0]];return`<li><b>${esc(i[1])}</b>${v.t?" ("+esc(v.t)+")":""} · ${esc(v.who||"?")} · ${esc(v.when||"?")}</li>`}).join(""):`<li style="list-style:none;color:var(--mute)">${pl("Nothing marked ✗ yet.","Nimic marcat ✗ încă.","Nada marcado con ✗ todavía.")}</li>`;
+ const n=k=>+((st[k]||{}).t||0),w=$("#s_extra_warn");
+ if(w){const bad=n("s_fixed")>0&&n("s_extra")>n("s_fixed")/2;w.textContent=bad?pl(`Too many extra places: max ${Math.floor(n("s_fixed")/2)} for ${n("s_fixed")} fixed.`,`Prea multe locuri suplimentare: max ${Math.floor(n("s_fixed")/2)}.`,`Demasiadas plazas supletorias: máx. ${Math.floor(n("s_fixed")/2)} para ${n("s_fixed")} fijas.`):"";w.classList.toggle("on",bad)}
+ const wl=$("#a_floor_warn");if(wl){const bad=n("a_floor")>4&&(st.a_lift||{}).s==="no";wl.textContent=bad?pl("Above the 4th floor without a lift: cannot be registered.","Peste etajul 4 fără lift: nu se poate înregistra.","Por encima de la 4ª planta sin ascensor: no se puede registrar."):"";wl.classList.toggle("on",bad)}
+}
+
+function today(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function openHome(id){
+ cur=id;const loc=lsGet(id);st=(loc&&loc.data)||{};dirty=new Set((loc&&loc.dirty)||[]);exists=null;
+ if(!(st.p_name||{}).t&&HOMES.find(h=>h[0]===id))set("p_name",{t:HOMES.find(h=>h[0]===id)[1]});
+ if(!(st.v_date||{}).t)set("v_date",{t:today()});
+ $("#listView").hidden=true;$("#formView").hidden=false;$("#back").hidden=false;$("#jump").hidden=false;$("#pct").hidden=false;$("#barW").hidden=false;
+ build();scrollTo(0,0);setSync();
+ $("#trk").href="index.html#"+(/^h\d+$/.test(id)?"home-"+id:"homes");
+ try{if(location.hash.slice(1)!==id)history.replaceState(null,"","#"+id)}catch(e){}
+ if(db){watch(id);trackerRead(id)}}
+
+function watch(id){
+ if(unsub)unsub();
+ unsub=db.doc("forms/"+id).onSnapshot(snap=>{
+  if(cur!==id)return;
+  if(!snap.exists){if(!snap.metadata||!snap.metadata.fromCache){exists=false;flush()}return}
+  exists=true;const d=(snap.data()||{}).data||{};let changed=false;
+  for(const k of Object.keys(d)){if(dirty.has(k))continue;if(JSON.stringify(d[k])!==JSON.stringify(st[k])){st[k]=d[k];changed=true}}
+  saveLocal();
+  if(changed){const a=document.activeElement;if(a&&a.closest&&a.closest("#formView")&&a.matches("input,textarea,select")){/* typing: apply on next build */ update()}else{const y=scrollY;build();scrollTo(0,y)}}
+  flush()},()=>{lastErr=true;setSync()})}
+
+/* tracker link: same artifact, same database. Raises the visit step, never lowers it; copies corrected owner/property data. */
+const TMAP={ow1_name:"owner",ow1_id:"ownerId",ow1_phone:"phone",ow1_email:"email",p_addr:"address",p_cad:"cadastral",p_vt:"vutNumber"};
+let tvisit=null;
+function trackerRead(id){tvisit=null;if(!db||!/^h\d+$/.test(id))return;db.doc("properties/"+id).get().then(s=>{if(cur===id&&s.exists)tvisit=((s.data().steps||{}).visit|0)}).catch(()=>{})}
+async function trackerSync(id,keys){
+ if(!db||tvisit===null||cur!==id)return;
+ const up={};keys.forEach(k=>{const v=((st[k]||{}).t||"").trim();if(TMAP[k]&&v)up[TMAP[k]]=v});
+ const v=(st.sig_i||{}).t&&(st.sig_o||{}).t?2:ticks.some(i=>(st[i[0]]||{}).s)?1:0;
+ if(v>tvisit)up.steps={visit:v};
+ if(!Object.keys(up).length)return;
+ try{await db.doc("properties/"+id).update({...up,updatedAt:now()});if(up.steps)tvisit=v}catch(e){}}
+function saveLocal(){if(cur)lsPut(cur,{data:st,dirty:[...dirty],updatedAt:now()})}
+function set(k,v){st[k]=v;dirty.add(k);saveLocal();setSync();clearTimeout(set.t);set.t=setTimeout(flush,700)}
+
+async function flush(){
+ if(!db||!cur||flushing||!dirty.size||exists===null)return;
+ flushing=true;setSync();const id=cur,keys=[...dirty],part={};keys.forEach(k=>part[k]=st[k]??{});
+ const meta={name:nameOf(id,st),pct:pctOf(st),updatedAt:now()};
+ try{
+  if(exists)await db.doc("forms/"+id).update({data:part,...meta});
+  else{await db.doc("forms/"+id).set({data:st,...meta});exists=true}
+  keys.forEach(k=>{if(JSON.stringify(st[k]??{})===JSON.stringify(part[k]))dirty.delete(k)});
+  lastErr=false;homes[id]={...homes[id],...meta};saveLocal();await trackerSync(id,keys)
+ }catch(e){lastErr=true}
+ flushing=false;setSync();if(dirty.size&&!lastErr)flush()}
+setInterval(()=>{if(dirty.size){lastErr=false;flush()}},15000);
+addEventListener("online",()=>{lastErr=false;flush();setSync()});addEventListener("offline",setSync);
+addEventListener("pagehide",saveLocal);
+
+/* ---------- report ---------- */
+function report(){
+ const L=[],v=k=>(st[k]||{});
+ L.push("DOMIA STAYS · PROPERTY ONBOARDING (DS-FORM-PROP-003)",`Property: ${nameOf(cur,st)} · Date: ${v("v_date").t||"—"} · Inspector: ${v("v_by").t||"—"}`,`Progress: ${pctOf(st)}%`);
+ for(const [sid,en,,,its] of S){L.push("","== "+en.toUpperCase()+" ==");
+  for(const [id,ien,,type] of its){if(id==="-"){L.push("-- "+ien);continue}const x=v(id);if(!x.s&&!x.t)continue;const m={ok:"[✓]",no:"[✗]",na:"[N/A]"}[x.s]||"[ ]";L.push(`${/^c/.test(type)?m+" ":""}${ien}${x.t?": "+x.t:""}${x.s==="no"?` → who: ${x.who||"?"}, when: ${x.when||"?"}`:""}`)}
+  if(v(sid+"_notes").t)L.push("Notes: "+v(sid+"_notes").t);
+  const ph=(v(sid+"_ph").ph||[]).length;if(ph)L.push(`Photos: ${ph}`)}
+ L.push("","== FIX LIST ==",...ticks.filter(i=>v(i[0]).s==="no").map(i=>`- ${i[1]} · ${v(i[0]).who||"?"} · ${v(i[0]).when||"?"}`));
+ L.push("","== GENERAL NOTES ==",v("obs").t||"—","",`Inspector: ${v("sig_iname").t||"—"} ${v("sig_i").t?"(signed)":""}`,`Owner: ${v("sig_oname").t||"—"} ${v("sig_o").t?"(signed)":""}`);
+ return L.join("\n")}
+const fname=()=>`onboarding-${nameOf(cur,st).replace(/\W+/g,"-")}-${(st.v_date||{}).t||today()}.txt`;
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.open){openHome(b.dataset.open);return}
+ if(b.id==="back"){showList();return}
+ if(b.id==="newHome"){openHome("n"+now().toString(36));set("p_name",{t:""});setTimeout(()=>$("#p_name")?.focus(),50);return}
+ if(b.dataset.v){const k=b.dataset.k,c=(st[k]||{}).s;set(k,{...st[k],s:c===b.dataset.v?"":b.dataset.v});
+  b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===st[k].s));$("#row_"+k).classList.toggle("no",st[k].s==="no");update();return}
+ if(b.id==="ask"){const ol=((st.ow1_lang||{}).t||"").split(" ")[0],D=S.find(s=>s[0]==="docs")[4];
+  const t=ol==="Spanish"?"¡Hola! Para dar de alta la vivienda, por favor envíenos antes de la visita:\n"+D.map(i=>"- "+ES[i[0]]).join("\n")+"\nGracias, Domia Stays":ol==="English"?"Hello! To onboard your home, please send us before the visit:\n"+D.map(i=>"- "+i[1]).join("\n")+"\nThank you, Domia Stays":"Bună ziua! Pentru preluarea apartamentului vă rugăm să ne trimiteți înainte de vizită:\n"+D.map(i=>"- "+i[2]).join("\n")+"\nMulțumim, Domia Stays";
+  try{await navigator.clipboard.writeText(t);toast("Copied: paste it in WhatsApp / Copiat")}catch(x){toast("Copy blocked by the browser")}}
+ if(b.id==="copy"){try{await navigator.clipboard.writeText(report());toast("Report copied / Raport copiat")}catch(x){toast("Copy blocked by the browser")}}
+ if(b.id==="dl"){try{await downloads.save({filename:fname(),data:report()})}catch(x){toast("Download not saved")}}
+ if(b.id==="send"){location.href=`mailto:valentin@domiastays.com?subject=${encodeURIComponent("Onboarding: "+nameOf(cur,st))}&body=${encodeURIComponent(report())}`}
+ if(b.id==="print")window.print();
+ if(b.dataset.clear){const c=$("#"+b.dataset.clear);c.getContext("2d").clearRect(0,0,c.width,c.height);set(c.id,{})}
+});
+document.addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(!k||!cur)return;const f=t.dataset.f||"t";const nv={...st[k],[f]:t.value};
+ if(f==="t"&&t.id===k+"_t"&&t.value&&!nv.s){nv.s="ok";$("#row_"+k)?.querySelectorAll(".tri button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="ok"))}
+ set(k,nv);update()});
+document.addEventListener("change",async e=>{const t=e.target;if(!t.dataset.up||!assets)return;const sid=t.dataset.up,files=[...t.files];t.value="";
+ for(const f of files){toast("Uploading photo… / Se încarcă…");try{const r=await assets.upload(f);const ph=[...((st[sid+"_ph"]||{}).ph||[]),r.id];set(sid+"_ph",{ph});$("#ph-"+sid).outerHTML=photosHtml(sid)}catch(x){toast("Photo not uploaded: need signal / Poza nu s-a încărcat")}}
+ toast("Photos saved / Poze salvate")});
+$("#jump").addEventListener("change",e=>{if(e.target.value)document.getElementById(e.target.value).scrollIntoView();e.target.value=""});
+$("#q").addEventListener("input",renderList);
+
+/* signature pads (small PNG kept in the form) */
+const sigs=["sig_i","sig_o"];
+function loadSig(id){const c=$("#"+id),r=c.getBoundingClientRect();if(!r.width)return;c.width=r.width;c.height=r.height;const x=c.getContext("2d");x.lineWidth=2.5;x.lineCap="round";x.strokeStyle="#0F2740";
+ const d=(st[id]||{}).t;if(d&&d.startsWith("data:image/")){const im=new Image();im.onload=()=>x.drawImage(im,0,0,c.width,c.height);im.src=d}}
+sigs.forEach(id=>{const c=$("#"+id);let on=false;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.addEventListener("pointerdown",e=>{on=true;c.setPointerCapture(e.pointerId);const x=c.getContext("2d");x.beginPath();x.moveTo(...pt(e))});
+ c.addEventListener("pointermove",e=>{if(!on)return;const x=c.getContext("2d");x.lineTo(...pt(e));x.stroke()});
+ c.addEventListener("pointerup",()=>{if(!on)return;on=false;set(id,{t:c.toDataURL("image/png")})})});
+
+function applyStatic(){
+ document.documentElement.lang=LANG[0];
+ const H=(id,en,ro,es)=>{const e=$("#"+id);if(e)e.innerHTML=lbl(en,ro,es)},P=(sel,en,ro,es,attr)=>document.querySelectorAll(sel).forEach(e=>attr?e.setAttribute(attr,pl(en,ro,es)):e.textContent=pl(en,ro,es));
+ H("i_h","Property onboarding","Preluare proprietate","Alta de vivienda");
+ H("i_p","One form per home. Tap a home to open its form. Everything you type saves by itself, to the cloud when you have signal and on this device when you don't, so the phone and the laptop show the same form.","Un formular pentru fiecare locuință. Apasă pe o locuință ca să deschizi formularul. Tot ce scrii se salvează singur, în cloud când ai semnal și pe dispozitiv când nu ai, așa că telefonul și laptopul arată același formular.","Un formulario por vivienda. Toca una vivienda para abrir su formulario. Todo lo que escribes se guarda solo, en la nube cuando hay cobertura y en este dispositivo cuando no, así el móvil y el portátil muestran el mismo formulario.");
+ H("i_homes","Homes","Locuințe","Viviendas");H("i_fix","Fix list","Listă de remedieri","Lista de arreglos");
+ H("i_obs","General notes and observations","Note și observații generale","Notas y observaciones generales");H("i_sign","Sign-off","Semnături","Firmas");
+ H("i_si","Inspector name and signature","Nume și semnătura inspectorului","Nombre y firma del inspector");
+ H("i_so","Owner name and signature: confirms the details, inventory and condition","Nume și semnătura proprietarului: confirmă datele, inventarul și starea","Nombre y firma del propietario: confirma los datos, el inventario y el estado");
+ H("i_rep","Copy report, then paste it into an email or WhatsApp. The form itself stays saved here.","Copiază raportul și lipește-l într-un email sau pe WhatsApp. Formularul rămâne salvat aici.","Copia el informe y pégalo en un email o WhatsApp. El formulario queda guardado aquí.");
+ P(".i_clr","Clear","Șterge","Borrar");P("#q","Search","Caută","Buscar",null);$("#q").placeholder=pl("Search","Caută","Buscar");
+ P("#newHome","+ New property","+ Proprietate nouă","+ Nueva vivienda");$("#back").textContent=pick("☰ All homes","☰ Toate","☰ Viviendas")[0];
+ P("#copy","Copy report","Copiază raportul","Copiar informe");P("#dl","Download report (.txt)","Descarcă raportul (.txt)","Descargar informe (.txt)");
+ P("#send","Send by email","Trimite pe email","Enviar por email");P("#print","Print / PDF","Tipărește / PDF","Imprimir / PDF");
+ $("#lang").innerHTML=LANGS.map(([v,t])=>`<option value="${v}" ${v===LANG.join(",")?"selected":""}>🌐 ${t}</option>`).join("");
+}
+$("#lang").addEventListener("change",e=>{LANG=e.target.value.split(",");try{localStorage.setItem("domia-lang",e.target.value)}catch(x){}applyStatic();if(cur){const y=scrollY;build();scrollTo(0,y)}else renderList();setSync()});
+applyStatic();
+/* ---------- start ---------- */
+renderList();setSync();
+{const h=location.hash.slice(1);if(/^[hn][a-z0-9]+$/.test(h))openHome(h)}
+if(window.claude&&claude.use){
+ const timer=setTimeout(()=>{if(dbState==="wait"){dbState="off";setSync()}},10000);
+ claude.use("db").then(d=>{clearTimeout(timer);db=d;dbState=d?"on":"off";setSync();if(!d)return;
+  db.collection("forms").onSnapshot(q=>{q.docs.forEach(s=>{const x=s.data()||{};homes[s.id]={name:x.name,pct:x.pct,updatedAt:x.updatedAt}});if(!cur)renderList()},()=>{});
+  if(cur){watch(cur);trackerRead(cur)}}).catch(()=>{clearTimeout(timer);dbState="off";setSync()});
+ claude.use("assets").then(a=>{assets=a;if(cur&&a){const y=scrollY;build();scrollTo(0,y)}}).catch(()=>{});
+ claude.use("downloads").then(d=>{downloads=d;$("#dl").hidden=!d}).catch(()=>{});
+}else{dbState="off";setSync();$("#send").hidden=false;$("#print").hidden=false}
+}
+</script>
+</body>
+</html>

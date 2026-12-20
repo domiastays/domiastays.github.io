@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Domia"><meta name="theme-color" content="#0F2740">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<script src="config.js"></script><script src="shim.js"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domia property tracker</title>
+<meta name="claude:search" content="A property tracker for a holiday-rental agency: every home in one list with its owner, licence, building and utility details, editable on a phone. Each home has launch-step status dots, notes and photo uploads. Works like a small CRM or property register.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0F2740;--gold:#B08547;--goldl:#E1D1B9;--cream:#FDEED3;
+--bg:light-dark(#F7F5F0,#0b1a2b);--card:light-dark(#fff,#132a44);--ink:light-dark(#1A2430,#eef1f5);--mute:light-dark(#5d6672,#a9b4c2);--line:light-dark(#e4dfd4,#24405f);
+--ok:light-dark(#2e7d4f,#5cc28a);--warn:light-dark(#b9770e,#f0b44c);--bad:light-dark(#a33a3a,#ef7b7b);--blue:light-dark(#3b6ea8,#7fb0ea);--grey:light-dark(#9aa3ad,#6c7a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,4vw,34px)}h3{font-size:22px}
+a{color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+header{background:var(--navy);color:#fff}
+.bar{max-width:1240px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;margin-right:auto}
+.brand img{height:38px}
+.brand b{font:600 22px "Cormorant Garamond",serif;color:var(--cream)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a,.lang button{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;text-decoration:none;color:var(--goldl)}
+nav a[aria-current=page]{background:rgba(255,255,255,.1);color:#fff}
+.lang{display:flex;border:1px solid rgba(225,209,185,.4);border-radius:10px}
+.lang button{background:none;border:0;min-width:44px;justify-content:center}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--navy);font-weight:700}
+.hero{background:var(--navy);color:#fff;padding:18px 16px 30px}
+.hero>div{max-width:1240px;margin:auto}
+.hero h1{font-size:clamp(32px,5.5vw,52px);color:#fff;max-width:20ch}
+.hero p{color:var(--goldl);max-width:65ch;margin:10px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:22px}
+.fig{border-top:2px solid var(--gold);padding-top:8px}
+.fig b{display:block;font:600 clamp(34px,6vw,48px)/1 "Cormorant Garamond",serif;background:linear-gradient(135deg,#AD8040,#E1D1B9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fig span{font-size:14px;color:var(--goldl)}
+main{max-width:1240px;margin:auto;padding:20px 16px 80px}
+section{margin:28px 0}
+.lede{color:var(--mute);max-width:70ch;margin:6px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:3px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.s0{background:var(--grey)}.s1{background:var(--warn)}.s2{background:var(--ok)}
+.steps{display:grid;gap:8px}
+.steprow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.track{height:14px;background:var(--line);border-radius:7px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:500;color:var(--mute);font-size:13px}
+.mx td.c,.mx th.c{text-align:center}
+.mx button.d{border:0;background:none;width:36px;height:36px;display:inline-grid;place-items:center;border-radius:8px}
+.mx button.d:hover{background:var(--line)}
+.home{display:flex;flex-direction:column;gap:8px;text-decoration:none;border-top:3px solid var(--gold)}
+.home h3{font-size:21px}
+.meta{font-size:14px;color:var(--mute)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.chip[aria-pressed=true]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+input[type=search],input[type=text],input[type=date],select,textarea{font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{min-height:90px;resize:vertical}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:var(--cream);font-weight:500;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0;position:sticky;top:0;background:var(--bg);z-index:2;overflow-x:auto}
+.tabs button{border:0;background:none;min-height:46px;padding:0 14px;border-bottom:3px solid transparent;white-space:nowrap;color:var(--mute)}
+.tabs button[aria-selected=true]{border-color:var(--gold);color:var(--ink);font-weight:700}
+.bigsteps{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.bigsteps button{display:flex;gap:10px;align-items:center;text-align:left;min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.bigsteps small{display:block;color:var(--mute);font-size:13px}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+details.sec>summary{list-style:none;display:flex;gap:10px;align-items:center;padding:14px 16px;cursor:pointer;min-height:56px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h3{font-size:20px;margin-right:auto}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 16px;border-top:1px solid var(--line);align-items:center}
+.it .lb{font-size:15px}
+.it .law{display:block;font-size:12.5px;color:var(--blue)}
+.it .val{grid-column:1/-1}
+.tri{display:flex;gap:4px}
+.tri button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:15px;padding:0 8px}
+.tri button[data-s=ok][aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.tri button[data-s=no][aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+.tri button[data-s=na][aria-pressed=true]{background:var(--grey);border-color:var(--grey);color:#fff}
+.it.no{background:light-dark(#fbeeee,#3a1f28)}
+.fields{display:grid;gap:10px 14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.fields label small{font-size:11.5px;opacity:.8}
+.photos{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.photos figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.photos img,.photos video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.photos figcaption{padding:6px 8px;font-size:13px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.photos figcaption button{border:0;background:none;color:var(--bad);min-height:36px}
+.flag{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);border-radius:0 10px 10px 0;margin:6px 0;font-size:14.5px}
+.note{font-size:13px;color:var(--mute)}
+.status{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--cream);padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.status.on{opacity:1}
+dialog{border:0;border-radius:16px;padding:20px;width:min(480px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(11,26,43,.6)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.law-list li{margin:6px 0}
+.tag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.steprow{grid-template-columns:minmax(0,1fr) 3em}.steprow .track{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#overview"><img alt="Domia Stays" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjMzLjM0IDIxNC45NSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48bGluZWFyR3JhZGllbnQgaWQ9ImEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMTAxLjgiIHgyPSIxMDEuOCIgeTE9IjE4MC40NyIgeTI9IjQyLjIzIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiMzhhNGUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmYWRjYTUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjExMi4zMiIgeDI9IjExMi4zMiIgeGxpbms6aHJlZj0iI2EiIHkxPSIxODAuNDciIHkyPSI0Mi4yMyIvPjxsaW5lYXJHcmFkaWVudCBpZD0iYyIgeDE9IjEwMS44IiB4Mj0iMTAxLjgiIHhsaW5rOmhyZWY9IiNhIiB5MT0iMTgwLjQ3IiB5Mj0iNDIuMjMiLz48bGluZWFyR3JhZGllbnQgaWQ9ImQiIHgxPSIxMTYuNjciIHgyPSIxMTYuNjciIHhsaW5rOmhyZWY9IiNhIiB5MT0iMTgwLjQ3IiB5Mj0iNDIuMjMiLz48cGF0aCBkPSJtOTguMTQgMTM1LjFoNy4zM3Y3LjMzaC03LjMzeiIgZmlsbD0idXJsKCNhKSIvPjxwYXRoIGQ9Im0xMDguNjYgMTM1LjFoNy4zM3Y3LjMzaC03LjMzeiIgZmlsbD0idXJsKCNiKSIvPjxwYXRoIGQ9Im0xMDguNjYgMTQ1LjYyaDcuMzN2Ny4zM2gtNy4zM3oiIGZpbGw9InVybCgjYikiLz48cGF0aCBkPSJtOTguMTQgMTQ1LjYyaDcuMzN2Ny4zM2gtNy4zM3oiIGZpbGw9InVybCgjYykiLz48cGF0aCBkPSJtMTgwLjIxIDgwLjU3Yy0xNC42LTQwLjk3LTU4LjU0LTQzLjc2LTc3LjE2LTQzLjc2aC01NC4wOHYyLjY0aDguMjFjMy4yNSAwIDUuODggMi42MyA1Ljg4IDUuODh2ODEuNDVsMTEuNjktOS41N3YtNzcuOTJoMjcuNTNjMTEuNjIgMCAyOS4yMS4yNyA0OC42OSAxNy4wMiAyMS4xNSAxOC4xOCAyOC4zNiA2Mi4yOCAxMC43NiA5Mi40Ni01LjYyIDkuNjQtMTIuNDYgMTUuOTktMTkuMTcgMjAuMTl2LTM5Ljg0bDUuOTMgNS4yMiAyLjM0LTIuNjYtNDIuMTMtMzcuMS01NC4yMyA0NC40MSAyLjI0IDIuNzQgNi4zNS01LjJ2MzIuN2MwIDMuOTMtMy4xNiA3LjEzLTcuMDkgNy4xOGwtNC4xLjA1Yy0uMjkgMC0uNTIuMjQtLjUyLjUyIDAgLjI5LjIzLjUzLjUyLjUzaDM0LjQ4Yy4yOSAwIC41My0uMjMuNTMtLjUycy0uMjMtLjUyLS41Mi0uNTJsLTQuNTItLjA1Yy0zLjkzLS4wNC03LjA5LTMuMjQtNy4wOS03LjE3di00Mi4yN2wzMy44Ni0yNy43MyAzMC40MSAyNi43OHY0NC45OWMtMTEuMjMgNS44Ny0yMS4zOCA2LjA2LTIzLjg2IDYuMDItLjMyIDAtLjU3LjI1LS41Ny41N3MuMjYuNTguNTguNTdjNTUuNTMtLjY4IDc5LjU5LTU2Ljc1IDY1LjA0LTk3LjU3eiIgZmlsbD0idXJsKCNkKSIvPjxtZXRhZGF0YT48YzJwYTptYW5pZmVzdD5BQUFXZ21wMWJXSUFBQUFlYW5WdFpHTXljR0VBRVFBUWdBQUFxZ0E0bTNFRFl6SndZUUFBQUJaY2FuVnRZZ0FBQUVkcWRXMWtZekp0WVFBUkFCQ0FBQUNxQURpYmNRTjFjbTQ2WXpKd1lUbzRabU16WVRCbVlTMWtNelZsTFRSbU1XRXRPVEZqTUMwMU1EYzBOR1ZpTm1RNFl6QUFBQUFEbDJwMWJXSUFBQUFwYW5WdFpHTXlZWE1BRVFBUWdBQUFxZ0E0bTNFRFl6SndZUzVoYzNObGNuUnBiMjV6QUFBQUFMeHFkVzFpQUFBQVJHcDFiV1JqWW05eUFCRUFFSUFBQUtvQU9KdHhFMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNd0FBQUFBWVl6SnphSUJvZmNCV0xubHFzVmtsZ2pNdFlXVUFBQUJ3WTJKdmNxTnBaR002Wm05eWJXRjBiV2x0WVdkbEwzTjJaeXQ0Yld4cWFXNXpkR0Z1WTJWSlJIZ3NlRzF3T21scFpEb3daVEptWlRWalpDMHpOREZpTFRReVpUUXRZVEptT1Mxak9XTTROVGMyWmpZd1pXVnNjbVZzWVhScGIyNXphR2x3YUhCaGNtVnVkRTltQUFBQjRtcDFiV0lBQUFCQmFuVnRaR05pYjNJQUVRQVFnQUFBcWdBNG0zRVRZekp3WVM1aFkzUnBiMjV6TG5ZeUFBQUFBQmhqTW5ObzZlQ1poUDA3MEtoQnl4NThRYkNiUWdBQUFabGpZbTl5b21kaFkzUnBiMjV6Z3FKbVlXTjBhVzl1YTJNeWNHRXViM0JsYm1Wa2FuQmhjbUZ0WlhSbGNuT2hhMmx1WjNKbFpHbGxiblJ6Z2FKamRYSnNlQzF6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtbHVaM0psWkdsbGJuUXVkak5rYUdGemFGZ2dTM2VybEVCMmx1eFhkUUtiUFpUS1FRdjBsUzZsY214Y1NhYkJsWFRoSngya1ptRmpkR2x2Ym5nZFkyOXRMbUZ1ZEdoeWIzQnBZeTVqYkdGMVpHVXVjSEp2ZG1sa1pXUnFjR0Z5WVcxbGRHVnljNkY0SDJOdmJTNWhiblJvY205d2FXTXViM0pwWjJsdUxXTnZibVpwWkdWdVkyVm5kVzVyYm05M2JtdGtaWE5qY21sd2RHbHZibmhtUTJ4aGRXUmxJSEJ5YjNacFpHVmtJSFJvYVhNZ1ptbHNaU0JoZENCMGFHVWdjbVZ4ZFdWemRDQnZaaUJoSUhWelpYSWdZVzVrSUcxaGVTQm9ZWFpsSUdOeVpXRjBaV1FnYjNJZ2JXOWthV1pwWldRZ2RHaGxJR1pwYkdVZ1kyOXVkR1Z1ZEhNdWJYTnZablIzWVhKbFFXZGxiblNoWkc1aGJXVm1RMnhoZFdSbGNtRnNiRUZqZEdsdmJuTkpibU5zZFdSbFpQVUFBQURJYW5WdFlnQUFBRUJxZFcxa1kySnZjZ0FSQUJDQUFBQ3FBRGliY1JOak1uQmhMbWhoYzJndVpHRjBZUUFBQUFBWVl6SnphUHBvdHBXYWxLRVpnRG85QUVnMmxUOEFBQUNBWTJKdmNxVmpZV3huWm5Ob1lUSTFObU53WVdSTUFBQUFBQUFBQUFBQUFBQUFaR2hoYzJoWUlNYUhWeWU2Ym9CaGx5NlBGSTlpc3NhSGRubExYbG80ZGhIWUVReW1RRHlPWkc1aGJXVnVhblZ0WW1ZZ2JXRnVhV1psYzNScVpYaGpiSFZ6YVc5dWM0R2laWE4wWVhKMEdRWERabXhsYm1kMGFCa2VCQUFBQWo1cWRXMWlBQUFBSjJwMWJXUmpNbU5zQUJFQUVJQUFBS29BT0p0eEEyTXljR0V1WTJ4aGFXMHVkaklBQUFBQ0QyTmliM0tsWTJGc1oyWnphR0V5TlRacGMybG5ibUYwZFhKbGVFMXpaV3htSTJwMWJXSm1QUzlqTW5CaEwzVnlianBqTW5CaE9qaG1Zek5oTUdaaExXUXpOV1V0TkdZeFlTMDVNV013TFRVd056UTBaV0kyWkRoak1DOWpNbkJoTG5OcFoyNWhkSFZ5WldwcGJuTjBZVzVqWlVsRWVDeDRiWEE2YVdsa09tRmtOMkpoTkRsa0xUVXpaV1l0TkRBd1lTMDVNV0ZsTFRZNE1qWmlZV0kwWkRRMVpISmpjbVZoZEdWa1gyRnpjMlZ5ZEdsdmJuT0RvbU4xY214NExYTmxiR1lqYW5WdFltWTlZekp3WVM1aGMzTmxjblJwYjI1ekwyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk0yUm9ZWE5vV0NCTGQ2dVVRSGFXN0ZkMUFwczlsTXBCQy9TVkxxVnliRnhKcHNHVmRPRW5IYUpqZFhKc2VDcHpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1GamRHbHZibk11ZGpKa2FHRnphRmdnZlJPYUJuZm4rNjl6TkxPOWxGSkhCWU5OTXZJZjZCalErRUJvS2xDZE92YWlZM1Z5YkhncGMyVnNaaU5xZFcxaVpqMWpNbkJoTG1GemMyVnlkR2x2Ym5Ndll6SndZUzVvWVhOb0xtUmhkR0ZrYUdGemFGZ2dBY1VqL2dYcC9SVG40R0g4QUJ6Z1dJenZEbmlRM1d1d1k0UGp1Qk1qQXA1MFkyeGhhVzFmWjJWdVpYSmhkRzl5WDJsdVptK2paRzVoYldWdlFXNTBhSEp2Y0dsaklFWnBiR1Z6WjNabGNuTnBiMjVsTVM0d0xqQnJjM0JsWTFabGNuTnBiMjVsTWk0MExqQUFBQkE0YW5WdFlnQUFBQ2hxZFcxa1l6Smpjd0FSQUJDQUFBQ3FBRGliY1FOak1uQmhMbk5wWjI1aGRIVnlaUUFBQUJBSVkySnZjdEtFV1FJU29nRW1HQ0ZaQWdvd2dnSUdNSUlCamFBREFnRUNBaFJBNWFBSzdzSTUwTDY0Zy9vR1FnVTlaMVVUQURBS0JnZ3Foa2pPUFFRREF6QkpNUmN3RlFZRFZRUUtFdzVCYm5Sb2NtOXdhV01zSUZCQ1F6RXVNQ3dHQTFVRUF4TWxRVzUwYUhKdmNHbGpJRU52Ym5SbGJuUWdRM0psWkdWdWRHbGhiSE1nVW05dmRDQkRRVEFlRncweU5qQTRNRGN4T0RRek5UWmFGdzB5T0RBNE1EWXhPVFF6TlRaYU1FUXhGekFWQmdOVkJBb1REa0Z1ZEdoeWIzQnBZeXdnVUVKRE1Ta3dKd1lEVlFRREV5QkJiblJvY205d2FXTWdRMnhoZFdSbElFTnZiblJsYm5RZ1UybG5ibWx1WnpCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkpoNkNtdkxVQmdGRk5VMHZVS2xPVnRFNmRqZDE3TDVTdXdYMExlbUZpc0JNM2RrZC8zY3lqeEZBM1FvNVM0NmZYMC9paFkwVlo3bWZiOUtGNzAzdDVPaldEQldNQTRHQTFVZER3RUIvd1FFQXdJSGdEQVZCZ05WSFNVRURqQU1CZ29yQmdFRUFZUG9YZ0lCTUF3R0ExVWRFd0VCL3dRQ01BQXdId1lEVlIwakJCZ3dGb0FVemxIaUJJRk9aRnNqK09QRXo1bytuTUhYWE1Jd0NnWUlLb1pJemowRUF3TURad0F3WkFJd01YTWRGSjRCZXRMTFZZN09SdUU5bm9xYmJBWk9abi9hQXJYeVR3RkFaZktyUHp4RjJ2UG9KTmYxK1VDZGcxWEdBakJ3WDF6ZDlXR3FZa3FtTDVTRnF3MVF5U2pyMXpKZnBKTTkrMXJkRHdTUExNT1BPakt1aVhqb1UvcFVVZUc5UndtaFkzQmhaRmtObmdBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFQWllRRVpOWnJlbDFOWVV2eWo1Y2lEaUpzZGhzbm0ybk56VmJPZDN5TVBqNHcvQUhtOEMyVmFnTE9RTCtNeDMzWUY1NFk5VWhFaGlrWnhQblNrQ20xTWFxYjg9PC9jMnBhOm1hbmlmZXN0PjwvbWV0YWRhdGE+PC9zdmc+"><b id="brandT">Property tracker</b></a>
+<nav id="nav"></nav>
+<div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ro">RO</button></div>
+</div></header>
+<div id="view"><main><p>Loading the property tracker…</p></main></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<dialog id="addDlg"><form id="addForm" method="dialog">
+<h3 id="addT">Add a home</h3>
+<p class="fields" style="margin-top:12px"><label><span id="addN">Short name (building + flat)</span><input type="text" id="addName" required></label><label><span id="addA">Full address</span><input type="text" id="addAddr"></label></p>
+<div class="row" style="margin-top:14px"><button class="btn" id="addOk" value="ok">Add</button><button class="btn ghost" id="addCancel" value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+<script>
+{
+const LAUNCH_MAP="https://claude.ai/artifact/9ztDSXY4E3fuBW35U3yEfH";
+let lang="en";try{lang=localStorage.getItem("dpt-lang")||"en"}catch(e){}
+const L=(en,ro)=>lang==="ro"?ro:en;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+
+const STAGES={
+ ready:["Licence granted: onboard now","Licență obținută: preluăm acum","--ok"],
+ progress:["Licence in progress","Licență în curs","--warn"],
+ longlet:["Let long-term for now","Închiriat pe termen lung acum","--blue"],
+ blocked:["No tourist licence: seasonal lets only","Fără licență turistică: doar sezonier","--bad"],
+ live:["Live on the channels","Activ pe platforme","--ok"],
+ lead:["New lead","Lead nou","--grey"]};
+const STAGE_ORDER=["live","ready","progress","longlet","lead","blocked"];
+const STEPS=[
+ ["vut","Licence number checked","Număr licență verificat","Launch Map: VUT number checked"],
+ ["contract","Contract signed","Contract semnat","Launch Map: contracts signed"],
+ ["visit","Visit & onboarding form","Vizită și formular de preluare","Launch Map: welcome guide and inventory"],
+ ["media","Photos & video","Poze și video","Launch Map: photos and videos complete"],
+ ["keys","Keys & welcome guide","Chei și ghid de bun venit","Launch Map: key handover"],
+ ["lodgify","Loaded in Lodgify","Încărcat în Lodgify","Launch Map: upload homes to Lodgify"],
+ ["live","Live on Airbnb & Booking","Activ pe Airbnb și Booking","Launch Map: channels connected"]];
+const SN=[["To do","De făcut"],["In progress","În lucru"],["Done","Gata"]];
+const AREAS=["Poniente","La Cala / Villajoyosa","Av. Adolfo Suárez","Centre & Levante"];
+
+/* Details fields: [key, EN, RO, sheet column (ES), group] */
+const FIELDS=[
+ ["name","Short name","Nume scurt","","prop"],["address","Full address","Adresă completă","EDIFICO + PISO","prop"],["municipality","Town","Localitate","","prop"],["area","Area (for visit route)","Zonă (pentru traseu)","","prop"],["cadastral","Cadastral reference","Referință cadastrală","REFERENCIA CATASTRAL","prop"],["media","Photos + video","Poze + video","FOTOGRAFIAS + VIDEO","prop"],["longLetEnd","Long-term lease ends","Contract pe termen lung expiră","","prop"],
+ ["owner","Owner full name","Nume complet proprietar","PROPIETARIO NOMBRE COMPLETO","owner"],["ownerId","DNI / NIE / passport","DNI / NIE / pașaport","DNI/NIE/PASSPORT","owner"],["fiscal","Owner tax residence","Rezidență fiscală proprietar","DIRECCION FISCAL","owner"],["phone","Phone","Telefon","TELEFONO PROPIETARIO","owner"],["email","Email","Email","","owner"],["contact","Contact method","Metodă de contact","METODO DE CONTACTO","owner"],["sole","Sole owner","Proprietar unic","PROPIETARIO UNICO","owner"],["owner2","Second owner","Al doilea proprietar","DATOS SEGUNDO PROPIETARIO","owner"],["language","Preferred language","Limba preferată","IDIOMA PREFERENTE","owner"],
+ ["licState","Licence status (sheet)","Stare licență (tabel)","ESTADO LICENCIA","lic"],["vutNumber","VT tourist registration number","Număr înregistrare turistică VT","NUMERO DE LICENCIA TURISTICA (VUT)","lic"],["vutStatus","VUT status","Stare VUT","ESTADO VUT","lic"],["vutOwner","VUT owner","Proprietar VUT","PROPIETARIO VUT","lic"],["vutHolder","VUT holder","Titular VUT","TITULAR VUT","lic"],["vutValidity","Registration valid until (5 years)","Înregistrare valabilă până la (5 ani)","VIGENCIA VUT","lic"],["compat","Compatibility report (date / code)","Raport compatibilitate (dată / cod)","","lic"],["insurance","Tourist liability insurance (insurer, policy)","Asigurare răspundere turistică (asigurator, poliță)","","lic"],["nrua","NRUA no. (annulled May 2026, not needed)","Nr. NRUA (anulat mai 2026, nu mai e necesar)","Nº NRUA","lic"],
+ ["hoaAdmin","Community administrator","Administrator comunitate","NOMBRE ADMINISTRADOR FINCAS","bld"],["hoaApproval","Community approval","Acordul comunității","APROBACION COMUNIDAD PROPIETARIOS","bld"],["cedula","Cédula de habitabilidad","Cédula de habitabilidad","CEDULA DE HABITABILIDAD","bld"],["energy","Energy certificate","Certificat energetic","CERTIFICADO ENERGETICO","bld"],["electricity","Electricity","Curent","LUZ","bld"],["water","Water","Apă","AGUA","bld"],["internet","Internet","Internet","INTERNET","bld"],["alarm","Alarm","Alarmă","ALARMA","bld"],["ibi","IBI paid","IBI plătit","IBI","bld"],["basura","Rubbish tax paid","Taxa de gunoi plătită","BASURA","bld"]];
+const GROUPS={prop:["Property","Proprietate"],owner:["Owner","Proprietar"],lic:["Licence & legal","Licență și legal"],bld:["Building & utilities","Clădire și utilități"]};
+const ROOMS=[["ext","Exterior / view","Exterior / priveliște"],["liv","Living","Living"],["kit","Kitchen","Bucătărie"],["bed","Bedroom","Dormitor"],["bath","Bathroom","Baie"],["terr","Terrace","Terasă"],["pool","Pool / complex","Piscină / complex"],["cond","Condition / damage","Stare / daune"],["doc","Document / meter","Document / contor"]];
+
+let db=null,assets=null,downloads=null,H={},loaded=false,loadErr="",tab="summary",filter="all",q="",dirty=false;
+const pend={},busy={};
+const clone=o=>JSON.parse(JSON.stringify(o||{}));
+function merge(a,b){for(const k in b){const v=b[k];if(v&&typeof v==="object"&&!Array.isArray(v)){if(!a[k]||typeof a[k]!=="object"||Array.isArray(a[k]))a[k]={};merge(a[k],v)}else a[k]=v}return a}
+function toast(m){const s=$("#status");s.textContent=m;s.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>s.classList.remove("on"),1800)}
+function save(id,patch){if(!db){toast(L("Not saved: the database is not connected","Nu s-a salvat: baza de date nu e conectată"));return}merge(H[id],patch);pend[id]=merge(pend[id]||{},patch);flush(id)}
+async function flush(id){if(busy[id]||!pend[id])return;busy[id]=1;const p=pend[id];delete pend[id];p.updatedAt=Date.now();
+ try{await db.doc("properties/"+id).update(p);toast(L("Saved","Salvat"))}catch(e){toast(L("Not saved: ","Nu s-a salvat: ")+(e&&e.message||e));pend[id]=merge(p,pend[id]||{})}
+ busy[id]=0;if(pend[id])setTimeout(()=>flush(id),400)}
+
+const step=(h,k)=>(h.steps&&h.steps[k])|0;
+const stageOf=h=>STAGES[h.stage]?h.stage:"lead";
+const list=()=>Object.entries(H).map(([id,h])=>({id,...h})).sort((a,b)=>STAGE_ORDER.indexOf(stageOf(a))-STAGE_ORDER.indexOf(stageOf(b))||String(a.name).localeCompare(b.name));
+const pill=s=>`<span class="pill" style="color:var(${STAGES[s][2]})">${esc(L(STAGES[s][0],STAGES[s][1]))}</span>`;
+const sdot=(v,lab)=>`<span class="dot s${v}" title="${esc(lab)}"></span>`;
+const maps=a=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a||"");
+const wa=p=>{const d=String(p||"").replace(/\D/g,"");return d.length>=9?"https://wa.me/"+d:""};
+
+function navHtml(cur){return[["overview",L("Overview","Rezumat")],["homes",L("Homes","Proprietăți")]].map(([h,t])=>`<a href="#${h}" ${cur===h?'aria-current="page"':""}>${esc(t)}</a>`).join("")}
+
+function overview(){
+ const all=list(),act=all.filter(h=>!["blocked","lead"].includes(stageOf(h)));
+ const n=s=>all.filter(h=>stageOf(h)===s).length;
+ const visits=all.filter(h=>step(h,"visit")===2).length;
+ const live=n("live");
+ const head=`<div class="hero"><div><h1>${L(`${n("ready")+live} homes can be onboarded now, ${n("progress")} are waiting on a licence`,`${n("ready")+live} proprietăți pot fi preluate acum, ${n("progress")} așteaptă licența`)}</h1>
+ <p>${esc(L(`Next step from the Launch Map: visit, photograph and inventory the licensed homes first, then the ones whose licence arrives. ${n("longlet")} are let long-term and ${n("blocked")} cannot get a tourist licence, so they can only be offered as seasonal lets.`,`Următorul pas din Harta de lansare: vizităm, fotografiem și inventariem întâi proprietățile cu licență, apoi pe cele care o primesc. ${n("longlet")} sunt închiriate pe termen lung, iar ${n("blocked")} nu pot primi licență turistică, deci le putem oferi doar pentru închiriere sezonieră.`))}</p>
+ <div class="figs">${[[all.length,L("homes in the tracker","proprietăți în registru")],[n("ready")+live,L("licence granted","cu licență")],[n("progress"),L("licence in progress","licență în curs")],[n("longlet"),L("let long-term now","închiriate pe termen lung")],[n("blocked"),L("no tourist licence","fără licență turistică")],[visits,L("visits done","vizite făcute")]].map(([v,t])=>`<div class="fig"><b>${v}</b><span>${esc(t)}</span></div>`).join("")}</div></div></div>`;
+ const bars=STEPS.map(([k,en,ro,lm])=>{const c=[0,0,0];act.forEach(h=>c[step(h,k)]++);const tot=act.length||1;
+  return`<div class="steprow"><span>${esc(L(en,ro))}</span><div class="track" title="${esc(lm)}"><i class="s2" style="width:${c[2]/tot*100}%"></i><i class="s1" style="width:${c[1]/tot*100}%"></i></div><b>${c[2]}/${act.length}</b></div>`}).join("");
+ const rows=act.map(h=>`<tr><td><a href="#home-${esc(h.id)}">${esc(h.name)}</a><div class="note">${esc(h.owner||"")}</div></td>${STEPS.map(([k,en,ro])=>`<td class="c"><button class="d" data-cyc="${esc(h.id)}" data-k="${k}" aria-label="${esc(h.name+": "+L(en,ro)+" = "+L(...SN[step(h,k)]))}">${sdot(step(h,k),L(...SN[step(h,k)]))}</button></td>`).join("")}</tr>`).join("");
+ const waves=[["ready","Wave 1: licence granted","Valul 1: licență obținută"],["progress","Wave 2: when the licence arrives","Valul 2: când vine licența"],["longlet","Wave 3: when the long-term lease ends","Valul 3: când expiră contractul pe termen lung"]].map(([s,en,ro])=>{
+  const hs=all.filter(h=>stageOf(h)===s||(s==="ready"&&stageOf(h)==="live"));if(!hs.length)return"";
+  const by={};hs.forEach(h=>(by[h.area||L("Area to set","Zonă de completat")]??=[]).push(h));
+  return`<div class="card"><h3>${esc(L(en,ro))}</h3>${Object.entries(by).map(([a,arr])=>`<p class="note" style="margin:12px 0 4px">${esc(a)}</p>${arr.map(h=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>${sdot(step(h,"visit"),L(...SN[step(h,"visit")]))} <a href="#home-${esc(h.id)}">${esc(h.name)}</a> <span class="note">· ${esc(h.language||"")} · ${esc(h.contact||"")}</span></span><a class="note" href="${esc(maps(h.address))}" target="_blank" rel="noopener">${esc(L("Map","Hartă"))} ↗</a></div>`).join("")}`).join("")}</div>`}).join("");
+ const flags=all.filter(h=>(h.issues||"").trim());
+ return head+`<main>
+ <section><h2>${L("Where this fits in the Launch Map","Unde se încadrează în Harta de lansare")}</h2>
+ <p class="lede">${esc(L("The Launch Map steps for the first homes, counted per home. Green is done, amber is in progress. Tap a dot in the table to move it forward.","Pașii din Harta de lansare pentru primele proprietăți, numărați pe fiecare proprietate. Verde e gata, galben în lucru. Apasă pe un punct din tabel ca să-l avansezi."))} <a href="${LAUNCH_MAP}" target="_blank" rel="noopener">${esc(L("Open the Launch Map","Deschide Harta de lansare"))} ↗</a></p>
+ <div class="card steps">${bars}</div></section>
+ <section><h2>${L("Every home, step by step","Fiecare proprietate, pas cu pas")}</h2>
+ <div class="card scroll" style="margin-top:12px"><table class="mx"><thead><tr><th>${L("Home","Proprietate")}</th>${STEPS.map(s=>`<th class="c" title="${esc(L(s[1],s[2]))}">${esc(L(s[1],s[2]).split(" ")[0])}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>
+ <p class="note">${esc(STEPS.map(s=>L(s[1],s[2])).join(" · "))}</p></div></section>
+ <section><h2>${L("Visit plan","Plan de vizite")}</h2><p class="lede">${esc(L("Grouped by area so one trip covers neighbouring buildings. Areas were guessed from street names: correct them in each home's details.","Grupate pe zone, ca o deplasare să acopere clădirile vecine. Zonele sunt deduse din numele străzilor: corectează-le în detaliile fiecărei proprietăți."))}</p><div class="grid">${waves}</div></section>
+ <section><h2>${L(`${flags.length} homes have data to fix`,`${flags.length} proprietăți au date de corectat`)}</h2><p class="lede">${esc(L("Found while importing the spreadsheet. Clear the note on the home once it is fixed.","Găsite la importul tabelului. Șterge nota din proprietate după ce e rezolvată."))}</p>
+ ${flags.map(h=>`<div class="flag"><a href="#home-${esc(h.id)}"><b>${esc(h.name)}</b></a>: ${esc(h.issues)}</div>`).join("")}</section>
+ <section class="row"><button class="btn" data-act="add">+ ${esc(L("Add a home","Adaugă o proprietate"))}</button><button class="btn ghost" data-act="csv">${esc(L("Download as spreadsheet (CSV)","Descarcă tabel (CSV)"))}</button><button class="btn ghost" data-act="copy">${esc(L("Copy as CSV","Copiază ca CSV"))}</button></section>
+ </main>`}
+
+function homes(){
+ const all=list().filter(h=>(filter==="all"||stageOf(h)===filter)&&(!q||JSON.stringify([h.name,h.address,h.owner,h.vutNumber,h.cadastral]).toLowerCase().includes(q.toLowerCase())));
+ return`<main><h2>${L("Homes","Proprietăți")}</h2>
+ <div class="row" style="margin-top:12px"><input type="search" id="q" placeholder="${esc(L("Search name, owner, address, VT number","Caută nume, proprietar, adresă, număr VT"))}" value="${esc(q)}" style="flex:1 1 260px"><button class="btn" data-act="add">+ ${esc(L("Add","Adaugă"))}</button></div>
+ <div class="chips">${["all",...STAGE_ORDER].map(s=>`<button class="chip" data-f="${s}" aria-pressed="${filter===s}">${esc(s==="all"?L("All","Toate"):L(STAGES[s][0],STAGES[s][1]))} (${s==="all"?list().length:list().filter(h=>stageOf(h)===s).length})</button>`).join("")}</div>
+ <div class="grid" id="homeGrid">${all.map(h=>{return`<a class="card home" href="#home-${esc(h.id)}"><div class="row" style="justify-content:space-between">${pill(stageOf(h))}<span class="note">${esc(h.area||"")}</span></div><h3>${esc(h.name)}</h3><div class="meta">${esc(h.owner||"")}${h.vutNumber?" · "+esc(h.vutNumber):""}</div>
+ <div class="row" style="gap:4px">${STEPS.map(([k,en,ro])=>sdot(step(h,k),L(en,ro))).join("")}</div> <div class="note">${(h.issues||"").trim()?"⚑ "+esc(L("data to fix","date de corectat")):""}</div></a>`}).join("")||`<p>${esc(L("No homes match.","Nicio proprietate nu corespunde."))}</p>`}</div></main>`}
+
+function home(id){
+ const h=H[id];if(!h)return`<main><p>${esc(L("This home is not in the tracker.","Proprietatea nu este în registru."))} <a href="#homes">${esc(L("Back to homes","Înapoi la proprietăți"))}</a></p></main>`;
+ const s=stageOf(h);
+ const tabs=[["summary",L("Summary","Rezumat")],["details",L("Details","Detalii")],["photos",L(`Photos (${(h.photos||[]).length})`,`Poze (${(h.photos||[]).length})`)]];
+ let body="";
+ if(tab==="summary"){const w=wa(h.phone);
+  body=`<div class="bigsteps">${STEPS.map(([k,en,ro,lm])=>`<button data-cyc="${esc(id)}" data-k="${k}">${sdot(step(h,k),"")}<span>${esc(L(en,ro))}<small>${esc(L(...SN[step(h,k)]))}</small></span></button>`).join("")}</div>
+  <p class="note">${esc(L("Tap a step to move it: To do → In progress → Done.","Apasă un pas ca să-l schimbi: De făcut → În lucru → Gata."))}</p>
+  <div class="row" style="margin-top:12px"><a class="btn" href="form.html#${esc(id)}" style="background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700">📋 ${esc(L("Open onboarding form","Deschide formularul de preluare"))}</a><span class="note">${esc(L("Saves by itself. Ticking items sets the visit step to In progress; both signatures set it to Done.","Se salvează singur. Bifele trec vizita În lucru; ambele semnături o trec Gata."))}</span></div>
+  <div class="grid" style="margin-top:14px"><div class="card"><h3>${L("Owner","Proprietar")}</h3><p>${esc(h.owner||"—")}<br><span class="note">${esc([h.phone,h.email,h.contact,h.language].filter(Boolean).join(" · "))}</span></p>${w?`<a class="btn ghost" href="${esc(w)}" target="_blank" rel="noopener">WhatsApp ↗</a>`:""}</div>
+  <div class="card"><h3>${L("Licence","Licență")}</h3><p>${esc(h.vutNumber||L("No VT number recorded yet","Încă nu e trecut numărul VT"))}<br><span class="note">${esc([h.licState,h.vutStatus,h.hoaApproval].filter(Boolean).join(" · "))}</span></p></div></div>
+  <div class="fields" style="margin-top:14px"><label>${esc(L("Data to fix","Date de corectat"))}<textarea id="f_issues" data-field="issues">${esc(h.issues||"")}</textarea></label><label>${esc(L("Notes","Note"))}<textarea id="f_notes" data-field="notes">${esc(h.notes||"")}</textarea></label></div>`}
+ if(tab==="details"){
+  body=`<div class="fields" style="margin-bottom:12px"><label>${esc(L("Stage","Etapă"))}<select id="f_stage" data-field="stage">${STAGE_ORDER.map(k=>`<option value="${k}" ${s===k?"selected":""}>${esc(L(STAGES[k][0],STAGES[k][1]))}</option>`).join("")}</select></label>
+  <label>${esc(L("Area","Zonă"))}<input type="text" id="f_area" data-field="area" list="areas" value="${esc(h.area||"")}"><datalist id="areas">${AREAS.map(a=>`<option value="${esc(a)}">`).join("")}</datalist></label></div>
+  ${Object.entries(GROUPS).map(([g,[en,ro]])=>`<details class="sec" open><summary><h3>${esc(L(en,ro))}</h3></summary><div class="fields" style="padding:0 16px 16px">${FIELDS.filter(f=>f[4]===g&&f[0]!=="area").map(([k,fen,fro,es])=>`<label>${esc(L(fen,fro))}${es?` <small>${esc(es)}</small>`:""}<input type="text" id="f_${k}" data-field="${k}" value="${esc(h[k]||"")}"></label>`).join("")}</div></details>`).join("")}
+  <p class="row" style="margin-top:20px"><a class="btn ghost" href="${esc(maps(h.address))}" target="_blank" rel="noopener">${esc(L("Open in Google Maps","Deschide în Google Maps"))} ↗</a><button class="btn danger" data-act="del">${esc(L("Delete this home","Șterge proprietatea"))}</button></p>`}
+ if(tab==="photos"){
+  body=assets?`<div class="card"><div class="fields"><label>${esc(L("Room","Cameră"))}<select id="room">${ROOMS.map(r=>`<option value="${r[0]}">${esc(L(r[1],r[2]))}</option>`).join("")}</select></label><label>${esc(L("Add photos or videos","Adaugă poze sau video"))}<input type="file" id="up" accept="image/*,video/*" multiple></label></div><p class="note">${esc(L("Photos are resized to 2560 px (enough for Airbnb and Booking) before upload. Videos up to 32 MB.","Pozele sunt redimensionate la 2560 px (suficient pentru Airbnb și Booking) înainte de încărcare. Video până la 32 MB."))}</p></div>`:`<p class="flag">${esc(L("Photo upload needs edit access to this page in Claude.","Încărcarea pozelor necesită drept de editare în Claude."))}</p>`;
+  const ph=h.photos||[];
+  body+=ROOMS.map(r=>{const arr=ph.map((x,i)=>[x,i]).filter(([x])=>x.room===r[0]);return arr.length?`<h3 style="margin:18px 0 8px">${esc(L(r[1],r[2]))}</h3><div class="photos">${arr.map(([x,i])=>`<figure>${x.video?`<video src="${esc(BLOB(x.id))}" controls preload="metadata"></video>`:`<a href="${esc(BLOB(x.id))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(BLOB(x.id))}" alt="${esc(h.name+" · "+L(r[1],r[2]))}"></a>`}<figcaption><span class="note">${esc(new Date(x.t||0).toLocaleDateString())}</span><button data-delph="${i}" aria-label="${esc(L("Remove photo","Șterge poza"))}">✕</button></figcaption></figure>`).join("")}</div>`:""}).join("");}
+ return`<main><p><a href="#homes">← ${esc(L("All homes","Toate proprietățile"))}</a></p>
+ <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>${esc(h.name)}</h2><p class="meta" style="margin:4px 0">${esc(h.address||"")} · <a href="${esc(maps(h.address))}" target="_blank" rel="noopener">${esc(L("Map","Hartă"))} ↗</a></p></div>${pill(s)}</div>
+ <div class="tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${esc(t)}</button>`).join("")}</div>${body}</main>`}
+
+function render(){
+ dirty=false;const hs=location.hash.slice(1)||"overview";
+ document.documentElement.lang=lang;$("#brandT").textContent=L("Property tracker","Registru proprietăți");
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+ $("#nav").innerHTML=navHtml(hs.startsWith("home-")?"homes":hs);
+ let html;
+ if(!loaded)html=`<main><p>${esc(loadErr||L("Loading your homes…","Se încarcă proprietățile…"))}</p></main>`;
+ else if(hs.startsWith("home-"))html=home(hs.slice(5));
+ else if(hs==="homes")html=homes();else html=overview();
+ if(loaded&&!Object.keys(H).length&&!hs.startsWith("home-"))html=`<main><h2>${L("No homes yet","Nicio proprietate încă")}</h2><p class="lede">${esc(L("Add the first one, or ask Claude to import your spreadsheet.","Adaugă prima sau cere-i lui Claude să importe tabelul."))}</p><button class="btn" data-act="add">+ ${esc(L("Add a home","Adaugă o proprietate"))}</button></main>`;
+ const y=scrollY;$("#view").innerHTML=html;scrollTo(0,y);
+ const qi=$("#q");if(qi&&render.qf){qi.focus();qi.setSelectionRange(qi.value.length,qi.value.length)}
+}
+function softRender(){const a=document.activeElement;if(a&&a.closest&&a.closest("#view")&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=="search"){dirty=true;return}render()}
+
+function csv(){
+ const cols=[...FIELDS.map(f=>f[0]),"stage",...STEPS.map(s=>s[0]),"issues","notes"];
+ const head=[...FIELDS.map(f=>f[1]),"Stage",...STEPS.map(s=>s[1]),"Data to fix","Notes"];
+ const cell=v=>{v=String(v??"");return/[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ return[head,...list().map(h=>{return cols.map(c=>c==="stage"?STAGES[stageOf(h)][0]:STEPS.some(s=>s[0]===c)?SN[step(h,c)][0]:h[c])})].map(r=>r.map(cell).join(",")).join("\n")}
+
+async function shrink(f){try{const b=await createImageBitmap(f);const k=Math.min(1,2560/Math.max(b.width,b.height));if(k===1&&f.type==="image/jpeg")return f;const c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(x=>r(x||f),"image/jpeg",.86))}catch(e){return f}}
+
+/* events */
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("button,[data-l]");if(!t)return;
+ if(t.dataset.l){lang=t.dataset.l;try{localStorage.setItem("dpt-lang",lang)}catch(x){}render();return}
+ if(t.dataset.cyc){const id=t.dataset.cyc,k=t.dataset.k;save(id,{steps:{[k]:(step(H[id],k)+1)%3}});render();return}
+ if(t.dataset.tab){tab=t.dataset.tab;render();return}
+ if(t.dataset.f){filter=t.dataset.f;render();return}
+ if(t.dataset.delph!==undefined){const id=location.hash.slice(6),ph=(H[id].photos||[]).slice();const [gone]=ph.splice(+t.dataset.delph,1);H[id].photos=ph;save(id,{photos:ph});render();if(assets&&gone)assets.delete(gone.id).catch(()=>{});return}
+ const a=t.dataset.act;
+ if(a==="add"){$("#addForm").reset();$("#addDlg").showModal()}
+ if(a==="del"){if(t.dataset.sure){const id=location.hash.slice(6);try{await db.doc("properties/"+id).delete();delete H[id];location.hash="homes"}catch(x){toast(String(x.message||x))}}else{t.dataset.sure=1;t.textContent=L("Tap again to delete for good","Apasă din nou pentru ștergere definitivă")}}
+ if(a==="copy"){try{await navigator.clipboard.writeText(csv());toast(L("Copied","Copiat"))}catch(x){toast(L("Copy was blocked","Copierea a fost blocată"))}}
+ if(a==="csv"){if(!downloads){toast(L("Downloads are not available here; use Copy","Descărcarea nu e disponibilă aici; folosește Copiază"));return}try{await downloads.save({filename:"domia-properties.csv",data:"\ufeff"+csv()})}catch(x){toast(L("Download cancelled","Descărcare anulată"))}}
+});
+document.addEventListener("change",async e=>{
+ const t=e.target,id=location.hash.slice(6);
+ if(t.dataset.field){save(id,{[t.dataset.field]:t.value});if(t.dataset.field==="stage")render();return}
+ if(t.id==="up"&&assets){const room=$("#room").value,files=[...t.files];let ph=(H[id].photos||[]).slice(),n=0;
+  for(const f of files){toast(L(`Uploading ${++n} of ${files.length}…`,`Se încarcă ${n} din ${files.length}…`));const video=f.type.startsWith("video");
+   try{const r=await assets.upload(video?f:await shrink(f));ph.push({id:r.id,room,t:Date.now(),video});}catch(x){toast((x&&x.message)||L("Upload failed","Încărcare eșuată"))}}
+  H[id].photos=ph;save(id,{photos:ph});render()}
+});
+document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;render.qf=1;render();render.qf=0}});
+document.addEventListener("focusout",()=>setTimeout(()=>{if(dirty&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()},50));
+$("#addForm").addEventListener("submit",async e=>{
+ const v=e.submitter&&e.submitter.value;if(v!=="ok")return;e.preventDefault();
+ const name=$("#addName").value.trim();if(!name||!db)return;
+ const id="h"+Date.now().toString(36);const doc={name,address:$("#addAddr").value.trim(),stage:"lead",steps:{},check:{},photos:[],createdAt:Date.now(),updatedAt:Date.now()};
+ try{await db.doc("properties/"+id).set(doc);H[id]=doc;$("#addDlg").close();tab="details";location.hash="home-"+id}catch(x){toast(String(x.message||x))}
+});
+addEventListener("hashchange",()=>{if(!location.hash.startsWith("#home-"))tab="summary";render();scrollTo(0,0)});
+addEventListener("claude:export",e=>e.detail.setRows("#view",list().map(h=>({Home:h.name,Address:h.address,Owner:h.owner,Stage:STAGES[stageOf(h)][0],"VT number":h.vutNumber||"",...Object.fromEntries(STEPS.map(s=>[s[1],SN[step(h,s[0])][0]]))}))));
+render();
+
+(async()=>{
+ const c=window.claude;
+ db=c?await c.use("db"):null;
+ if(!db){loadErr=L("This device is not connected yet. Open the team link you were sent once, and it stays connected.","Acest dispozitiv nu e conectat încă. Deschide o dată linkul echipei primit și rămâne conectat.");render();return}
+ assets=await c.use("assets");downloads=await c.use("downloads");
+ const timer=setTimeout(()=>{if(!loaded){loadErr=L("Can't reach the saved homes yet. Check the connection; this page keeps trying.","Nu pot accesa încă proprietățile salvate. Verifică conexiunea; pagina încearcă în continuare.");render()}},10000);
+ db.collection("properties").onSnapshot(snap=>{
+  let ch=false;
+  for(const d of snap.docs){if(busy[d.id]||pend[d.id])continue;const nd=clone(d.data());if(JSON.stringify(nd)!==JSON.stringify(H[d.id])){H[d.id]=nd;ch=true}}
+  for(const id of Object.keys(H))if(!snap.docs.some(d=>d.id===id)&&!busy[id]&&!snap.metadata.fromCache){delete H[id];ch=true}
+  if(!snap.metadata.fromCache){clearTimeout(timer);if(!loaded){loaded=true;ch=true}}else if(!loaded&&snap.size){loaded=true;ch=true}
+  if(ch)softRender();
+ },err=>{clearTimeout(timer);loaded=true;loadErr="";toast(L("Lost the connection to saved data: ","Conexiunea cu datele salvate s-a pierdut: ")+err.code);render()});
+})();
+}
+</script>
+</body>
+</html>
