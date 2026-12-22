@@ -114,7 +114,7 @@ dialog::backdrop{background:rgba(11,26,43,.6)}
 .law-list li{margin:6px 0}
 .tag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--line)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.steprow{grid-template-columns:minmax(0,1fr) 3em}.steprow .track{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.chip{flex:none}.formbtn .btn{display:flex;justify-content:center;width:100%;min-height:52px;font-size:17px}table{font-size:13px}.steprow{grid-template-columns:minmax(0,1fr) 3em}.steprow .track{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
@@ -232,7 +232,6 @@ function home(id){
  if(tab==="summary"){const w=wa(h.phone);
   body=`<div class="bigsteps">${STEPS.map(([k,en,ro,lm])=>`<button data-cyc="${esc(id)}" data-k="${k}">${sdot(step(h,k),"")}<span>${esc(L(en,ro))}<small>${esc(L(...SN[step(h,k)]))}</small></span></button>`).join("")}</div>
   <p class="note">${esc(L("Tap a step to move it: To do → In progress → Done.","Apasă un pas ca să-l schimbi: De făcut → În lucru → Gata."))}</p>
-  <div class="row" style="margin-top:12px"><a class="btn" href="form.html#${esc(id)}" style="background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700">📋 ${esc(L("Open onboarding form","Deschide formularul de preluare"))}</a><span class="note">${esc(L("Saves by itself. Ticking items sets the visit step to In progress; both signatures set it to Done.","Se salvează singur. Bifele trec vizita În lucru; ambele semnături o trec Gata."))}</span></div>
   <div class="grid" style="margin-top:14px"><div class="card"><h3>${L("Owner","Proprietar")}</h3><p>${esc(h.owner||"—")}<br><span class="note">${esc([h.phone,h.email,h.contact,h.language].filter(Boolean).join(" · "))}</span></p>${w?`<a class="btn ghost" href="${esc(w)}" target="_blank" rel="noopener">WhatsApp ↗</a>`:""}</div>
   <div class="card"><h3>${L("Licence","Licență")}</h3><p>${esc(h.vutNumber||L("No VT number recorded yet","Încă nu e trecut numărul VT"))}<br><span class="note">${esc([h.licState,h.vutStatus,h.hoaApproval].filter(Boolean).join(" · "))}</span></p></div></div>
   <div class="fields" style="margin-top:14px"><label>${esc(L("Data to fix","Date de corectat"))}<textarea id="f_issues" data-field="issues">${esc(h.issues||"")}</textarea></label><label>${esc(L("Notes","Note"))}<textarea id="f_notes" data-field="notes">${esc(h.notes||"")}</textarea></label></div>`}
@@ -247,10 +246,11 @@ function home(id){
   body+=ROOMS.map(r=>{const arr=ph.map((x,i)=>[x,i]).filter(([x])=>x.room===r[0]);return arr.length?`<h3 style="margin:18px 0 8px">${esc(L(r[1],r[2]))}</h3><div class="photos">${arr.map(([x,i])=>`<figure>${x.video?`<video src="${esc(BLOB(x.id))}" controls preload="metadata"></video>`:`<a href="${esc(BLOB(x.id))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(BLOB(x.id))}" alt="${esc(h.name+" · "+L(r[1],r[2]))}"></a>`}<figcaption><span class="note">${esc(new Date(x.t||0).toLocaleDateString())}</span><button data-delph="${i}" aria-label="${esc(L("Remove photo","Șterge poza"))}">✕</button></figcaption></figure>`).join("")}</div>`:""}).join("");}
  return`<main><p><a href="#homes">← ${esc(L("All homes","Toate proprietățile"))}</a></p>
  <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>${esc(h.name)}</h2><p class="meta" style="margin:4px 0">${esc(h.address||"")} · <a href="${esc(maps(h.address))}" target="_blank" rel="noopener">${esc(L("Map","Hartă"))} ↗</a></p></div>${pill(s)}</div>
+ <p class="formbtn"><a class="btn formgo" href="form.html#${esc(id)}" style="background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700">📋 ${esc(L("Open onboarding form","Deschide formularul de preluare"))}</a></p>
  <div class="tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${esc(t)}</button>`).join("")}</div>${body}</main>`}
 
 function render(){
- dirty=false;const hs=location.hash.slice(1)||"overview";
+ dirty=false;const hs=location.hash.slice(1)||(innerWidth<700?"homes":"overview"); // on a phone the list of homes is what you need first
  document.documentElement.lang=lang;$("#brandT").textContent=L("Property tracker","Registru proprietăți");
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
  $("#nav").innerHTML=navHtml(hs.startsWith("home-")?"homes":hs);
