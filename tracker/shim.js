@@ -10,6 +10,8 @@
   const u = new URL(location.href), qk = u.searchParams.get("k");
   if (qk) ls.set(LSK, qk); // left in the address so "Add to Home Screen" keeps it (the home-screen app has its own storage)
   const key = () => ls.get(LSK, "");
+  // links between the pages drop ?k=&s=; put them back so "Add to Home Screen" from any page opens connected
+  try { const sv = localStorage.getItem("domia-script"); if (!qk && key() && sv) { u.searchParams.set("k", key()); u.searchParams.set("s", sv); history.replaceState(history.state, "", u) } } catch (e) { }
   window.DOMIA_HAS_KEY = () => !!key() && !!CFG.url;
   window.BLOB = id => "https://drive.google.com/thumbnail?id=" + encodeURIComponent(id) + "&sz=w1600";
 
