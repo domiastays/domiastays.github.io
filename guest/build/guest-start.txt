@@ -1,0 +1,18 @@
+/* ---------- start: one stay, opened by its private link ---------- */
+const LINK=location.hash.slice(1),BLANK="data:image/gif;base64,R0lGODlhAQABAAAAACw=";let last=0;
+window.DOMIA_PIC=id=>S.pic?.id===id?S.pic.src:BLANK;
+function draw(){const h=home();document.documentElement.lang=S.lang;if(h)return paint(guest(h),S.tab);
+ paint.h="";$("#app").innerHTML=`<div class="empty ${S.bad?"":"wait"}" style="color:var(--goldl)">${MK}<p role="status">${t(S.bad||"opening")}</p>${S.bad==="noNet"?`<button class="btn gold" data-a="retry">${t("again")}</button>`:S.bad?`<a class="btn gold" href="${esc(wa(""))}" target="_blank" rel="noopener">WhatsApp</a>`:""}${S.bad?langs():""}</div>`}
+window.DOMIA_SEND=async v=>{const r=await fetch(window.DOMIA_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({op:"review",t:LINK,n:v.n,text:v.txt,show:v.show})});if((await r.json()).error)throw new Error("refused")};
+A.retry=()=>{S.bad="";draw();load()};
+async function load(){last=Date.now();try{if(!LINK)throw "none";
+  const r=await fetch(window.DOMIA_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({op:"guest",t:LINK,p:S.pic?.id||""})}),j=await r.json();
+  if(j.error)throw j.error==="no stay"?"none":"busy";
+  DAY=j.today;if(j.pic)S.pic={id:j.home.photo,src:j.pic};if(!store.get("lang",null)&&LG.includes(j.stay.lang))store.set("lang",S.lang=j.stay.lang);
+  S.homes={h:j.home};S.access={h:j.access||{}};S.stays=[{...j.stay,id:"s",home:"h"}];S.stay="s";S.bad="";const v=j.stay.review;if(v&&!document.activeElement?.closest("#review")){S.rv={n:v.stars,txt:v.text,show:v.show};S.rvOk=true}}
+ catch(e){if(e==="none"){S.homes=null;S.bad="noStay"}else if(!S.homes)S.bad="noNet"}draw()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-last>60000)load()});
+addEventListener("hashchange",()=>location.reload());
+draw();load();
+}
+</script>
